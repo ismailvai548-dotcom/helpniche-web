@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap');
+/* =============================================================
+   Niche Store & Helpniche Product Design System
+   Clean, restrained, human-crafted dark UI — zero neon/AI clutter
+   ============================================================= */
 
-/* -------------------------------------------------------------
-   Kalpurush Bengali Font (Local Host for Absolute Stability & Zero Number Breaks)
-   ------------------------------------------------------------- */
 @font-face {
   font-family: 'Kalpurush';
   font-display: swap;
@@ -22,19 +22,21 @@
 }
 
 :root {
-  --bg-dark: #05080C;
-  --bg-card: #0A0F17;
-  --bg-card-hover: #0E1622;
-  --neon-green: #00E676;
-  --neon-cyan: #00D2FF;
-  --neon-gold: #FFB703;
-  --neon-purple: #8B5CF6;
-  --neon-rose: #F43F5E;
-  --telegram-blue: #229ED9;
-  --text-main: #F8FAFC;
-  --text-muted: #94A3B8;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-glow-green: rgba(0, 230, 118, 0.3);
+  --bg-base: #090A0D;
+  --bg-subtle: #0D0F14;
+  --bg-card: #12151C;
+  --bg-card-hover: #161A23;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #F4F5F7;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+
+  /* Restrained brand accents */
+  --accent-emerald: #10B981;
+  --accent-red: #EF4444;
+  --accent-blue: #3B82F6;
+  --accent-rose: #F43F5E;
 }
 
 * {
@@ -47,16 +49,10 @@ html {
   scroll-behavior: smooth;
 }
 
-/* -------------------------------------------------------------
-   Typography Rule:
-   1. Body, Paragraphs, Lists & Normal Text -> Kalpurush (Zero Ligature/Number Breaks)
-   2. Highlights, Headings & Badges -> Hind Siliguri (Modern, Bold, Punchy)
-   3. Protected Numerals -> Tabular, Non-breaking Font Stack
-   ------------------------------------------------------------- */
 body {
-  font-family: 'Kalpurush', 'Plus Jakarta Sans', sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
+  font-family: 'Kalpurush', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
   overflow-x: hidden;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -65,214 +61,200 @@ body {
   font-feature-settings: "liga" 1, "calt" 1;
 }
 
-/* Headings and High-impact text use Hind Siliguri for modern punch */
 h1, h2, h3, h4, h5, h6,
 .hero-fluid-title,
 .font-highlight,
-.font-hind,
-.badge-highlight {
+.font-hind {
   font-family: 'Hind Siliguri', 'Outfit', sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
-/* Paragraphs, descriptions, lists, FAQs and normal text use Kalpurush (never breaks ligatures or numbers) */
-p, span.body-text, li, .font-kalpurush {
+p, li, .font-kalpurush {
   font-family: 'Kalpurush', sans-serif;
 }
 
-/* Bengali & English Numeral Protection (কখনোই সংখ্যা বা যুক্তাক্ষর ভাঙবে না) */
 .num-safe,
 .font-mono,
-.font-outfit,
-[data-num] {
+.font-outfit {
   font-variant-numeric: tabular-nums lining-nums;
-  -webkit-font-feature-settings: "tnum" 1, "liga" 1;
   font-feature-settings: "tnum" 1, "liga" 1;
 }
 
-/* Background Depth & Micro-Pattern */
-.bg-mesh-dark {
-  background-color: #05080C;
-  background-image: 
-    radial-gradient(ellipse at 50% 0%, rgba(0, 230, 118, 0.09) 0%, transparent 60%),
-    radial-gradient(ellipse at 80% 50%, rgba(0, 210, 255, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse at 20% 90%, rgba(139, 92, 246, 0.05) 0%, transparent 50%);
+/* Subtle top-only ambient light (no multi-color neon blobs) */
+.bg-surface {
+  background-color: var(--bg-base);
+  background-image: radial-gradient(ellipse 75% 420px at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%);
 }
 
-.section-glass-bg {
-  background: linear-gradient(180deg, rgba(10, 15, 23, 0.6) 0%, rgba(5, 8, 12, 0.95) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+.section-alt {
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-/* Typography Fluidity (Strict 2-Line Hero on Mobile & Desktop) */
+/* Hero Typography */
 .hero-fluid-title {
-  font-size: clamp(1.32rem, 5.2vw, 3.6rem);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  font-size: clamp(1.65rem, 4.6vw, 3.25rem);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .hero-fluid-sub {
-  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
-  line-height: 1.65;
+  font-size: clamp(0.96rem, 1.9vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
 }
 
-/* Sticky Navbar */
+/* Sticky Header */
 .nav-blur {
-  background: rgba(5, 8, 12, 0.92);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(9, 10, 13, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-/* Gradients */
-.gradient-text {
-  background: linear-gradient(135deg, #00E676 0%, #00D2FF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Section Eyebrow Label (replaces uppercase mono pills) */
+.section-eyebrow {
+  display: inline-block;
+  font-family: 'Hind Siliguri', 'Outfit', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.01em;
 }
 
-.gradient-text-alt {
-  background: linear-gradient(135deg, #F8FAFC 30%, #94A3B8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Clean Product Cards */
+.product-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-/* Feature Pill Chips */
-.feature-pill-chip {
+.product-card:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+/* Clean Tag Chips */
+.spec-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: rgba(15, 23, 34, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #E2E8F0;
-  transition: all 0.25s ease;
-  backdrop-filter: blur(8px);
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #D1D5DB;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
-.feature-pill-chip:hover {
-  border-color: rgba(0, 230, 118, 0.5);
-  background: rgba(0, 230, 118, 0.12);
-  color: #00E676;
-  transform: translateY(-2px);
+.spec-chip:hover {
+  border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-/* Smart CTA Download Button (Vibrant & Alive Pill) */
-.btn-hero-download {
-  background: linear-gradient(135deg, #00E676 0%, #00DF89 50%, #00D2FF 100%);
-  color: #05080C;
-  font-weight: 800;
-  box-shadow: 0 4px 20px -2px rgba(0, 230, 118, 0.4), 0 0 14px rgba(0, 210, 255, 0.25);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
-  overflow: hidden;
+/* Solid Primary Buttons (No shimmer, no pulse, no glow soup) */
+.btn-primary-emerald {
+  background-color: #10B981;
+  color: #051B11;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.18s ease, transform 0.15s ease;
   cursor: pointer;
 }
 
-/* Dynamic Light Gleam (জীবন্ত আলোর ছটা) */
-.btn-hero-download::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(
-    60deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.4) 50%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  transform: rotate(25deg);
-  animation: shimmerGleam 3.5s infinite ease-in-out;
-  pointer-events: none;
+.btn-primary-emerald:hover {
+  background-color: #34D399;
 }
 
-@keyframes shimmerGleam {
-  0%, 25% {
-    left: -70%;
-  }
-  65%, 100% {
-    left: 150%;
-  }
+.btn-primary-emerald:active {
+  transform: scale(0.99);
 }
 
-.btn-hero-download:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 10px 30px -2px rgba(0, 230, 118, 0.65), 0 0 25px rgba(0, 210, 255, 0.4);
+.btn-primary-red {
+  background-color: #EF4444;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+  cursor: pointer;
 }
 
-.btn-hero-download:active {
-  transform: translateY(1px) scale(0.98);
+.btn-primary-red:hover {
+  background-color: #F87171;
 }
 
-/* Subtle living bounce on download icon */
-@keyframes downloadSoftBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(2.5px);
-  }
+.btn-primary-blue {
+  background-color: #2563EB;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+  cursor: pointer;
 }
 
-.download-bounce-icon {
-  animation: downloadSoftBounce 2s infinite ease-in-out;
+.btn-primary-blue:hover {
+  background-color: #3B82F6;
 }
 
-@keyframes heroPulse {
-  0%, 100% {
-    box-shadow: 0 4px 18px -2px rgba(0, 230, 118, 0.35), 0 0 10px rgba(0, 210, 255, 0.15);
-  }
-  50% {
-    box-shadow: 0 8px 25px -2px rgba(0, 230, 118, 0.55), 0 0 18px rgba(0, 210, 255, 0.25);
-  }
+.btn-primary-rose {
+  background-color: #E11D48;
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+  cursor: pointer;
 }
 
-.hero-pulse {
-  animation: heroPulse 3.5s infinite ease-in-out;
+.btn-primary-rose:hover {
+  background-color: #F43F5E;
 }
 
-/* Floating Mockup Animation */
-@keyframes floatPhone {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+.btn-secondary {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  font-weight: 600;
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
-.floating-phone {
-  animation: floatPhone 4.5s infinite ease-in-out;
+.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-strong);
 }
 
-/* Clean Android Device Frame */
+/* Clean Hardware Phone Frame (No bobbing float, no neon outer glow) */
 .phone-mockup-frame {
   position: relative;
   width: 100%;
-  max-width: 290px;
-  border-radius: 38px;
-  padding: 8px;
-  background: linear-gradient(145deg, #1e293b, #070b10);
-  box-shadow: 0 25px 65px -15px rgba(0, 0, 0, 0.95),
-              0 0 40px rgba(0, 230, 118, 0.2),
-              inset 0 0 2px rgba(255, 255, 255, 0.2);
-  border: 2px solid #283548;
+  max-width: 280px;
+  border-radius: 36px;
+  padding: 7px;
+  background: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.85),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
   margin: 0 auto;
 }
 
 .phone-screen {
   position: relative;
-  border-radius: 30px;
+  border-radius: 29px;
   overflow: hidden;
   background: #000;
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.7);
 }
 
 .phone-screen img {
@@ -281,302 +263,260 @@ p, span.body-text, li, .font-kalpurush {
   display: block;
 }
 
-/* High-End Bento Cards with Rich Depth */
-.bento-card-pro {
+@media (max-width: 480px) {
+  .phone-mockup-frame {
+    max-width: 248px;
+  }
+}
+
+/* Clean Hardware Landscape Phone Frame (20:9 fullscreen player & EQ views) */
+.landscape-phone-frame {
   position: relative;
-  background: linear-gradient(145deg, rgba(14, 21, 31, 0.7) 0%, rgba(9, 14, 21, 0.95) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 24px;
+  width: 100%;
+  border-radius: clamp(18px, 2.6vw, 28px);
+  padding: clamp(5px, 0.65vw, 7px);
+  background: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.88),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.landscape-phone-screen {
+  position: relative;
+  width: 100%;
+  border-radius: clamp(13px, 2vw, 21px);
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  background: #000;
 }
 
-.bento-card-pro:hover {
-  transform: translateY(-4px);
-  border-color: rgba(0, 230, 118, 0.35);
-  box-shadow: 0 20px 45px -10px rgba(0, 230, 118, 0.12),
-              0 0 20px rgba(0, 210, 255, 0.06);
+.landscape-phone-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* Animated Soundwave Visualizer Bars */
+/* Subtle Equalizer / Sound Indicator Bars */
 .sound-bars {
   display: flex;
   align-items: center;
   gap: 3px;
-  height: 20px;
+  height: 16px;
 }
 
 .sound-bar {
-  width: 3px;
-  background: #00E676;
+  width: 2.5px;
+  background: #10B981;
   border-radius: 99px;
-  animation: barBounce 1.2s infinite ease-in-out;
+  animation: barBounce 1.4s infinite ease-in-out;
 }
 
 .sound-bar:nth-child(1) { height: 6px; animation-delay: 0.1s; }
-.sound-bar:nth-child(2) { height: 16px; animation-delay: 0.3s; }
-.sound-bar:nth-child(3) { height: 10px; animation-delay: 0.2s; }
-.sound-bar:nth-child(4) { height: 18px; animation-delay: 0.4s; }
-.sound-bar:nth-child(5) { height: 8px; animation-delay: 0.15s; }
+.sound-bar:nth-child(2) { height: 14px; animation-delay: 0.3s; }
+.sound-bar:nth-child(3) { height: 9px; animation-delay: 0.2s; }
+.sound-bar:nth-child(4) { height: 15px; animation-delay: 0.4s; }
+.sound-bar:nth-child(5) { height: 7px; animation-delay: 0.15s; }
 
 @keyframes barBounce {
-  0%, 100% { transform: scaleY(0.4); }
+  0%, 100% { transform: scaleY(0.45); }
   50% { transform: scaleY(1); }
-}
-
-/* Live Pomodoro Dial */
-.pomodoro-ring {
-  position: relative;
-  width: 90px;
-  height: 90px;
-}
-
-.pomodoro-circle-svg {
-  transform: rotate(-90deg);
-}
-
-/* Floating Telegram Floating Action Button */
-.floating-telegram-btn {
-  position: fixed;
-  bottom: 24px;
-  left: 20px;
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 16px 10px 12px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #0088cc 0%, #229ED9 100%);
-  color: #FFFFFF;
-  box-shadow: 0 8px 25px -4px rgba(34, 158, 217, 0.55), 0 0 20px rgba(34, 158, 217, 0.3);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  text-decoration: none;
-}
-
-.floating-telegram-btn:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 12px 35px -2px rgba(34, 158, 217, 0.75), 0 0 30px rgba(34, 158, 217, 0.5);
-}
-
-@keyframes telegramPulse {
-  0%, 100% {
-    box-shadow: 0 8px 25px -4px rgba(34, 158, 217, 0.45);
-  }
-  50% {
-    box-shadow: 0 12px 35px -2px rgba(34, 158, 217, 0.8), 0 0 25px rgba(34, 158, 217, 0.4);
-  }
-}
-
-.telegram-pulse {
-  animation: telegramPulse 3s infinite ease-in-out;
-}
-
-/* Video Frame */
-.video-frame-container {
-  position: relative;
-  width: 100%;
-  max-width: 820px;
-  margin: 0 auto;
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1.5px solid rgba(0, 230, 118, 0.25);
-  background: #090E15;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(0, 230, 118, 0.15);
-}
-
-.video-frame-container .aspect-video {
-  aspect-ratio: 16 / 9;
 }
 
 /* Modal Backdrop */
 .modal-backdrop {
-  background: rgba(3, 5, 8, 0.88);
-  backdrop-filter: blur(14px);
+  background: rgba(5, 6, 8, 0.85);
+  backdrop-filter: blur(10px);
 }
 
-/* Mobile Adjustments */
-@media (max-width: 480px) {
-  .floating-telegram-btn {
-    bottom: 18px;
-    left: 14px;
-    padding: 8px 12px;
-  }
-  .floating-telegram-btn span.telegram-label-text {
-    display: none;
-  }
-  .phone-mockup-frame {
-    max-width: 250px;
-  }
-}
 /* ============================================================
-   Official Floating Community Social Dock (Telegram, YouTube, Facebook)
+   Single-Phone Precision Scan-Wipe Showcase (index.html)
+   Refined optical scan line — clean, subtle, crisp
    ============================================================ */
-.floating-social-dock {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 95;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 6px;
-  border-radius: 9999px;
-  background: rgba(10, 15, 23, 0.92);
-  border: 1.5px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 10px 35px -5px rgba(0, 0, 0, 0.8),
-              0 0 25px rgba(0, 230, 118, 0.15);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+.scanner-phone-frame {
+  max-width: 278px;
 }
 
-.floating-social-dock:hover {
-  border-color: rgba(0, 230, 118, 0.4);
-  box-shadow: 0 14px 45px -5px rgba(0, 0, 0, 0.9),
-              0 0 35px rgba(0, 230, 118, 0.25);
-}
-
-.social-dock-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px 4px 4px;
-  border-radius: 9999px;
-  text-decoration: none;
-  transition: all 0.25s ease;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.social-dock-btn:hover {
-  transform: translateY(-2px);
-}
-
-.social-dock-icon {
+.scanner-phone-screen {
   position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+}
+
+.scanner-layer {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.scanner-layer-base {
+  z-index: 1;
+}
+
+.scanner-layer-next {
+  z-index: 2;
+  clip-path: inset(0 0 100% 0);
+  -webkit-clip-path: inset(0 0 100% 0);
+  will-change: clip-path;
+}
+
+.scanner-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0%;
+  height: 2px;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(16, 185, 129, 0.85) 20%,
+    #ECFDF5 50%,
+    rgba(16, 185, 129, 0.85) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px 1px rgba(16, 185, 129, 0.6);
+  will-change: top, opacity;
+}
+
+.scanner-beam::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 44px;
+  background: linear-gradient(
+    to top,
+    rgba(16, 185, 129, 0.18) 0%,
+    rgba(16, 185, 129, 0.04) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .scanner-phone-frame {
+    max-width: 248px;
+  }
+}
+
+/* ============================================================
+   3-Phone Upright Showcase (helpniche.html)
+   ============================================================ */
+.helpniche-trio-stage {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 6px 0 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  transition: all 0.25s ease;
+  gap: clamp(8px, 2.4vw, 24px);
 }
 
-/* Telegram Button */
-.social-dock-btn.tg-btn:hover {
-  background: rgba(42, 171, 238, 0.18);
-}
-.tg-btn .social-dock-icon {
-  background: linear-gradient(135deg, #2AABEE 0%, #229ED9 100%);
-  box-shadow: 0 3px 12px rgba(34, 158, 217, 0.4);
-}
-
-/* YouTube Button */
-.social-dock-btn.yt-btn:hover {
-  background: rgba(255, 0, 0, 0.18);
-}
-.yt-btn .social-dock-icon {
-  background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
-  box-shadow: 0 3px 12px rgba(255, 0, 0, 0.4);
-}
-
-/* Facebook Button */
-.social-dock-btn.fb-btn:hover {
-  background: rgba(24, 119, 242, 0.18);
-}
-.fb-btn .social-dock-icon {
-  background: linear-gradient(135deg, #1877F2 0%, #0D65D9 100%);
-  box-shadow: 0 3px 12px rgba(24, 119, 242, 0.4);
-}
-
-.social-dock-label {
-  font-family: 'Outfit', sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
-}
-
-.dock-live-dot {
+.helpniche-trio-stage::after {
+  content: '';
   position: absolute;
-  top: 1px;
-  right: 1px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #00E676;
-  border: 1.5px solid #0A0F17;
-  animation: liveDotPulse 2s infinite ease-in-out;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(to top, var(--bg-base) 0%, rgba(9, 10, 13, 0.65) 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 20;
 }
 
-@keyframes liveDotPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.25); opacity: 0.85; }
+.trio-phone {
+  position: relative;
+  min-width: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-@media (max-width: 640px) {
-  .floating-social-dock {
-    bottom: 16px;
-    right: 14px;
-    gap: 4px;
-    padding: 4px;
-  }
-  .social-dock-btn {
-    padding: 0;
-    background: transparent !important;
-  }
-  .social-dock-label {
-    display: none !important;
-  }
-  .social-dock-icon {
-    width: 38px;
-    height: 38px;
-  }
+.trio-phone-side {
+  flex: 0.78 1 0%;
+  opacity: 0.92;
+  z-index: 5;
+}
+
+.trio-phone-main {
+  flex: 1.05 1 0%;
+  opacity: 1;
+  z-index: 15;
+}
+
+.trio-frame {
+  --trio-radius: clamp(16px, 3vw, 28px);
+  --trio-pad: clamp(3px, 0.55vw, 6px);
+  width: 100%;
+  border-radius: var(--trio-radius);
+  padding: var(--trio-pad);
+  background: #161922;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.9);
+}
+
+.trio-phone-main .trio-frame {
+  --trio-radius: clamp(20px, 3.6vw, 34px);
+  --trio-pad: clamp(3.5px, 0.65vw, 7px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 28px 60px -14px rgba(0, 0, 0, 0.95);
+}
+
+.trio-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: calc(var(--trio-radius) - var(--trio-pad));
+  overflow: hidden;
+  background: #000;
 }
 
 /* ============================================================
-   MOBILE-ONLY BORDERLESS & SEAMLESS DESIGN (@media max-width: 767px)
-   Removes repetitive bulky shapes and box-in-box cages on mobile,
-   while preserving Desktop 100% rich, interactive, and intact.
+   Minimal Community Social Dock (Bottom-Right, Subtle & Clean)
    ============================================================ */
-@media (max-width: 767px) {
-  /* 1. Transform bulky rectangular bento cards into clean, borderless blocks */
-  .bento-card-pro {
-    background: transparent !important;
-    border: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    padding-top: 20px !important;
-    padding-bottom: 24px !important;
-  }
-
-  .bento-card-pro:last-child {
-    border-bottom: none !important;
-  }
-
-  /* 2. Flatten inner nested boxes (eliminating boxes inside boxes) */
-  .bento-card-pro div[class*="bg-[#070B10]"],
-  .bento-card-pro div[class*="bg-slate-900"] {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border: 1px solid rgba(255, 255, 255, 0.06) !important;
-    border-radius: 16px !important;
-    box-shadow: none !important;
-  }
-
-  /* 3. Section spacing optimization for mobile */
-  section {
-    padding-top: 3rem !important;
-    padding-bottom: 3rem !important;
-  }
-
-  /* 4. Interactive focal points remain crisp */
-  #btn-panic-trigger {
-    border-radius: 9999px !important;
-  }
+.floating-social-dock {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(18, 21, 28, 0.92);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.7);
 }
+
+.social-dock-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9CA3AF;
+  text-decoration: none;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.social-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+}
+
+.social-dock-btn.tg-btn:hover { color: #38BDF8; }
+.social-dock-btn.yt-btn:hover { color: #F87171; }
+.social-dock-btn.fb-btn:hover { color: #60A5FA; }

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Helpniche — পর্ন ও ডিজিটাল আসক্তি মুক্তি এবং আত্মনিয়ন্ত্রণ অ্যাপ</title>
+  <meta name="description" content="Helpniche — পর্ন ও অ্যাডাল্ট সাইট ব্লকার, রিলস ও শর্টস ফিল্টার, লোকাল ডিএনএস সুরক্ষা, ফোকাস টাইমার, দৈনিক রুটিন এবং অ্যান্টি-আনইনস্টল সিস্টেম।">
+
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bangla: ['Kalpurush', 'Hind Siliguri', 'sans-serif'],
+            kalpurush: ['Kalpurush', 'sans-serif'],
+            hind: ['Hind Siliguri', 'sans-serif'],
+            highlight: ['Hind Siliguri', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-zinc-100 antialiased selection:bg-emerald-500 selection:text-zinc-950 font-bangla relative">
+
+  <!-- Header -->
+  <header class="sticky top-0 left-0 right-0 z-40 nav-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/10 flex-shrink-0">
+            <img src="assets/images/logo.jpg" alt="Helpniche Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="leading-none">
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">Helpniche</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">ডিজিটাল সংযম ও সুরক্ষা</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
+          <a href="#shield-security" class="hover:text-zinc-100 transition-colors">সুরক্ষা ফিল্টার</a>
+          <a href="#focus-routine" class="hover:text-zinc-100 transition-colors">ফোকাস ও রুটিন</a>
+          <a href="#streak-tracking" class="hover:text-zinc-100 transition-colors">স্ট্রিক ও SOS</a>
+          <a href="#anti-tamper" class="hover:text-zinc-100 transition-colors">অ্যান্টি-আনইনস্টল</a>
+          <a href="#installation" class="hover:text-zinc-100 transition-colors">ইনস্টলেশন</a>
+          <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a href="https://github.com/ismailvai548-dotcom/helpniche-web/releases/download/v1.0.0/Helpniche.apk" download="Helpniche.apk" class="btn-download-action btn-primary-emerald inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>APK ডাউনলোড</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
+      <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
+      <a href="#shield-security" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সুরক্ষা ফিল্টার</a>
+      <a href="#focus-routine" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ফোকাস ও রুটিন</a>
+      <a href="#streak-tracking" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">স্ট্রিক ও প্যানিক SOS</a>
+      <a href="#anti-tamper" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">অ্যান্টি-আনইনস্টল</a>
+      <a href="#installation" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ইনস্টলেশন গাইড</a>
+      <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+
+      <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
+        <span class="block">পর্ন ও অ্যাডাল্ট আসক্তি থেকে মুক্তি</span>
+        <span class="block text-zinc-300 mt-1">এক সুস্থ, আত্মনিয়ন্ত্রিত জীবন</span>
+      </h1>
+
+      <p class="hero-fluid-sub max-w-xl mx-auto">
+        অশ্লীল ওয়েবসাইট, অন্তহীন রিলস স্ক্রলিং এবং ক্ষতিকর অভ্যাস থেকে নিজেকে দূরে রেখে কাজের মনোযোগ ও মানসিক শৃঙ্খলা ফিরিয়ে আনার নির্ভরযোগ্য অ্যান্ড্রয়েড অ্যাপ।
+      </p>
+
+      <div class="pt-2 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/ismailvai548-dotcom/helpniche-web/releases/download/v1.0.0/Helpniche.apk" download="Helpniche.apk" class="btn-download-action btn-primary-emerald inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span class="font-outfit font-bold">Download Helpniche APK</span>
+          </a>
+          <a href="about-app.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>বিস্তারিত গাইড</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-1">
+          <span>সংস্করণ v1.0</span>
+          <span class="text-zinc-600">•</span>
+          <span>৬.২ MB (Android)</span>
+          <span class="text-zinc-600">•</span>
+          <span>কোনো রুট বা বিজ্ঞাপন নেই</span>
+        </div>
+      </div>
+
+      <!-- 3-Phone Upright Showcase -->
+      <div class="pt-6 sm:pt-8 relative mx-auto">
+        <div class="helpniche-trio-stage" aria-label="Helpniche App Screens">
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/helpniche-routine.jpg" alt="রুটিন ও আমল স্ক্রিন" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-main">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screen-home.png" alt="Helpniche হোম ড্যাশবোর্ড" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/helpniche-streak.jpg" alt="Iron Will স্ট্রিক স্ক্রিন" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Highlights Strip -->
+  <section class="py-10 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">অফিশিয়াল ও নিরাপদ</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">কোনো ক্ষতিকর কোড বা ম্যালওয়্যার ছাড়াই সরাসরি যাচাইকৃত রিলিজ।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">সম্পূর্ণ লোকাল প্রাইভেসি</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">ব্রাউজিং হিস্ট্রি বা ব্যক্তিগত তথ্য বাইরের কোনো সার্ভারে যায় না।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">বিজ্ঞাপনমুক্ত ও ফ্রি</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">জনকল্যাণমূলক উদ্যোগ—কোনো অ্যাড বা সাবস্ক্রিপশন চার্জ নেই।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">অ্যান্টি-আনইনস্টল লক</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">হঠকারী সিদ্ধান্তে অ্যাপ মুছে ফেলা রোধে টেলিগ্রাম ওটিপি যাচাই ব্যবস্থা।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shield & Blocker Section -->
+  <section id="shield-security" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-emerald-400">সুরক্ষা ও ফিল্টারিং</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">স্মার্টফোনের ক্ষতিকর কন্টেন্ট ও বিভ্রান্তি রোধ</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          পর্নোগ্রাফি, পপআপ বিজ্ঞাপন এবং শর্ট ভিডিওর আসক্তি ঠেকাতে চার স্তরের সুরক্ষা ব্যবস্থা একসাথে কাজ করে।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <div class="product-card p-6 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-emerald-400">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">Helpniche সেফ ব্রাউজার</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            বিল্ট-ইন ফিল্টার যুক্ত ব্রাউজার যা অ্যাডাল্ট সাইট, পপআপ বিজ্ঞাপন, ব্যানার এবং অবাঞ্ছিত রিডাইরেক্ট লিংক স্বয়ংক্রিয়ভাবে ব্লক রাখে। পড়াশোনা ও দৈনন্দিন ব্রাউজিং থাকে পরিচ্ছন্ন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-emerald-400">
+            <i data-lucide="clapperboard" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">রিলস ও শর্টস ব্লকার</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            Instagram Reels, Facebook Reels এবং YouTube Shorts চালু হলেই তা শনাক্ত করে মূল ফিডে ফিরিয়ে আনে—ফলে প্রয়োজনীয় মেসেজ বা ভিডিও দেখা গেলেও ঘণ্টার পর ঘণ্টা স্ক্রলিং বন্ধ থাকে।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-emerald-400">
+            <i data-lucide="shield" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">লোকাল ডিএনএস ফিল্টার</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            বাইরের কোনো সার্ভারে ট্রাফিক না পাঠিয়ে ফোনের ভেতরেই লোকাল ডিএনএস ফিল্টার চালু রাখে, যা সিস্টেম-ওয়াইড পর্ন ডোমেন ও বিজ্ঞাপন ব্লক করে।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <div class="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-emerald-400">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-lg font-bold text-white">অ্যাপ ব্লকার</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            যেসব অ্যাপ আসক্তি বা সময় নষ্টের কারণ, সেগুলোকে ব্ল্যাকলিস্টে যুক্ত করলে খোলার চেষ্টামাত্র সতর্কবার্তা দেখিয়ে অ্যাপটি বন্ধ করে দেয়।
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Focus & Routine Section -->
+  <section id="focus-routine" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-emerald-400">একাগ্রতা ও দৈনন্দিন শৃঙ্খলা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">ডিপ ফোকাস লক ও ৫টি রুটিন মডিউল</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          পড়াশোনা বা কাজের সময় নোটিফিকেশন বন্ধ রেখে মনোযোগ ধরে রাখা এবং প্রতিদিনের ভালো অভ্যাস বজায় রাখার টুলস।
+        </p>
+      </div>
+
+      <!-- Interactive Pomodoro Focus Card -->
+      <div class="product-card p-6 sm:p-9 mb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <div class="lg:col-span-7 space-y-5">
+            <h3 class="text-xl sm:text-2xl font-bold text-white">পোমোডোরো লক ও অফলাইন অ্যাম্বিয়েন্ট অডিও</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              নির্দিষ্ট সময়ের জন্য ফোকাস মোড চালু করলে অন্য অ্যাপে যাওয়া বন্ধ থাকে। মনোযোগ ধরে রাখতে অফলাইনে কোরআন তিলাওয়াত, দরূদ শরীফ, বৃষ্টির শব্দ অথবা হোয়াইট নয়েজ শোনা যায়।
+            </p>
+
+            <div class="space-y-2">
+              <span class="text-xs text-zinc-400 block">সময় নির্বাচন করে প্রিভিউ দেখুন:</span>
+              <div class="flex flex-wrap gap-2 text-xs font-outfit">
+                <button type="button" data-time="15:00" data-offset="120" class="focus-time-pill px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold transition-colors cursor-pointer">
+                  ১৫ মিনিট
+                </button>
+                <button type="button" data-time="25:00" data-offset="75" class="focus-time-pill px-3.5 py-1.5 rounded-lg bg-emerald-500 text-zinc-950 border border-emerald-400 font-semibold transition-colors cursor-pointer">
+                  ২৫ মিনিট
+                </button>
+                <button type="button" data-time="45:00" data-offset="40" class="focus-time-pill px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold transition-colors cursor-pointer">
+                  ৪৫ মিনিট
+                </button>
+                <button type="button" data-time="60:00" data-offset="15" class="focus-time-pill px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-300 font-semibold transition-colors cursor-pointer">
+                  ৬০ মিনিট
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip"><i data-lucide="book-open" class="w-3.5 h-3.5 text-zinc-400"></i>কোরআন তিলাওয়াত</span>
+              <span class="spec-chip"><i data-lucide="heart" class="w-3.5 h-3.5 text-zinc-400"></i>দরূদ শরীফ</span>
+              <span class="spec-chip"><i data-lucide="cloud-rain" class="w-3.5 h-3.5 text-zinc-400"></i>বৃষ্টির শব্দ</span>
+              <span class="spec-chip"><i data-lucide="wind" class="w-3.5 h-3.5 text-zinc-400"></i>হোয়াইট নয়েজ</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="p-6 rounded-2xl bg-[#0B0D12] border border-white/[0.08] w-full max-w-xs text-center space-y-4">
+              <div class="relative w-32 h-32 mx-auto flex items-center justify-center">
+                <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="42" stroke="rgba(255, 255, 255, 0.08)" stroke-width="5" fill="transparent" />
+                  <circle id="focus-ring-progress" cx="50" cy="50" r="42" stroke="#10B981" stroke-width="5" fill="transparent" stroke-dasharray="264" stroke-dashoffset="75" stroke-linecap="round" class="transition-all duration-500" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="focus-timer-clock" class="text-2xl font-bold text-white font-mono">25:00</span>
+                  <span class="text-[11px] text-zinc-400 mt-0.5">ফোকাস সেশন</span>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-zinc-900/80 border border-white/[0.06] flex items-center justify-between px-4">
+                <div class="flex items-center gap-2 text-xs text-zinc-300">
+                  <i data-lucide="headphones" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span>অ্যাম্বিয়েন্ট অডিও</span>
+                </div>
+                <div class="sound-bars">
+                  <span class="sound-bar"></span>
+                  <span class="sound-bar"></span>
+                  <span class="sound-bar"></span>
+                  <span class="sound-bar"></span>
+                  <span class="sound-bar"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 5 Routine Modules -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="product-card p-5 space-y-2">
+          <div class="text-xs font-outfit text-zinc-500 font-semibold">01</div>
+          <h4 class="text-sm font-bold text-white">ডেইলি টার্গেট</h4>
+          <p class="text-zinc-400 text-xs leading-relaxed">প্রতিদিনের নির্দিষ্ট দরূদ বা জিকিরের লক্ষ্যমাত্রা (১০০/৫০০ বার) নির্ধারণ ও অগ্রগতি হিসাব।</p>
+        </div>
+
+        <div class="product-card p-5 space-y-2">
+          <div class="text-xs font-outfit text-zinc-500 font-semibold">02</div>
+          <h4 class="text-sm font-bold text-white">ডিজিটাল তসবিহ</h4>
+          <p class="text-zinc-400 text-xs leading-relaxed">স্ক্রিনে না তাকিয়েও ফুলস্ক্রিন টাচ প্যাড ও ভাইব্রেশন ফিডব্যাকের মাধ্যমে জিকির গণনা।</p>
+        </div>
+
+        <div class="product-card p-5 space-y-2">
+          <div class="text-xs font-outfit text-zinc-500 font-semibold">03</div>
+          <h4 class="text-sm font-bold text-white">শর্তযুক্ত অ্যালার্ম</h4>
+          <p class="text-zinc-400 text-xs leading-relaxed">নির্ধারিত দোয়া পাঠ বা শর্ত পূরণ ছাড়া অ্যালার্ম বন্ধ না হওয়ার সুবিধা।</p>
+        </div>
+
+        <div class="product-card p-5 space-y-2">
+          <div class="text-xs font-outfit text-zinc-500 font-semibold">04</div>
+          <h4 class="text-sm font-bold text-white">অটো ভাইব্রেট</h4>
+          <p class="text-zinc-400 text-xs leading-relaxed">নামাজের ওয়াক্ত বা ক্লাসের সময়ে ফোন স্বয়ংক্রিয়ভাবে সাইলেন্ট হয়ে সময় শেষে স্বাভাবিক মোডে ফেরা।</p>
+        </div>
+
+        <div class="product-card p-5 space-y-2">
+          <div class="text-xs font-outfit text-zinc-500 font-semibold">05</div>
+          <h4 class="text-sm font-bold text-white">আনলক গার্ড</h4>
+          <p class="text-zinc-400 text-xs leading-relaxed">ফোন আনলক করলেই সচেতন করতে সংক্ষিপ্ত দরূদ বা রিমাইন্ডার অডিও চালু হওয়া।</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Streak & Panic SOS -->
+  <section id="streak-tracking" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-emerald-400">অভ্যাস পরিবর্তন ও জরুরি সহায়তা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Iron Will স্ট্রিক ট্র্যাকার ও প্যানিক SOS</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          কতদিন ক্ষতিকর অভ্যাস থেকে মুক্ত আছেন তার লাইভ হিসাব এবং তীব্র তাড়নার মুহূর্তে তাৎক্ষণিক শ্বাস-প্রশ্বাস গাইড।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <div class="lg:col-span-7 product-card p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-3 border-b border-white/[0.07] pb-4">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="flame" class="w-5 h-5 text-emerald-400"></i>
+                <h3 class="text-lg font-bold text-white">লাইভ স্ট্রিক ও মাইলস্টোন</h3>
+              </div>
+              <span class="text-xs text-zinc-400">হোমস্ক্রিন উইজেট সাপোর্ট</span>
+            </div>
+
+            <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+              ১, ৩, ৭, ১৫, ৩০ ও ৯০ দিনের মাইলস্টোন অর্জনে ধাপে ধাপে পদবী আপগ্রেড হয় এবং ফোনের হোম স্ক্রিনে স্ট্রিক উইজেট পিন করে রাখা যায়।
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-white/[0.025] border border-white/[0.06] space-y-1.5">
+            <div class="text-xs font-bold text-zinc-200">রিল্যাপ্স নোট ও কারণ বিশ্লেষণ</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">
+              কখনো আত্মনিয়ন্ত্রণ হারালে রিসেট করার সময় কী কারণে ছন্দপতন হলো (গভীর রাতে ফোন ব্যবহার, একাকীত্ব বা মানসিক চাপ) তা লিখে রাখা যায়—যাতে একই ভুলের পুনরাবৃত্তি না ঘটে।
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 product-card p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400">
+              <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">জরুরি প্যানিক SOS</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              হঠাৎ খারাপ চিন্তা বা তীব্র তাড়না তৈরি হলে এই বাটনে চাপ দিলেই ৪-৭-৮ শ্বাসের ব্যায়াম ও বাস্তবসম্মত নির্দেশনা চালু হয়, যা কয়েক মিনিটের মধ্যে অস্থিরতা কমাতে সাহায্য করে।
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <button id="btn-panic-trigger" type="button" class="btn-primary-rose w-full py-3 px-5 text-xs sm:text-sm">
+              প্যানিক SOS প্রিভিউ দেখুন
+            </button>
+            <span class="text-[11px] text-zinc-500 block text-center">ক্লিক করে ৪-৭-৮ শ্বাসের গাইডটি দেখুন</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Anti-Tamper Section -->
+  <section id="anti-tamper" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-emerald-400">অ্যান্টি-আনইনস্টল সুরক্ষা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">হঠকারী সিদ্ধান্তে অ্যাপ বন্ধ বা মুছে ফেলা রোধ</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          দুর্বল মুহূর্তে নিজেই প্রটেকশন বন্ধ করে ফেলার প্রবণতা ঠেকাতে তিন স্তরের লক সিস্টেম রাখা হয়েছে।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">ডিভাইস অ্যাডমিন পলিসি</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            Device Admin সক্রিয় থাকায় সাধারণ উপায়ে অ্যাপ আনইনস্টল অপশন লক থাকে।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="settings" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">সেটিংস গার্ড</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            ফোনের সেটিংসে গিয়ে Force Stop বা পারমিশন বন্ধ করার চেষ্টা করলে স্বয়ংক্রিয়ভাবে হোমস্ক্রিনে ফিরিয়ে দেয়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="key-round" class="w-5 h-5 text-emerald-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">টেলিগ্রাম বট ওটিপি আনলক</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+            জরুরি প্রয়োজনে আনইনস্টল করতে হলে অফিশিয়াল টেলিগ্রাম বটের মাধ্যমে রিকোয়েস্ট পাঠিয়ে সাময়িক ওটিপি নিতে হয়।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- App Interface Preview -->
+  <section id="showcase" class="py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-2xl mx-auto mb-10 space-y-2">
+        <span class="section-eyebrow text-emerald-400">অ্যাপ ইন্টারফেস</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">ভেতরের স্ক্রিনসমূহ</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button type="button" data-screen="home" class="screen-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-zinc-100 text-zinc-950 border-zinc-100 cursor-pointer">
+          ১. হোম ড্যাশবোর্ড
+        </button>
+        <button type="button" data-screen="streak" class="screen-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
+          ২. Iron Will স্ট্রিক
+        </button>
+        <button type="button" data-screen="routine" class="screen-tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors bg-zinc-900 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
+          ৩. রুটিন ও আমল
+        </button>
+      </div>
+
+      <div class="product-card p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="phone-mockup-frame w-full max-w-[240px]">
+            <div class="phone-screen aspect-[9/19.5]">
+              <img id="showcase-screen-img" src="assets/images/screen-home.png" alt="Helpniche Interface Preview" class="w-full h-full object-cover transition-opacity duration-200">
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+          <h3 id="showcase-screen-title" class="text-xl sm:text-2xl font-bold text-white">
+            হোম ড্যাশবোর্ড ও নেটওয়ার্ক সুরক্ষা
+          </h3>
+          <p id="showcase-screen-desc" class="text-zinc-400 text-xs sm:text-base leading-relaxed">
+            এক নজরে সুরক্ষা স্ট্যাটাস, সোশ্যাল ও নেটওয়ার্ক কন্ট্রোল, প্যানিক বাটন এবং দৈনিক রিমাইন্ডার।
+          </p>
+          <ul class="space-y-2 pt-1 text-xs sm:text-sm text-zinc-300">
+            <li class="flex items-center gap-2 justify-center lg:justify-start"><i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i><span>ব্যাটারি সাশ্রয়ী ডার্ক অ্যামোলেড ইন্টারফেস</span></li>
+            <li class="flex items-center gap-2 justify-center lg:justify-start"><i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i><span>এক ক্লিকে বাংলা ও ইংরেজি ভাষা পরিবর্তন</span></li>
+            <li class="flex items-center gap-2 justify-center lg:justify-start"><i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i><span>সহজ অনবোর্ডিং ও পারমিশন গাইড</span></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Installation Steps -->
+  <section id="installation" class="py-16 sm:py-20 section-alt">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-emerald-400">ইনস্টলেশন গাইড</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">৩টি সহজ ধাপে ফোনে সেটআপ করুন</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="product-card p-6 space-y-2.5">
+          <span class="text-xs font-outfit font-bold text-emerald-400">ধাপ ০১</span>
+          <h3 class="text-base sm:text-lg font-bold text-white">APK ডাউনলোড করুন</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">উপরের ডাউনলোড বাটনে ক্লিক করে ৬.২ মেগাবাইটের অফিশিয়াল APK ফাইলটি ফোনে নামিয়ে নিন।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <span class="text-xs font-outfit font-bold text-emerald-400">ধাপ ০২</span>
+          <h3 class="text-base sm:text-lg font-bold text-white">ইনস্টল পারমিশন দিন</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">ফাইলটি ওপেন করে ব্রাউজারের জন্য <strong>Allow from this source</strong> অপশনটি অন করে ইনস্টল করুন।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <span class="text-xs font-outfit font-bold text-emerald-400">ধাপ ০৩</span>
+          <h3 class="text-base sm:text-lg font-bold text-white">সুরক্ষা চালু করুন</h3>
+          <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">অ্যাপ খুলে প্রয়োজনীয় ফিল্টার ও আপনার প্রতিদিনের লক্ষ্য সেট করে নিন।</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-10 space-y-2">
+        <span class="section-eyebrow text-emerald-400">জিজ্ঞাসা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সাধারণ প্রশ্ন ও উত্তর</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>অ্যাপটি কীভাবে আসক্তি কমাতে কাজ করে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            Helpniche তিনটি স্তরে কাজ করে: ১. ক্ষতিকর ওয়েবসাইট ও শর্ট ভিডিও রিয়েল-টাইমে ব্লক করে, ২. পোমোডোরো ফোকাস সেশনের মাধ্যমে কাজের মনোযোগ ধরে রাখে, এবং ৩. স্ট্রিক ট্র্যাকিং ও প্যানিক SOS-এর মাধ্যমে আত্মনিয়ন্ত্রণ বজায় রাখতে সহায়তা করে।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>জরুরি প্রয়োজনে আনইনস্টল করতে চাইলে কী করতে হবে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            অ্যাপের ভেতরে কোনো স্থায়ী মাস্টার পাসওয়ার্ড নেই। জরুরি প্রয়োজনে আমাদের অফিশিয়াল টেলিগ্রাম বটের মাধ্যমে রিকোয়েস্ট পাঠালে যাচাই সাপেক্ষে সাময়িক আনলক ওটিপি দেওয়া হয়।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>ব্যক্তিগত ব্রাউজিং ডাটা কি নিরাপদ থাকে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            হ্যাঁ। লোকাল ডিএনএস ফিল্টার সম্পূর্ণ আপনার ফোনের ভেতরেই কাজ করে—কোনো ব্রাউজিং হিস্ট্রি বা ব্যক্তিগত তথ্য বাইরের সার্ভারে পাঠানো হয় না।
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="pb-16 sm:pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-8 sm:p-12 text-center space-y-5">
+        <img src="assets/images/logo.jpg" alt="Helpniche" class="w-14 h-14 mx-auto rounded-2xl object-cover border border-white/10">
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সুশৃঙ্খল ডিজিটাল অভ্যাসে ফিরে আসুন</h2>
+        <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
+          মাত্র ৬.২ মেগাবাইটের অফিশিয়াল Helpniche অ্যাপটি ফোনে ইনস্টল করে আজ থেকেই শুরু করুন।
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/ismailvai548-dotcom/helpniche-web/releases/download/v1.0.0/Helpniche.apk" download="Helpniche.apk" class="btn-download-action btn-primary-emerald inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Helpniche APK</span>
+          </a>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store-এ ফিরুন</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] bg-[#07080B] py-10 text-zinc-400 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/logo.jpg" alt="Helpniche Logo" class="w-7 h-7 rounded-lg object-cover border border-white/10">
+          <div>
+            <span class="text-sm font-bold text-white font-outfit block leading-tight">Helpniche</span>
+            <span class="text-[11px] text-zinc-500">Niche Store ইকোসিস্টেম</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-white transition-colors">স্টোর</a>
+          <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
+          <a href="niche-storage.html" class="hover:text-white transition-colors">Niche Storage</a>
+          <a href="niche-player.html" class="hover:text-white transition-colors">Niche Player</a>
+          <a href="about-app.html" class="hover:text-white transition-colors">পরিচিতি</a>
+        </div>
+
+        <div class="text-xs text-zinc-500 text-center md:text-right space-y-0.5">
+          <div>&copy; ২০২৬ Helpniche Software Technologies</div>
+          <div class="text-[11px] text-zinc-400">Developed by <span class="text-zinc-200 font-medium font-outfit">RM Rasel Hossain</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Community Links -->
+  <div class="floating-social-dock" title="অফিশিয়াল কমিউনিটি">
+    <a href="https://t.me/Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn tg-btn" title="Telegram">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-3.237 15.26c-.161.761-.598.946-1.233.585l-4.992-3.68-2.408 2.318c-.266.257-.49.472-.997.472l.358-5.083 9.25-8.358c.403-.359-.088-.559-.626-.201L6.34 11.758l-4.394-1.443z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn yt-btn" title="YouTube">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn fb-btn" title="Facebook">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+
+  <!-- Panic SOS Modal -->
+  <div id="panic-sos-modal" class="fixed inset-0 z-50 flex items-center justify-center modal-backdrop px-4 hidden">
+    <div class="bg-[#12151C] border border-white/15 rounded-2xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-5">
+      <div class="w-12 h-12 mx-auto rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center border border-rose-500/25">
+        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+      </div>
+
+      <div class="space-y-1">
+        <span class="text-xs text-zinc-400">জরুরি শ্বাস-প্রশ্বাস গাইড</span>
+        <h3 class="text-xl font-bold text-white">ধীরে শ্বাস নিন, মন শান্ত রাখুন</h3>
+      </div>
+
+      <div class="p-4 rounded-xl bg-[#0B0D12] border border-white/[0.07] space-y-2">
+        <div class="text-xs text-zinc-400">৪-৭-৮ শ্বাসের অনুশীলন</div>
+        <div id="breathing-phase-text" class="text-base sm:text-lg font-bold text-emerald-400 py-1">
+          ৪ সেকেন্ড ধীরে শ্বাস নিন...
+        </div>
+        <p class="text-[11px] text-zinc-500">৪ সেকেন্ড শ্বাস নিন • ৭ সেকেন্ড ধরে রাখুন • ৮ সেকেন্ড ধীরে ছাড়ুন</p>
+      </div>
+
+      <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs text-zinc-300 flex items-center gap-2.5 text-left">
+        <i data-lucide="droplets" class="w-4 h-4 text-zinc-400 flex-shrink-0"></i>
+        <span>ফোনটি রেখে চোখে-মুখে ঠান্ডা পানির ঝাপটা দিন এবং নিজের অবস্থান পরিবর্তন করুন।</span>
+      </div>
+
+      <button id="btn-panic-close" type="button" class="btn-primary-emerald w-full py-2.5 text-sm cursor-pointer">
+        বন্ধ করুন
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+    <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
+      <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">Helpniche APK</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড শুরু হয়েছে।</p>
+      </div>
+      <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="assets/js/main.js?v=8"></script>
+
+</body>
+</html>

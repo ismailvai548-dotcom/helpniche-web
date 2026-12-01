@@ -16,24 +16,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Download Trigger Toast Notification (Only on user click, 4s auto-dismiss)
+  // 2. Clean Toast Notification
   const downloadBtns = document.querySelectorAll('.btn-download-action');
+  const pendingAppBtns = document.querySelectorAll('[data-app-pending]');
+  const demoAppBtns = document.querySelectorAll('[data-app-demo]');
   const toast = document.getElementById('download-toast');
+  const toastTitle = toast ? toast.querySelector('h4') : null;
+  const toastBody = toast ? toast.querySelector('p') : null;
   const toastClose = document.getElementById('toast-close');
   let toastTimer = null;
 
+  function showToast(titleText, bodyText) {
+    if (!toast) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (toastTitle) toastTitle.textContent = titleText;
+    if (toastBody) toastBody.textContent = bodyText;
+
+    toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    toastTimer = setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+    }, 4000);
+  }
+
   downloadBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      if (toast) {
-        if (toastTimer) clearTimeout(toastTimer);
+      showToast(
+        'Helpniche APK ডাউনলোড শুরু হয়েছে',
+        'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
+      );
+    });
+  });
 
-        toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
-        toast.classList.add('translate-y-0', 'opacity-100');
+  pendingAppBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const appName = btn.getAttribute('data-app-pending') || 'App';
+      showToast(
+        `${appName} — রিলিজ প্রস্তুতি চলছে`,
+        `${appName}-এর অফিশিয়াল APK ডাউনলোড লিংক শীঘ্রই যুক্ত হবে।`
+      );
+    });
+  });
 
-        toastTimer = setTimeout(() => {
-          toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-        }, 4000);
-      }
+  demoAppBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const appName = btn.getAttribute('data-app-demo') || 'App';
+      showToast(
+        `${appName} APK — শীঘ্রই আসছে`,
+        `${appName}-এর অফিশিয়াল ডাউনলোড লিংক শীঘ্রই এখানে যুক্ত করা হবে।`
+      );
     });
   });
 
@@ -44,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Interactive Focus Lock Preset Switcher
+  // 3. Interactive Focus Timer Preset Switcher (helpniche.html)
   const focusPills = document.querySelectorAll('.focus-time-pill');
   const focusTimerDisplay = document.getElementById('focus-timer-clock');
   const focusProgressCircle = document.getElementById('focus-ring-progress');
@@ -55,19 +87,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const offsetVal = pill.getAttribute('data-offset') || '75';
 
       focusPills.forEach(p => {
-        p.classList.remove('bg-emerald-500', 'text-slate-950', 'border-emerald-400');
-        p.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+        p.classList.remove('bg-emerald-500', 'text-zinc-950', 'border-emerald-400');
+        p.classList.add('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
       });
 
-      pill.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
-      pill.classList.add('bg-emerald-500', 'text-slate-950', 'border-emerald-400');
+      pill.classList.remove('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
+      pill.classList.add('bg-emerald-500', 'text-zinc-950', 'border-emerald-400');
 
       if (focusTimerDisplay) focusTimerDisplay.textContent = timeVal;
       if (focusProgressCircle) focusProgressCircle.style.strokeDashoffset = offsetVal;
     });
   });
 
-  // 4. Interactive Showcase Screenshot Switcher
+  // 4. Interactive App Screen Switcher (helpniche.html)
   const screenTabs = document.querySelectorAll('.screen-tab-btn');
   const screenImg = document.getElementById('showcase-screen-img');
   const screenTitle = document.getElementById('showcase-screen-title');
@@ -76,18 +108,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const screenData = {
     home: {
       src: 'assets/images/screen-home.png',
-      title: 'হোম ড্যাশবোর্ড ও ডিজিটাল ফায়ারওয়াল',
-      desc: 'লাইভ প্রটেকশন স্ট্যাটাস, দৈনিক হাদিস ও বাণী, এমার্জেন্সি প্যানিক বাটন এবং এক-ক্লিকে কুইক দরূদ ও তসবিহ গণনা।'
+      title: 'হোম ড্যাশবোর্ড ও নেটওয়ার্ক সুরক্ষা',
+      desc: 'এক নজরে সুরক্ষা স্ট্যাটাস, সোশ্যাল ও নেটওয়ার্ক কন্ট্রোল, প্যানিক বাটন এবং দৈনিক রিমাইন্ডার।'
     },
     streak: {
-      src: 'assets/images/screen-streak.png',
-      title: 'Iron Will — অবিচল ইচ্ছাশক্তি ও স্ট্রিক ট্র্যাকার',
-      desc: 'সেকেন্ড ধরে লাইভ টাইম কাউন্টার, মাইলস্টোন সেলিব্রেশন উইন্ডো এবং ভুল থেকে শেখার জন্য বৈজ্ঞানিক রিল্যাপ্স রিসেট ফর্ম।'
+      src: 'assets/images/screens/helpniche-streak.jpg',
+      title: 'Iron Will — লাইভ স্ট্রিক ও লক্ষ্য ট্র্যাকার',
+      desc: 'সেকেন্ড ধরে ক্লিন ডে গণনা, মাইলস্টোন ব্যাজ এবং রিল্যাপ্সের কারণ নোট করে নিজেকে শুধরে নেওয়ার সুবিধা।'
     },
     routine: {
-      src: 'assets/images/screen-routine.png',
-      title: 'রুটিন পোর্টাল — ৫টি ডেডিকেটেড মডিউল',
-      desc: 'ডেইলি টার্গেট, ডায়নামিক টাচ তসবিহ, শর্তযুক্ত অ্যালার্ম, নামাজের অটো-ভাইব্রেট এবং স্ক্রিন আনলক গার্ড নিরাপত্তা।'
+      src: 'assets/images/screens/helpniche-routine.jpg',
+      title: 'রুটিন ও দৈনন্দিন আমল',
+      desc: 'ডেইলি টার্গেট, ডিজিটাল তসবিহ, নামাজের অ্যালার্ম, অটো সাইলেন্ট এবং আনলক গার্ড—সব এক জায়গায়।'
     }
   };
 
@@ -96,11 +128,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const target = tab.getAttribute('data-screen');
       if (screenData[target] && screenImg) {
         screenTabs.forEach(t => {
-          t.classList.remove('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-400');
-          t.classList.add('bg-slate-900/60', 'border-slate-800', 'text-slate-400');
+          t.classList.remove('bg-zinc-100', 'text-zinc-950', 'border-zinc-100');
+          t.classList.add('bg-zinc-900', 'border-zinc-800', 'text-zinc-400');
         });
-        tab.classList.remove('bg-slate-900/60', 'border-slate-800', 'text-slate-400');
-        tab.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-400');
+        tab.classList.remove('bg-zinc-900', 'border-zinc-800', 'text-zinc-400');
+        tab.classList.add('bg-zinc-100', 'text-zinc-950', 'border-zinc-100');
 
         screenImg.style.opacity = '0';
         setTimeout(() => {
@@ -113,62 +145,48 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Panic SOS Interactive Simulation Modal
+  // 5. Panic SOS Modal with Accurate 4-7-8 Breathing Cadence (helpniche.html)
   const panicTriggerBtn = document.getElementById('btn-panic-trigger');
   const panicModal = document.getElementById('panic-sos-modal');
   const panicCloseBtn = document.getElementById('btn-panic-close');
   const breathingCounter = document.getElementById('breathing-phase-text');
-  let breathingInterval = null;
+  let breathingTimeout = null;
 
-  function runBreathingCycle() {
-    let step = 0;
+  function startBreathingCycle() {
     const phases = [
-      '৪ সেকেন্ড গভীর শ্বাস নিন...',
-      '৭ সেকেন্ড শ্বাস ধরে রাখুন...',
-      '৮ সেকেন্ড ধীরে ধীরে শ্বাস ছাড়ুন...'
+      { text: '৪ সেকেন্ড ধীরে শ্বাস নিন...', duration: 4000 },
+      { text: '৭ সেকেন্ড শ্বাস ধরে রাখুন...', duration: 7000 },
+      { text: '৮ সেকেন্ড ধীরে শ্বাস ছাড়ুন...', duration: 8000 }
     ];
-    if (breathingCounter) breathingCounter.textContent = phases[0];
+    let step = 0;
 
-    breathingInterval = setInterval(() => {
+    function nextPhase() {
+      if (!breathingCounter) return;
+      breathingCounter.textContent = phases[step].text;
+      const wait = phases[step].duration;
       step = (step + 1) % phases.length;
-      if (breathingCounter) breathingCounter.textContent = phases[step];
-    }, 4500);
+      breathingTimeout = setTimeout(nextPhase, wait);
+    }
+
+    if (breathingTimeout) clearTimeout(breathingTimeout);
+    nextPhase();
   }
 
   if (panicTriggerBtn && panicModal) {
     panicTriggerBtn.addEventListener('click', () => {
       panicModal.classList.remove('hidden');
-      runBreathingCycle();
+      startBreathingCycle();
     });
   }
 
   if (panicCloseBtn && panicModal) {
     panicCloseBtn.addEventListener('click', () => {
       panicModal.classList.add('hidden');
-      if (breathingInterval) clearInterval(breathingInterval);
+      if (breathingTimeout) clearTimeout(breathingTimeout);
     });
   }
 
-  // 6. Donation / Hadia Copy Button
-  const copyBtns = document.querySelectorAll('.btn-copy-number');
-  copyBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const num = btn.getAttribute('data-number');
-      if (num) {
-        navigator.clipboard.writeText(num).then(() => {
-          const original = btn.innerHTML;
-          btn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span>কপি হয়েছে!</span>';
-          if (window.lucide) lucide.createIcons();
-          setTimeout(() => {
-            btn.innerHTML = original;
-            if (window.lucide) lucide.createIcons();
-          }, 2500);
-        });
-      }
-    });
-  });
-
-  // 7. FAQ Accordion Toggle
+  // 6. FAQ Accordion Toggle
   const faqToggles = document.querySelectorAll('.faq-toggle');
   faqToggles.forEach(toggle => {
     toggle.addEventListener('click', () => {
@@ -185,4 +203,151 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // 7. Hero Single-Phone Scan-Wipe Showcase (index.html)
+  const scanBaseImg = document.getElementById('scanner-img-base');
+  const scanNextImg = document.getElementById('scanner-img-next');
+  const scanBeam = document.getElementById('scanner-beam');
+  const scanPills = document.querySelectorAll('.scan-app-pill');
+
+  if (scanBaseImg && scanNextImg && scanBeam) {
+    const appSlides = [
+      { name: 'Helpniche', src: 'assets/images/screen-home.png' },
+      { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg' },
+      { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg' },
+      { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
+      { name: 'Studify', src: 'assets/images/screens/screen-studify.png' }
+    ];
+
+    appSlides.forEach((slide) => {
+      const pre = new Image();
+      pre.src = slide.src;
+    });
+
+    const HOLD_MS = 3000;
+    const SCAN_DURATION_MS = 1250;
+
+    let currentIdx = 0;
+    let holdTimer = null;
+    let animFrameId = null;
+
+    const updatePills = (activeIdx) => {
+      scanPills.forEach((pill, i) => {
+        const isActive = i === activeIdx;
+        pill.classList.toggle('bg-zinc-100', isActive);
+        pill.classList.toggle('text-zinc-950', isActive);
+        pill.classList.toggle('border-zinc-100', isActive);
+        pill.classList.toggle('font-semibold', isActive);
+
+        pill.classList.toggle('bg-zinc-900/80', !isActive);
+        pill.classList.toggle('border-zinc-800', !isActive);
+        pill.classList.toggle('text-zinc-400', !isActive);
+        pill.classList.toggle('font-medium', !isActive);
+      });
+    };
+
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+    const scheduleNext = () => {
+      if (holdTimer) clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        const nextIdx = (currentIdx + 1) % appSlides.length;
+        runScanTransition(nextIdx);
+      }, HOLD_MS);
+    };
+
+    const runScanTransition = (targetIdx) => {
+      if (holdTimer) clearTimeout(holdTimer);
+      if (animFrameId) {
+        cancelAnimationFrame(animFrameId);
+        animFrameId = null;
+      }
+
+      if (targetIdx === currentIdx) {
+        scheduleNext();
+        return;
+      }
+
+      scanBaseImg.src = appSlides[currentIdx].src;
+      scanBaseImg.alt = `${appSlides[currentIdx].name} Interface`;
+      scanNextImg.src = appSlides[targetIdx].src;
+      scanNextImg.alt = `${appSlides[targetIdx].name} Interface`;
+
+      scanNextImg.style.clipPath = 'inset(0 0 100% 0)';
+      scanNextImg.style.webkitClipPath = 'inset(0 0 100% 0)';
+      scanBeam.style.top = '0%';
+      scanBeam.style.opacity = '0';
+
+      updatePills(targetIdx);
+
+      const startTime = performance.now();
+
+      const step = (now) => {
+        const rawT = Math.min((now - startTime) / SCAN_DURATION_MS, 1);
+        const eased = easeInOutCubic(rawT);
+        const pct = eased * 100;
+        const insetBottom = (100 - pct).toFixed(3);
+
+        scanNextImg.style.clipPath = `inset(0 0 ${insetBottom}% 0)`;
+        scanNextImg.style.webkitClipPath = `inset(0 0 ${insetBottom}% 0)`;
+        scanBeam.style.top = `${pct.toFixed(3)}%`;
+
+        let beamOpacity = 1;
+        if (rawT < 0.08) beamOpacity = rawT / 0.08;
+        else if (rawT > 0.90) beamOpacity = (1 - rawT) / 0.10;
+        scanBeam.style.opacity = String(Math.max(0, Math.min(1, beamOpacity)));
+
+        if (rawT < 1) {
+          animFrameId = requestAnimationFrame(step);
+        } else {
+          currentIdx = targetIdx;
+          scanBaseImg.src = appSlides[currentIdx].src;
+          scanBaseImg.alt = `${appSlides[currentIdx].name} Interface`;
+          scanNextImg.style.clipPath = 'inset(0 0 100% 0)';
+          scanNextImg.style.webkitClipPath = 'inset(0 0 100% 0)';
+          scanBeam.style.opacity = '0';
+          animFrameId = null;
+          scheduleNext();
+        }
+      };
+
+      animFrameId = requestAnimationFrame(step);
+    };
+
+    scanPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const target = Number(pill.getAttribute('data-scan-target'));
+        if (!Number.isNaN(target) && target >= 0 && target < appSlides.length) {
+          runScanTransition(target);
+        }
+      });
+    });
+
+    updatePills(0);
+    scheduleNext();
+  }
+
+  // 8. Interactive 5-Band EQ Preset Switcher (niche-player.html)
+  const eqPresetPills = document.querySelectorAll('.eq-preset-pill');
+  const eqBars = document.querySelectorAll('.eq-bar-fill');
+
+  if (eqPresetPills.length > 0 && eqBars.length === 5) {
+    eqPresetPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const vals = (pill.getAttribute('data-eq') || '').split(',');
+        if (vals.length === 5) {
+          eqPresetPills.forEach(p => {
+            p.classList.remove('bg-zinc-100', 'text-zinc-950', 'border-zinc-100');
+            p.classList.add('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
+          });
+          pill.classList.remove('bg-zinc-900', 'text-zinc-300', 'border-zinc-800');
+          pill.classList.add('bg-zinc-100', 'text-zinc-950', 'border-zinc-100');
+
+          eqBars.forEach((bar, idx) => {
+            bar.style.height = `${vals[idx].trim()}%`;
+          });
+        }
+      });
+    });
+  }
 });

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Niche Player — বিজ্ঞাপনমুক্ত HD ভিডিও ও অডিও প্লেয়ার</title>
+  <meta name="description" content="Niche Player — সব ফরম্যাটের HD/4K ভিডিও প্লেয়ার, ৫-ব্যান্ড ইকুয়ালাইজার, ব্যাকগ্রাউন্ড অডিও প্লে, ভিডিও-টু-অডিও কনভার্টার এবং বায়োমেট্রিক প্রাইভেট ভল্ট।">
+
+  <link rel="icon" type="image/jpeg" href="assets/images/apps/niche-player.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bangla: ['Kalpurush', 'Hind Siliguri', 'sans-serif'],
+            kalpurush: ['Kalpurush', 'sans-serif'],
+            hind: ['Hind Siliguri', 'sans-serif'],
+            highlight: ['Hind Siliguri', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-zinc-100 antialiased selection:bg-rose-500 selection:text-white font-bangla relative">
+
+  <!-- Header -->
+  <header class="sticky top-0 left-0 right-0 z-40 nav-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
+            <img src="assets/images/apps/niche-player.jpg" alt="Niche Player Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="leading-none">
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">Niche Player</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">HD ভিডিও ও অডিও প্লেয়ার</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
+          <a href="#pro-player" class="hover:text-zinc-100 transition-colors">ভিডিও প্লেয়ার</a>
+          <a href="#controls" class="hover:text-zinc-100 transition-colors">জেসচার ও টুলস</a>
+          <a href="#audio-eq" class="hover:text-zinc-100 transition-colors">অডিও ও ইকুয়ালাইজার</a>
+          <a href="#library-vault" class="hover:text-zinc-100 transition-colors">লাইব্রেরি ও ভল্ট</a>
+          <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" data-app-demo="Niche Player" class="btn-primary-rose inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>APK ডাউনলোড</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
+      <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
+      <a href="#pro-player" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ভিডিও প্লেয়ার ও ডিকোডার</a>
+      <a href="#controls" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">টাচ জেসচার ও কুইক টুলস</a>
+      <a href="#audio-eq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">অডিও, ইকুয়ালাইজার ও এক্সট্র্যাক্টর</a>
+      <a href="#library-vault" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ফোল্ডার লাইব্রেরি ও প্রাইভেট ভল্ট</a>
+      <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+
+      <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
+        <span class="block">সব ফরম্যাটের বিজ্ঞাপনমুক্ত</span>
+        <span class="block text-zinc-300 mt-1">HD ভিডিও ও অডিও প্লেয়ার</span>
+      </h1>
+
+      <p class="hero-fluid-sub max-w-2xl mx-auto">
+        হার্ডওয়্যার ও FFmpeg ডিকোডার, ৫-ব্যান্ড ইকুয়ালাইজার, ব্যাকগ্রাউন্ড অডিও প্লে, এক-ক্লিকে ভিডিও থেকে অডিও সেভ এবং ফিঙ্গারপ্রিন্ট সুরক্ষিত প্রাইভেট ভল্ট—সবকিছু এক অ্যাপেই।
+      </p>
+
+      <div class="pt-2 flex flex-col items-center gap-3">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-app-demo="Niche Player" class="btn-primary-rose inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Niche Player APK</span>
+          </button>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-1">
+          <span>১০০% বিজ্ঞাপনমুক্ত</span>
+          <span class="text-zinc-600">•</span>
+          <span>HW+ ও FFmpeg ডিকোডার</span>
+          <span class="text-zinc-600">•</span>
+          <span>বায়োমেট্রিক ভল্ট</span>
+        </div>
+      </div>
+
+      <!-- 3-Phone Upright Showcase: Audio (Left) + Home (Center Main) + Vault (Right) -->
+      <div class="pt-6 sm:pt-8 relative mx-auto">
+        <div class="helpniche-trio-stage" aria-label="Niche Player App Tabs">
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/np-audio.jpg" alt="Niche Player অডিও ট্যাব" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-main">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/np-home.jpg" alt="Niche Player হোম ট্যাব" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/np-vault.jpg" alt="Niche Player প্রাইভেট ভল্ট ট্যাব" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Highlights -->
+  <section class="py-10 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">HW+ ও FFmpeg ইঞ্জিন</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">MP4, MKV, AVI, MOV, FLV ও নেটওয়ার্ক স্ট্রিম ল্যাগহীন চলে।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">Smart Enhance কালার বুস্ট</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">রিয়েল-টাইম শার্পনেস ও কালার ক্ল্যারিটি বাড়ানোর ৩টি মোড।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">৫-ব্যান্ড EQ ও ২০০% বুস্ট</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">১২টি প্রিসেট, Bass Boost, 3D Surround ও ৬টি Reverb মোড।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">প্রাইভেট ভিডিও ভল্ট</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">পিন ও ফিঙ্গারপ্রিন্ট দিয়ে ব্যক্তিগত ভিডিও ও ফোল্ডার লুকিয়ে রাখুন।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Engine -->
+  <section id="pro-player" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-rose-400">প্লেব্যাক ইঞ্জিন</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">যেকোনো ভিডিও ফরম্যাটে মসৃণ প্লেব্যাক</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          বড় 4K মুভি থেকে শুরু করে শর্ট ক্লিপ ও লাইভ স্ট্রিম—ল্যান্ডস্কেপ ও পোর্ট্রেট দুই মোডেই পূর্ণ কন্ট্রোল।
+        </p>
+      </div>
+
+      <!-- Landscape + Portrait Real Player Showcase -->
+      <div class="product-card p-5 sm:p-8 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-8 space-y-3">
+            <div class="landscape-phone-frame">
+              <div class="landscape-phone-screen">
+                <img src="assets/images/screens/np-player-landscape.jpg" alt="Niche Player ল্যান্ডস্কেপ ভিডিও প্লেয়ার">
+              </div>
+            </div>
+            <p class="text-xs text-zinc-400 text-center">ল্যান্ডস্কেপ প্লেয়ার — HW+ ডিকোডার, কুইক টুলস বার, লক ও PiP কন্ট্রোল</p>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col items-center space-y-3">
+            <div class="phone-mockup-frame w-full max-w-[195px] lg:max-w-[172px]">
+              <div class="phone-screen aspect-[460/1024]">
+                <img src="assets/images/screens/np-player-portrait.jpg" alt="Niche Player পোর্ট্রেট প্লেয়ার ও বাংলা সাবটাইটেল" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <p class="text-xs text-zinc-400 text-center">পোর্ট্রেট ভিউ ও বাংলা সাবটাইটেল</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="cpu" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">৩-মোড ডিকোডার (HW+ / SW / HW)</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            হার্ডওয়্যার ডিকোডিংয়ের সাথে FFmpeg অডিও ও অটো ফলব্যাক সাপোর্ট থাকায় কোনো ভিডিওতে শব্দ না আসা বা আটকে যাওয়ার সমস্যা হয় না।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">Smart Enhance ভিডিও ক্ল্যারিটি</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            এক ট্যাপে ভিডিওর শার্পনেস, কনট্রাস্ট ও রঙ উজ্জ্বল করে। ভিডিওর ধরন অনুযায়ী Soft, Balanced এবং Vivid—এই ৩টি প্রিসেট বদলানো যায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="film" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">সব ফরম্যাট ও স্ট্রিম লিংক সাপোর্ট</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            MP4, MKV, WEBM, AVI, MOV, HLS (.m3u8), TS, FLV, 3GP ফরম্যাটের পাশাপাশি সরাসরি HTTP, HTTPS, RTSP ও RTMP স্ট্রিম লিংক প্লে করা যায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="subtitles" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">সাবটাইটেল সিঙ্ক, A–B Repeat ও PiP</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            বিল্ট-ইন ও এক্সটার্নাল .srt/.vtt সাবটাইটেল (-10s থেকে +10s টাইম সিঙ্ক, ফন্ট সাইজ, রঙ ও ড্র্যাগ পজিশন), প্রিয় দৃশ্যের বুকমার্ক, A–B লুপ এবং PiP মিনি উইন্ডো।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Gestures, Zoom & 19 Quick Tools -->
+  <section id="controls" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-rose-400">স্মার্ট কন্ট্রোল</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">টাচ জেসচার, ২৫%–৪০০% জুম ও ১৯টি কুইক টুলস</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base sm:text-lg font-bold text-white">হোল্ড-স্লাইড স্পিড ও জেসচার</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            বামে ব্রাইটনেস, ডানে ভলিউম, আঙুল চেপে ধরে ডানে-বামে স্লাইড করে ১.২৫x থেকে ৪.০x স্পিড পরিবর্তন এবং দুই আঙুলের স্লাইডে ০.২৫x–৪.০x স্পিড কন্ট্রোল।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base sm:text-lg font-bold text-white">২৫%–৪০০% পিঞ্চ জুম ও প্যান</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            দুই আঙুলে পিঞ্চ করে ভিডিও ২৫% পর্যন্ত ছোট অথবা ৪০০% পর্যন্ত জুম ইন করে যেকোনো অংশ সরিয়ে দেখা যায়। সাথে Fit, Fill, Crop, Stretch ও Original মোড।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base sm:text-lg font-bold text-white">কিডস-সেফ স্ক্রিন লক</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            লক অন করলে পুরো স্ক্রিনের টাচ বন্ধ হয়ে যায়—বাচ্চাদের হাতে ফোন দিলেও ভিডিও কাটবে না। ওপরের কোনায় ছোট তালা আইকনে ট্যাপ করে আনলক করা যায়।
+          </p>
+        </div>
+      </div>
+
+      <div class="product-card p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <h3 class="text-base font-bold text-white">কাস্টমাইজযোগ্য ১৯টি কুইক টুলস</h3>
+          <span class="text-xs text-zinc-400">নিজের প্রয়োজনমতো পিন/আনপিন করে সাজানো যায়</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="spec-chip">Speed</span>
+          <span class="spec-chip">Zoom</span>
+          <span class="spec-chip">Smart Enhance</span>
+          <span class="spec-chip">Night Mode</span>
+          <span class="spec-chip">Mirror Flip</span>
+          <span class="spec-chip">Equalizer</span>
+          <span class="spec-chip">Audio Effect</span>
+          <span class="spec-chip">A–B Repeat</span>
+          <span class="spec-chip">Bookmarks</span>
+          <span class="spec-chip">Side Queue</span>
+          <span class="spec-chip">Loop</span>
+          <span class="spec-chip">Shuffle</span>
+          <span class="spec-chip">Kids Lock</span>
+          <span class="spec-chip">Mute</span>
+          <span class="spec-chip">Sleep Timer</span>
+          <span class="spec-chip">Screenshot</span>
+          <span class="spec-chip">Background Play</span>
+          <span class="spec-chip">Rotation Lock</span>
+          <span class="spec-chip">Customise Bar</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Audio Engine & 5-Band EQ -->
+  <section id="audio-eq" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-rose-400">অডিও ও ইকুয়ালাইজার</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">৫-ব্যান্ড ইকুয়ালাইজার, ব্যাকগ্রাউন্ড প্লে ও অডিও এক্সট্র্যাক্টর</h2>
+      </div>
+
+      <!-- Real In-App 5-Band Equalizer Showcase -->
+      <div class="product-card p-6 sm:p-8 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+          <div class="lg:col-span-7">
+            <div class="landscape-phone-frame">
+              <div class="landscape-phone-screen">
+                <img src="assets/images/screens/np-equalizer.jpg" alt="Niche Player 5-Band Equalizer ও Audio Effect প্যানেল">
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-white">১২টি প্রিসেট, ২০০% ভলিউম বুস্ট ও 3D Surround</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              ভিডিও চলাকালীন বা ব্যাকগ্রাউন্ড অডিও শোনার সময় সরাসরি প্লেয়ারের ভেতর থেকেই 60Hz–14kHz ৫-ব্যান্ড ইকুয়ালাইজার, ১২টি সাউন্ড প্রিসেট (Normal, Classical, Dance, Cinema, Bass ইত্যাদি), ৬টি Reverb ইফেক্ট এবং অডিও পিচ কন্ট্রোল করা যায়।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">60Hz – 14kHz EQ</span>
+              <span class="spec-chip">200% Volume Boost</span>
+              <span class="spec-chip">Bass Boost</span>
+              <span class="spec-chip">3D Surround</span>
+              <span class="spec-chip">6 Reverb মোড</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base sm:text-lg font-bold text-white">স্ক্রিন অফে ব্যাকগ্রাউন্ড প্লে</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ফোনের গান ও যেকোনো ভিডিও শুধু অডিও হিসেবে স্ক্রিন বন্ধ রেখে শোনা যায়—লকস্ক্রিন কন্ট্রোলসহ।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base sm:text-lg font-bold text-white">ভিডিও থেকে লসলেস অডিও সেভ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">এক ক্লিকে যেকোনো ভিডিওর অডিও .m4a, .mp3 বা .webm ফরম্যাটে আলাদা করে ফোনের Music ফোল্ডারে সেভ করা যায়।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base sm:text-lg font-bold text-white">রিসাইজযোগ্য পপআপ প্লেয়ার</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">অন্য কাজ করার পাশাপাশি স্ক্রিনের যেকোনো জায়গায় ভাসমান ও ছোট-বড় করা যায় এমন মিনি ভিডিও উইন্ডো।</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Library, Vault & Themes -->
+  <section id="library-vault" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-rose-400">লাইব্রেরি, নিরাপত্তা ও থিম</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">ফোল্ডার ট্রি, বায়োমেট্রিক ভল্ট ও ৫টি থিম</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="folder-tree" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">স্মার্ট ফোল্ডার ও কুইক রিজিউম</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ফোল্ডারের ভেতরে ফোল্ডার ভিউ, ওয়াচ হিস্ট্রি ক্যারোজেল, ৭টি ফিল্টার (4K/HD, New, Recent, Short Clips), মাল্টি-সিলেক্ট ব্যাচ অ্যাকশন এবং শেষ দেখা মুহূর্ত থেকে ১-ট্যাপে রিজিউম।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="fingerprint" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">প্রাইভেট ভল্ট ও অ্যাপ লক</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ৪-ডিজিট PIN এবং ফিঙ্গারপ্রিন্ট/ফেস আনলকসহ প্রাইভেট ভল্ট। ভল্টে রাখা ভিডিও বা ফোল্ডার হোম বা সার্চে দেখা যায় না এবং অ্যাপ মিনিমাইজ করলেই স্বয়ংক্রিয়ভাবে লক হয়ে যায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="palette" class="w-5 h-5 text-rose-400"></i>
+          <h3 class="text-lg font-bold text-white">৫টি থিম ও দ্রুত ক্যাশ স্টোরেজ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Light, Midnight, AMOLED, Crimson Red ও Emerald—এই ৫টি থিম। স্মার্ট থাম্বনেইল ক্যাশ ও ৩-স্তরের পজিশন সিঙ্ক থাকায় হাজারো ভিডিওর তালিকাও দ্রুত লোড হয়।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-10 space-y-2">
+        <span class="section-eyebrow text-rose-400">জিজ্ঞাসা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সাধারণ প্রশ্ন ও উত্তর</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>Niche Player-এ কি কোনো বিজ্ঞাপন দেখায়?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            না। অ্যাপটি সম্পূর্ণ বিজ্ঞাপনমুক্ত ও অফলাইন—ভিডিও পজ বা ব্রাউজ করার সময় কোনো ধরনের অ্যাড আসে না।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>প্রাইভেট ভল্টের পিন ভুলে গেলে কীভাবে রিসেট করা যাবে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            প্রথমবার ভল্ট সেটআপের সময় আপনার নির্ধারিত সিকিউরিটি প্রশ্নের উত্তর দিয়ে পিন রিসেট করতে পারবেন, অথবা ফিঙ্গারপ্রিন্ট দিয়েও আনলক করা যাবে।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>ভিডিও থেকে আলাদা করা অডিও কোথায় সেভ হয়?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            লসলেস অডিও ফাইলগুলো সরাসরি ফোনের <strong>Music/Niche Player</strong> ফোল্ডারে জমা হয়।
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="pb-16 sm:pb-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-8 sm:p-12 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-white/15 bg-white">
+          <img src="assets/images/apps/niche-player.jpg" alt="Niche Player" class="w-full h-full object-cover">
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">বিজ্ঞাপনমুক্ত ভিডিও ও অডিও প্লেব্যাক</h2>
+        <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
+          Niche Player — সব ফরম্যাট সাপোর্ট, ইকুয়ালাইজার এবং প্রাইভেট ভল্ট এক অ্যাপেই।
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" data-app-demo="Niche Player" class="btn-primary-rose inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Niche Player APK</span>
+          </button>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store-এ ফিরুন</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] bg-[#07080B] py-10 text-zinc-400 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/apps/niche-player.jpg" alt="Niche Player Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white">
+          <div>
+            <span class="text-sm font-bold text-white font-outfit block leading-tight">Niche Player</span>
+            <span class="text-[11px] text-zinc-500">Niche Store ইকোসিস্টেম</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-white transition-colors">স্টোর</a>
+          <a href="helpniche.html" class="hover:text-white transition-colors">Helpniche</a>
+          <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
+          <a href="niche-storage.html" class="hover:text-white transition-colors">Niche Storage</a>
+          <a href="about-app.html" class="hover:text-white transition-colors">পরিচিতি</a>
+        </div>
+
+        <div class="text-xs text-zinc-500 text-center md:text-right space-y-0.5">
+          <div>&copy; ২০২৬ Helpniche Software Technologies</div>
+          <div class="text-[11px] text-zinc-400">Developed by <span class="text-zinc-200 font-medium font-outfit">RM Rasel Hossain</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Community Links -->
+  <div class="floating-social-dock" title="অফিশিয়াল কমিউনিটি">
+    <a href="https://t.me/Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn tg-btn" title="Telegram">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-3.237 15.26c-.161.761-.598.946-1.233.585l-4.992-3.68-2.408 2.318c-.266.257-.49.472-.997.472l.358-5.083 9.25-8.358c.403-.359-.088-.559-.626-.201L6.34 11.758l-4.394-1.443z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn yt-btn" title="YouTube">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn fb-btn" title="Facebook">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+    <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
+      <div class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="info" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">Niche Player APK</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড লিংক শীঘ্রই যুক্ত করা হবে।</p>
+      </div>
+      <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="assets/js/main.js?v=9"></script>
+
+</body>
+</html>
