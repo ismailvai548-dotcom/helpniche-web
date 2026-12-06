@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ncBg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="55%" stop-color="#229ED9" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#ncBg)" />
+  <path
+    d="M15.5 31.2L47.8 18.4C49.3 17.8 50.8 19.2 50.3 20.8L44.1 45.2C43.7 46.8 41.8 47.4 40.5 46.4L31.4 39.2L26.2 44.1C25.4 44.8 24.1 44.4 23.9 43.3L22.6 35.1L15.8 33.4C14.2 33 14 31.8 15.5 31.2Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M44.2 22.8L25.8 35.4L25 41.2L28.9 37.3L44.2 22.8Z"
+    fill="#BAE6FD"
+  />
+</svg>

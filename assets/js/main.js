@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Clean Toast Notification
   const downloadBtns = document.querySelectorAll('.btn-download-action');
+  const nsDownloadBtns = document.querySelectorAll('.btn-ns-download');
   const pendingAppBtns = document.querySelectorAll('[data-app-pending]');
   const demoAppBtns = document.querySelectorAll('[data-app-demo]');
   const toast = document.getElementById('download-toast');
@@ -44,6 +45,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       showToast(
         'Helpniche APK ডাউনলোড শুরু হয়েছে',
+        'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
+      );
+    });
+  });
+
+  nsDownloadBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast(
+        'NC Storage APK ডাউনলোড শুরু হয়েছে',
         'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
       );
     });
@@ -214,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const appSlides = [
       { name: 'Helpniche', src: 'assets/images/screen-home.png' },
       { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg' },
-      { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg' },
+      { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg?v=11' },
       { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
       { name: 'Studify', src: 'assets/images/screens/screen-studify.png' }
     ];

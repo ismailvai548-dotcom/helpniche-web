@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Niche Storage — আনলিমিটেড টেলিগ্রাম ক্লাউড স্টোরেজ ও প্রাইভেট ভল্ট</title>
-  <meta name="description" content="Niche Storage — নিজস্ব টেলিগ্রাম অ্যাকাউন্টে আনলিমিটেড ফ্রি ক্লাউড ব্যাকআপ, স্বয়ংক্রিয় ফাইল সর্টিং, স্পেস ক্লিনার, নোটস এবং AES-256 পাসওয়ার্ড ভল্ট।">
+  <title>Niche Storage (NC Storage) — আনলিমিটেড টেলিগ্রাম ক্লাউড স্টোরেজ, ওয়েব অ্যাপ ও প্রাইভেট ভল্ট</title>
+  <meta name="description" content="Niche Storage (NC Storage) — নিজস্ব টেলিগ্রাম অ্যাকাউন্টে আনলিমিটেড ফ্রি ক্লাউড ব্যাকআপ, আনইনস্টল-প্রুফ অটো-ব্যাকআপ টগল, ওয়েব ভার্সন এবং AES-256 বায়োমেট্রিক ভল্ট।">
 
   <link rel="icon" type="image/jpeg" href="assets/images/apps/niche-storage.jpg">
 
@@ -14,7 +14,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=10">
+  <link rel="stylesheet" href="assets/css/style.css?v=11">
 
   <script>
     tailwind.config = {
@@ -41,28 +41,32 @@
 
         <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
           <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
-            <img src="assets/images/apps/niche-storage.jpg" alt="Niche Storage Logo" class="w-full h-full object-cover scale-[1.06]">
+            <img src="assets/images/apps/niche-storage.jpg" alt="NC Storage Logo" class="w-full h-full object-cover scale-[1.06]">
           </div>
           <div class="leading-none">
-            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">Niche Storage</span>
-            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">পার্সোনাল ক্লাউড স্টোরেজ</span>
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">NC Storage</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">Niche Storage · ক্লাউড ও ওয়েব</span>
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+        <nav class="hidden lg:flex items-center gap-5 text-sm text-zinc-400">
           <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
-          <a href="#cloud" class="hover:text-zinc-100 transition-colors">ক্লাউড ব্যাকআপ</a>
-          <a href="#cleaner" class="hover:text-zinc-100 transition-colors">ফাইল সর্ট ও ক্লিনার</a>
-          <a href="#security" class="hover:text-zinc-100 transition-colors">নিরাপত্তা ও ভল্ট</a>
-          <a href="#tools" class="hover:text-zinc-100 transition-colors">নোটস ও ভিউয়ার</a>
+          <a href="#web-use" class="hover:text-zinc-100 transition-colors">ওয়েব ইউজ</a>
+          <a href="#cloud" class="hover:text-zinc-100 transition-colors">অটো-ব্যাকআপ</a>
+          <a href="#cleaner" class="hover:text-zinc-100 transition-colors">সর্টিং ও ক্লিনার</a>
+          <a href="#security" class="hover:text-zinc-100 transition-colors">প্রাইভেট ভল্ট</a>
           <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
         </nav>
 
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-app-demo="Niche Storage" class="btn-primary-emerald inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <a href="nc-storage-web/index.html?mode=app&from=helpniche" class="hidden sm:inline-flex btn-secondary items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span>ওয়েব ইউজ</span>
+          </a>
+          <a href="https://github.com/ismailvai548-dotcom/nc-storage-release/releases/download/v1.0.0/NC-Storage-v1.0.0-Official.apk" download="NC-Storage-v1.0.0-Official.apk" class="btn-primary-emerald btn-ns-download inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>APK ডাউনলোড</span>
-          </button>
+          </a>
           <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
             <i data-lucide="menu" class="w-4 h-4"></i>
           </button>
@@ -73,10 +77,11 @@
 
     <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
       <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
-      <a href="#cloud" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ক্লাউড ব্যাকআপ</a>
+      <a href="nc-storage-web/index.html?mode=app&from=helpniche" class="mobile-nav-link inline-flex items-center gap-2 text-blue-400 font-semibold py-1 text-sm"><i data-lucide="globe" class="w-4 h-4"></i><span>ওয়েবে ব্যবহার করুন (Web Use)</span></a>
+      <a href="https://github.com/ismailvai548-dotcom/nc-storage-release/releases/download/v1.0.0/NC-Storage-v1.0.0-Official.apk" download="NC-Storage-v1.0.0-Official.apk" class="mobile-nav-link btn-ns-download inline-flex items-center gap-2 text-emerald-400 font-semibold py-1 text-sm"><i data-lucide="download" class="w-4 h-4"></i><span>অফিশিয়াল APK ডাউনলোড (v1.0.0)</span></a>
+      <a href="#cloud" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ক্লাউড অটো-ব্যাকআপ</a>
       <a href="#cleaner" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ফাইল সর্ট ও স্পেস ক্লিনার</a>
       <a href="#security" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">নিরাপত্তা ও ভল্ট</a>
-      <a href="#tools" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">নোটস ও ভিউয়ার</a>
       <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
     </div>
   </header>
@@ -87,40 +92,41 @@
 
       <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
         <span class="block">নিজস্ব টেলিগ্রাম ক্লাউডে আনলিমিটেড ব্যাকআপ</span>
-        <span class="block text-zinc-300 mt-1">ও স্মার্ট ফোন স্পেস ক্লিনার</span>
+        <span class="block text-zinc-300 mt-1">অ্যান্ড্রয়েড অ্যাপ ও সরাসরি ওয়েব ইন্টারফেস</span>
       </h1>
 
       <p class="hero-fluid-sub max-w-2xl mx-auto">
-        কোনো মাসিক চার্জ বা থার্ড-পার্টি সার্ভার ছাড়াই আপনার নিজের টেলিগ্রাম অ্যাকাউন্টে আজীবন ফটো, ভিডিও, ডকুমেন্ট ও নোটস নিরাপদ রাখুন—সাথে এক ক্লিকে ফোনের মেমোরি খালি করার সুবিধা।
+        কোনো মাসিক চার্জ বা থার্ড-পার্টি সার্ভার ছাড়াই নিজের টেলিগ্রাম অ্যাকাউন্টে আজীবন ফটো, ভিডিও, স্ক্রিনশট ও ডকুমেন্টস নিরাপদ রাখুন—ফোনে অফিশিয়াল অ্যাপ ইনস্টল করুন অথবা এক ক্লিকে সরাসরি ব্রাউজারেই ব্যবহার করুন।
       </p>
 
-      <div class="pt-2 flex flex-col items-center gap-3">
+      <div class="pt-2 flex flex-col items-center gap-3.5">
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-app-demo="Niche Storage" class="btn-primary-emerald inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
+          <a href="https://github.com/ismailvai548-dotcom/nc-storage-release/releases/download/v1.0.0/NC-Storage-v1.0.0-Official.apk" download="NC-Storage-v1.0.0-Official.apk" class="btn-primary-emerald btn-ns-download inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download Niche Storage APK</span>
-          </button>
-          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
-            <span>Niche Store</span>
+            <span>Download NC Storage APK</span>
+          </a>
+          <a href="nc-storage-web/index.html?mode=app&from=helpniche" class="btn-primary-blue inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>ওয়েবে ব্যবহার করুন (Web Use)</span>
           </a>
         </div>
 
         <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-1">
-          <span>সংস্করণ v4.2</span>
+          <span class="text-emerald-400 font-semibold">অফিশিয়াল v1.0.0 (~৩৯.৬ MB · R8 Fast)</span>
           <span class="text-zinc-600">•</span>
           <span>আনলিমিটেড ফ্রি স্টোরেজ</span>
           <span class="text-zinc-600">•</span>
-          <span>Android 8 – 14 সাপোর্ট</span>
+          <span>Android 8+ ও Web ব্রাউজার</span>
         </div>
       </div>
 
       <!-- 3-Phone Upright Showcase: Gallery (Left) + Home (Center Main) + Folders (Right) -->
       <div class="pt-6 sm:pt-8 relative mx-auto">
-        <div class="helpniche-trio-stage" aria-label="Niche Storage Main Screens">
+        <div class="helpniche-trio-stage" aria-label="NC Storage Main Phone Screens">
           <div class="trio-phone trio-phone-side">
             <div class="trio-frame">
               <div class="trio-screen">
-                <img src="assets/images/screens/ns-gallery.jpg" alt="Niche Storage ক্লাউড গ্যালারি" class="w-full h-full object-cover object-top">
+                <img src="assets/images/screens/ns-gallery.jpg?v=11" alt="NC Storage ক্লাউড ফটো গ্যালারি" class="w-full h-full object-cover object-top">
               </div>
             </div>
           </div>
@@ -128,7 +134,7 @@
           <div class="trio-phone trio-phone-main">
             <div class="trio-frame">
               <div class="trio-screen">
-                <img src="assets/images/screens/ns-home.jpg" alt="Niche Storage হোম ড্যাশবোর্ড" class="w-full h-full object-cover object-top">
+                <img src="assets/images/screens/ns-home.jpg?v=11" alt="NC Storage ডার্ক হোম ড্যাশবোর্ড" class="w-full h-full object-cover object-top">
               </div>
             </div>
           </div>
@@ -136,7 +142,7 @@
           <div class="trio-phone trio-phone-side">
             <div class="trio-frame">
               <div class="trio-screen">
-                <img src="assets/images/screens/ns-folders.jpg" alt="Niche Storage ফোল্ডারসমূহ" class="w-full h-full object-cover object-top">
+                <img src="assets/images/screens/ns-folders.jpg?v=11" alt="NC Storage ফোল্ডার ও ফাইলসমূহ" class="w-full h-full object-cover object-top">
               </div>
             </div>
           </div>
@@ -152,19 +158,53 @@
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
         <div class="space-y-1">
           <div class="text-sm font-semibold text-white">আনলিমিটেড ক্লাউড স্পেস</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">আপনার নিজস্ব প্রাইভেট টেলিগ্রাম চ্যানেলে অসীম ফাইল সংরক্ষণ।</p>
+          <p class="text-xs text-zinc-400 leading-relaxed">আপনার নিজস্ব প্রাইভেট টেলিগ্রাম `"My storage"` চ্যানেলে অসীম ফাইল সংরক্ষণ।</p>
         </div>
         <div class="space-y-1">
-          <div class="text-sm font-semibold text-white">অন-ডিভাইস ফাইল সর্টিং</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">সেলফি, ডকুমেন্ট, স্ক্রিনশট ও ভিডিও স্বয়ংক্রিয়ভাবে আলাদা ফোল্ডারে সাজায়।</p>
+          <div class="text-sm font-semibold text-white">আনইনস্টল-প্রুফ অটো টগল</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">অ্যাপ মুছে আবার ইনস্টল করলেও আপনার সব ON/OFF ব্যাকআপ টগল হুবহু আগের মতোই থাকে।</p>
         </div>
         <div class="space-y-1">
-          <div class="text-sm font-semibold text-white">ফোন মেমোরি ক্লিনার</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">ক্লাউডে ব্যাকআপ হওয়া ফাইল ও ডুপ্লিকেট মুছে জায়গা খালি করে।</p>
+          <div class="text-sm font-semibold text-white">সরাসরি Web Use সুবিধা</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">মোবাইল বা পিসির ব্রাউজার থেকেই একই ডার্ক ইন্টারফেসে ফাইল ও ফোল্ডার ব্যবহার করুন।</p>
         </div>
         <div class="space-y-1">
-          <div class="text-sm font-semibold text-white">AES-256 প্রাইভেট ভল্ট</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">ফিঙ্গারপ্রিন্ট ও পিন লকের সাথে এনক্রিপ্টেড গোপন ফোল্ডার।</p>
+          <div class="text-sm font-semibold text-white">AES-256 বায়োমেট্রিক ভল্ট</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">ফিঙ্গারপ্রিন্ট ও পিন লকের সাথে ক্লায়েন্ট-সাইড এনক্রিপ্টেড গোপন ভল্ট।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Web Use Section -->
+  <section id="web-use" class="pt-16 pb-4 sm:pt-20 sm:pb-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-6 sm:p-9 border border-blue-500/20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-8 space-y-3.5">
+            <span class="section-eyebrow text-blue-400">সরাসরি ব্রাউজারে ব্যবহার করুন · Web Use</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">কোনো ইনস্টল ছাড়াই ওয়েব ইন্টারফেস ওপেন করুন</h2>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed max-w-2xl">
+              পিসি, ল্যাপটপ বা ফোনের ব্রাউজার থেকে এখনই <strong>NC Storage</strong>-এর পূর্ণাঙ্গ ডার্ক ইন্টারফেস ব্যবহার করতে পারবেন। ফোল্ডার তৈরি, ফাইল ও নোটস সাজানো, অন-ডিভাইস People ফেস গ্রুপিং, প্রাইভেট ভল্ট এবং মিডিয়া প্রিভিউ—সবকিছুই এই ওয়েবসাইটের ভেতরেই প্রস্তুত।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">১০টি রঙের ফোল্ডার</span>
+              <span class="spec-chip">ফটো, ভিডিও ও PDF ভিউয়ার</span>
+              <span class="spec-chip">অন-ডিভাইস People গ্রুপিং</span>
+              <span class="spec-chip">মোবাইল ও ডেস্কটপ রেসপনসিভ</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <a href="nc-storage-web/index.html?mode=app&from=helpniche" class="btn-primary-blue w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>ওয়েবে ব্যবহার শুরু করুন</span>
+            </a>
+            <a href="https://github.com/ismailvai548-dotcom/nc-storage-release/releases/download/v1.0.0/NC-Storage-v1.0.0-Official.apk" download="NC-Storage-v1.0.0-Official.apk" class="btn-secondary btn-ns-download w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm">
+              <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+              <span>অথবা Android APK নামান</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -175,25 +215,25 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="max-w-2xl mb-10 space-y-2">
-        <span class="section-eyebrow text-emerald-400">ক্লাউড ইঞ্জিন ও অটো সিঙ্ক</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">নিজস্ব প্রাইভেট ক্লাউড ও স্বয়ংক্রিয় রিস্টোর</h2>
+        <span class="section-eyebrow text-emerald-400">ক্লাউড ইঞ্জিন ও স্মার্ট অটো-ব্যাকআপ</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">নিজস্ব প্রাইভেট ক্লাউড ও আনইনস্টল-প্রুফ টগল সিস্টেম</h2>
         <p class="text-zinc-400 text-sm sm:text-base">
-          আপনার ফাইল অন্য কারো সার্ভারে যায় না—সরাসরি আপনার টেলিগ্রাম অ্যাকাউন্টের প্রাইভেট স্টোরেজ চ্যানেলে সুরক্ষিত থাকে।
+          আপনার ফাইল অন্য কারো সার্ভারে যায় না—সরাসরি আপনার নিজের টেলিগ্রাম অ্যাকাউন্টের প্রাইভেট স্টোরেজ চ্যানেলে সুরক্ষিত থাকে।
         </p>
       </div>
 
-      <!-- Backup Queue + Smart Auto-Sync Settings Dual Preview -->
+      <!-- Vault + Smart Auto-Sync Settings Dual Preview -->
       <div class="product-card p-6 sm:p-8 mb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-5 space-y-4">
-            <h3 class="text-xl sm:text-2xl font-bold text-white">অটো সিঙ্ক, আপলোড কিউ ও ১-ক্লিক রিস্টোর</h3>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">ক্যামেরা ও স্ক্রিনশট অটো-ব্যাকআপ এবং প্রাইভেট ভল্ট</h3>
             <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
-              প্রতি ১৫, ৩০ বা ৬০ মিনিট পরপর নির্বাচিত ফোল্ডারগুলো ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে সিঙ্ক হয়। আপলোড কিউ ও ট্র্যাশ বিন থেকে সব ফাইলের অবস্থা দেখা যায় এবং যেকোনো নতুন ফোনে লগইন করলেই এক ক্লিকে পুরো ক্লাউড ইনডেক্স রিস্টোর হয়ে যায়।
+              ক্যামেরায় তোলা ছবি, স্ক্রিনশট বা ডাউনলোড ফোল্ডারের টগল ইচ্ছেমতো ON বা OFF রাখুন। এমনকি টগল ON বা OFF রেখে ফোন থেকে অ্যাপ আনইনস্টল করে দিলেও, পরবর্তীতে আবার ইনস্টল করে লগইন করলে প্রতিটি টগল ঠিক যেমন ছিল তেমনই অক্ষুণ্ণ থাকে। সাথে আপনার টেলিগ্রাম প্রোফাইল ফটো ও হ্যান্ডেল স্বয়ংক্রিয়ভাবে সিঙ্ক হয়।
             </p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <span class="spec-chip">১৫ / ৩০ / ৬০ মিনিট সিঙ্ক</span>
-              <span class="spec-chip">অফলাইন রিজিউম কিউ</span>
-              <span class="spec-chip">১-ক্লিক ক্লাউড রিস্টোর</span>
+              <span class="spec-chip">Camera ও Screenshot টগল</span>
+              <span class="spec-chip">আনইনস্টল-প্রুফ ক্লাউড স্টেট</span>
+              <span class="spec-chip">AES-256 প্রাইভেট ভল্ট</span>
             </div>
           </div>
 
@@ -201,19 +241,19 @@
             <div class="space-y-2.5 w-full max-w-[205px]">
               <div class="phone-mockup-frame w-full">
                 <div class="phone-screen aspect-[460/1024]">
-                  <img src="assets/images/screens/ns-backup.jpg" alt="Niche Storage আপলোড কিউ ও ট্র্যাশ বিন" class="w-full h-full object-cover object-top">
+                  <img src="assets/images/screens/ns-backup.jpg?v=11" alt="NC Storage প্রাইভেট ভল্ট স্ক্রিন" class="w-full h-full object-cover object-top">
                 </div>
               </div>
-              <p class="text-xs text-zinc-400 text-center">আপলোড কিউ ও ট্র্যাশ বিন</p>
+              <p class="text-xs text-zinc-400 text-center">প্রাইভেট ভল্ট (AES-256)</p>
             </div>
 
             <div class="space-y-2.5 w-full max-w-[205px]">
               <div class="phone-mockup-frame w-full">
                 <div class="phone-screen aspect-[460/1024]">
-                  <img src="assets/images/screens/ns-settings.jpg" alt="Niche Storage স্মার্ট সেটিংস ও অটো সিঙ্ক" class="w-full h-full object-cover object-top">
+                  <img src="assets/images/screens/ns-settings.jpg?v=11" alt="NC Storage প্রোফাইল ও অটো-ব্যাকআপ সেটিংস" class="w-full h-full object-cover object-top">
                 </div>
               </div>
-              <p class="text-xs text-zinc-400 text-center">স্মার্ট সেটিংস ও অটো সিঙ্ক</p>
+              <p class="text-xs text-zinc-400 text-center">প্রোফাইল ও অটো-ব্যাকআপ টগল</p>
             </div>
           </div>
         </div>
@@ -222,7 +262,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div class="product-card p-6 space-y-3">
           <i data-lucide="cloud" class="w-5 h-5 text-blue-400"></i>
-          <h3 class="text-lg font-bold text-white">প্রাইভেট স্টোরেজ চ্যানেল</h3>
+          <h3 class="text-lg font-bold text-white">প্রাইভেট `"My storage"` চ্যানেল</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             লগইন করলেই বিদ্যমান স্টোরেজ চ্যানেল খুঁজে সংযুক্ত করে অথবা নতুন প্রাইভেট চ্যানেল তৈরি করে নেয়—যেখানে আসল কোয়ালিটিতে ফটো, ভিডিও ও ফাইল জমা থাকে।
           </p>
@@ -230,25 +270,25 @@
 
         <div class="product-card p-6 space-y-3">
           <i data-lucide="refresh-cw" class="w-5 h-5 text-blue-400"></i>
-          <h3 class="text-lg font-bold text-white">নতুন ফোনে ১-ক্লিক রিস্টোর</h3>
+          <h3 class="text-lg font-bold text-white">নতুন ফোনে জিরো-টাচ রিস্টোর</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            সব ফোল্ডার, ফাইল ও সেটিংসের ইনডেক্স ক্লাউডে পিন করা থাকে। ফোন বদলালে বা অ্যাপ পুনরায় ইনস্টল করলে লগইন করার সাথে সাথেই পুরো লাইব্রেরি আগের মতো ফিরে আসে।
+            সব ফোল্ডার, ফাইল ও ব্যাকআপ টগলের ইনডেক্স ক্লাউডে সুরক্ষিত থাকে। ফোন বদলালে বা অ্যাপ পুনরায় ইনস্টল করলে লগইন করার সাথে সাথেই পুরো লাইব্রেরি আগের মতো ফিরে আসে।
           </p>
         </div>
 
         <div class="product-card p-6 space-y-3">
           <i data-lucide="folder-sync" class="w-5 h-5 text-blue-400"></i>
-          <h3 class="text-lg font-bold text-white">ব্যাকগ্রাউন্ড অটো-ব্যাকআপ ও শেয়ার</h3>
+          <h3 class="text-lg font-bold text-white">অটো-ব্যাকআপ ও ম্যানুয়াল পোস্ট</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            Camera, Screenshots বা পছন্দের ফোল্ডার সিলেক্ট করে দিলে ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে আপলোড হয় (Wi-Fi Only ও Charging Only অপশনসহ)। এছাড়া অন্য যেকোনো অ্যাপ থেকে Share করে সরাসরি আপলোড করা যায়।
+            Camera ও Screenshots অটো-ব্যাকআপের পাশাপাশি ফোন বা পিসি থেকে যেকোনো ফাইল ম্যানুয়ালি পোস্ট করা যায় এবং অন্য অ্যাপ থেকে Share করে সরাসরি আপলোড করা যায়।
           </p>
         </div>
 
         <div class="product-card p-6 space-y-3">
-          <i data-lucide="radio" class="w-5 h-5 text-blue-400"></i>
-          <h3 class="text-lg font-bold text-white">চ্যানেল ফাইল ব্রাউজার</h3>
+          <i data-lucide="zap" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">R8 ফাস্ট ইঞ্জিন ও ক্লাউড স্ট্রিমিং</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            আপনার জয়েন করা যেকোনো টেলিগ্রাম চ্যানেল বা গ্রুপ যুক্ত করে আলাদা ফোল্ডার ভিউতে সেখানকার সব ফটো, ভিডিও, পিডিএফ ও অডিও সহজেই খুঁজে ডাউনলোড করা যায়।
+            স্মার্ট থাম্বনেইল ক্যাশিং ও বিল্ট-ইন ExoPlayer স্ট্রিমিংয়ের মাধ্যমে পুরো ভিডিও ডাউনলোড না করেই ক্লাউড থেকে সরাসরি দ্রুত প্লে করা যায়।
           </p>
         </div>
       </div>
@@ -264,13 +304,13 @@
         <span class="section-eyebrow text-blue-400">স্মার্ট অর্গানাইজার ও ক্লিনার</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-white">স্বয়ংক্রিয় ফাইল সর্টিং ও ফোনের জায়গা খালি করা</h2>
         <p class="text-zinc-400 text-sm sm:text-base">
-          ফোনের ভেতরেই ছবি ও ডকুমেন্ট চিনে ৭টি ক্যাটাগরিতে সাজিয়ে রাখে এবং নিরাপদে লোকাল স্টোরেজ পরিষ্কার করে।
+          ফোনের ভেতরেই ছবি, মুখাবয়ব (People) ও ডকুমেন্ট চিনে ক্যাটাগরিতে সাজিয়ে রাখে এবং নিরাপদে লোকাল স্টোরেজ পরিষ্কার করে।
         </p>
       </div>
 
       <div class="flex flex-wrap gap-2 mb-8">
-        <span class="spec-chip">মানুষ ও সেলফি</span>
-        <span class="spec-chip">ডকুমেন্টস ও ফাইল</span>
+        <span class="spec-chip">মানুষ ও সেলফি (People)</span>
+        <span class="spec-chip">ডকুমেন্টস ও PDF</span>
         <span class="spec-chip">নোটস</span>
         <span class="spec-chip">স্ক্রিনশট</span>
         <span class="spec-chip">সোশ্যাল মিডিয়া</span>
@@ -282,7 +322,7 @@
         <div class="product-card p-6 space-y-3">
           <h3 class="text-lg font-bold text-white">অফলাইন থাম্বনেইলসহ Free Up Space</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            যেসব বড় ছবি ও ভিডিও ইতিমধ্যে ক্লাউডে আপলোড হয়ে গেছে, সেগুলোর হালকা অফলাইন থাম্বনেইল ফোনে রেখে মূল বড় ফাইলগুলো এক ক্লিকে মুছে শত শত মেগাবাইট বা গিগাবাইট জায়গা খালি করা যায়।
+            যেসব বড় ছবি ও ভিডিও ইতিমধ্যে ক্লাউডে আপলোড হয়ে গেছে, সেগুলোর হালকা থাম্বনেইল রেখে মূল বড় ফাইলগুলো এক ক্লিকে মুছে শত শত মেগাবাইট বা গিগাবাইট জায়গা খালি করা যায়।
           </p>
         </div>
 
@@ -310,19 +350,19 @@
         <div class="product-card p-6 space-y-2.5">
           <i data-lucide="lock" class="w-5 h-5 text-blue-400"></i>
           <h3 class="text-base sm:text-lg font-bold text-white">ক্লায়েন্ট-সাইড ফাইল এনক্রিপশন</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">প্রাইভেট ভল্টের সংবেদনশীল ফাইল আপলোডের আগেই ফোনের ভেতরে AES-256 এনক্রিপশনে লক করা হয়।</p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">প্রাইভেট ভল্টের সংবেদনশীল ফাইল আপলোডের আগেই ফোনের ভেতরে `AES-256-GCM` এনক্রিপশনে লক করা হয়।</p>
         </div>
 
         <div class="product-card p-6 space-y-2.5">
           <i data-lucide="fingerprint" class="w-5 h-5 text-blue-400"></i>
           <h3 class="text-base sm:text-lg font-bold text-white">ফিঙ্গারপ্রিন্ট ও পিন সুরক্ষা</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">পুরো অ্যাপ এবং আলাদা সিক্রেট ফোল্ডারের জন্য ফিঙ্গারপ্রিন্ট বা ৪-ডিজিট পিন লক চালু রাখা যায়।</p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">প্রাইভেট ভল্ট এবং ক্লাউড ব্যাকআপ ডিলিট সুরক্ষায় ফিঙ্গারপ্রিন্ট বা পিন ভেরিফিকেশন কাজ করে।</p>
         </div>
 
         <div class="product-card p-6 space-y-2.5">
-          <i data-lucide="shield-check" class="w-5 h-5 text-blue-400"></i>
-          <h3 class="text-base sm:text-lg font-bold text-white">অফিশিয়াল ওটিপি ও 2FA লগইন</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">বাংলাদেশসহ প্রধান কান্ট্রি কোড, ওটিপি এবং টু-স্টেপ ভেরিফিকেশন পাসওয়ার্ডের মাধ্যমে নিরাপদ লগইন।</p>
+          <i data-lucide="qr-code" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">অফিশিয়াল OTP, QR ও 2FA লগইন</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ফোন নম্বর OTP, দ্রুত QR কোড স্ক্যান এবং টু-স্টেপ ভেরিফিকেশন পাসওয়ার্ডের মাধ্যমে নিরাপদ লগইন।</p>
         </div>
       </div>
 
@@ -334,24 +374,24 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="max-w-2xl mb-12 space-y-2">
-        <span class="section-eyebrow text-blue-400">প্রয়োজনীয় টুলস</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">৫-ট্যাব ড্যাশবোর্ড, রিচ নোটস ও বিল্ট-ইন ভিউয়ার</h2>
+        <span class="section-eyebrow text-blue-400">আধুনিক ডার্ক ইন্টারফেস</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">মসৃণ নেভিগেশন, রঙিন ফোল্ডার ও বিল্ট-ইন মিডিয়া ভিউয়ার</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="product-card p-6 space-y-2.5">
-          <h3 class="text-base sm:text-lg font-bold text-white">গোছানো ৫টি ট্যাব ও কালার ফোল্ডার</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">হোম, গ্যালারি, ফোল্ডার, ব্যাকআপ ও সেটিংস—প্রতিটি ফোল্ডার ৭টি রঙে সাজানো যায় এবং ডার্ক ও লাইট থিম সাপোর্ট করে।</p>
+          <h3 class="text-base sm:text-lg font-bold text-white">Home, Files, Photos, People ও Starred</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ফোন ও ওয়েব—উভয় জায়গায় একই ক্লিন ডার্ক ডিজাইন এবং ১০টি কাস্টম রঙে ফোল্ডার সাজানোর সুবিধা।</p>
         </div>
 
         <div class="product-card p-6 space-y-2.5">
-          <h3 class="text-base sm:text-lg font-bold text-white">রিচ নোটস ও ১-ট্যাপ কপি</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">বোল্ড, ইটালিক, তালিকা ও মনোস্পেস ফরম্যাটসহ নোটস লেখা এবং কোড বা জরুরি টেক্সটে ট্যাপ করে সরাসরি কপি করার সুবিধা।</p>
+          <h3 class="text-base sm:text-lg font-bold text-white">কুইক নোটস ও ডকুমেন্টস</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">যেকোনো ফোল্ডারের ভেতরে সরাসরি টেক্সট ডকুমেন্ট বা নোট তৈরি, এডিট ও ক্লাউডে তাৎক্ষণিক সিঙ্ক করার সুবিধা।</p>
         </div>
 
         <div class="product-card p-6 space-y-2.5">
-          <h3 class="text-base sm:text-lg font-bold text-white">বিল্ট-ইন PDF, ফটো ও ভিডিও ভিউয়ার</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">বাইরের অ্যাপ ছাড়াই অ্যাপের ভেতরে ভিডিও/অডিও প্লেয়ার, জুমযোগ্য ফটো ভিউয়ার, পেজ-বাই-পেজ PDF রিডার ও টেক্সট ভিউয়ার।</p>
+          <h3 class="text-base sm:text-lg font-bold text-white">বিল্ট-ইন PDF, ফটো ও ভিডিও প্লেয়ার</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">বাইরের অ্যাপ ছাড়াই অ্যাপের ভেতরে ভিডিও/অডিও স্ট্রিমিং প্লেয়ার, জুমযোগ্য ফটো ভিউয়ার ও PDF রিডার।</p>
         </div>
       </div>
 
@@ -374,27 +414,27 @@
             <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
-            আপনার সব ফাইল সরাসরি আপনার নিজস্ব টেলিগ্রাম অ্যাকাউন্টের একটি ব্যক্তিগত (Private) চ্যানেলে সংরক্ষিত থাকে। তৃতীয় পক্ষের কোনো সার্ভারে ফাইল আপলোড করা হয় না।
+            আপনার সব ফাইল সরাসরি আপনার নিজস্ব টেলিগ্রাম অ্যাকাউন্টের ব্যক্তিগত স্টোরেজ চ্যানেলে সংরক্ষিত থাকে। তৃতীয় পক্ষের কোনো সার্ভারে ফাইল রাখা হয় না।
           </div>
         </div>
 
         <div class="product-card overflow-hidden">
           <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
-            <span>ফোন হারিয়ে গেলে বা অ্যাপ মুছে গেলে ফাইল কি পাওয়া যাবে?</span>
+            <span>অ্যাপ আনইনস্টল করে পরে ইনস্টল করলে ব্যাকআপ টগল ও ফাইল কি আগের মতোই থাকবে?</span>
             <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
-            হ্যাঁ। অন্য ফোনে একই টেলিগ্রাম নম্বর দিয়ে লগইন করলেই ক্লাউড ইনডেক্স থেকে সব ফোল্ডার, ফাইল ও নোটস স্বয়ংক্রিয়ভাবে রিস্টোর হয়ে যাবে।
+            হ্যাঁ। আপনার সব ফোল্ডার, ফাইল এবং অটো-ব্যাকআপের ON/OFF টগল ক্লাউড ইনডেক্সে সংরক্ষিত থাকে—ফলে পুনরায় ইনস্টল করে লগইন করলেই সবকিছু আগের অবস্থায় ফিরে আসে।
           </div>
         </div>
 
         <div class="product-card overflow-hidden">
           <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
-            <span>অটো-ব্যাকআপ কি মোবাইল ডাটা খরচ করবে?</span>
+            <span>ওয়েব ভার্সন (Web Use) এবং Android APK-এর পার্থক্য কী?</span>
             <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
-            সেটিংস থেকে <strong>Wi-Fi Only</strong> ও <strong>Charging Only</strong> চালু রাখলে শুধুমাত্র ওয়াই-ফাই ও চার্জিং অবস্থায় ব্যাকআপ হবে, ফলে মোবাইল ডাটা খরচ হবে না।
+            <strong>Web Use</strong> দিয়ে যেকোনো পিসি বা ফোনের ব্রাউজারে ইনস্টল ছাড়াই পুরো ইন্টারফেস ব্যবহার করা যায়। আর ফোনের ক্যামেরা ও স্ক্রিনশট ব্যাকগ্রাউন্ডে স্বয়ংক্রিয়ভাবে টেলিগ্রাম ক্লাউডে ব্যাকআপ রাখতে <strong>Android APK</strong> ইনস্টল করুন।
           </div>
         </div>
       </div>
@@ -407,17 +447,21 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="product-card p-8 sm:p-12 text-center space-y-5">
         <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-white/15 bg-white">
-          <img src="assets/images/apps/niche-storage.jpg" alt="Niche Storage" class="w-full h-full object-cover scale-[1.06]">
+          <img src="assets/images/apps/niche-storage.jpg" alt="NC Storage" class="w-full h-full object-cover scale-[1.06]">
         </div>
         <h2 class="text-2xl sm:text-3xl font-bold text-white">ফোনের স্টোরেজ দুশ্চিন্তা থেকে মুক্তি পান</h2>
         <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
-          Niche Storage v4.2 — আনলিমিটেড পার্সোনাল ক্লাউড ব্যাকআপ ও স্মার্ট স্পেস ক্লিনার।
+          NC Storage v1.0.0 — আনলিমিটেড পার্সোনাল ক্লাউড ব্যাকআপ, স্মার্ট টগল ও ডিরেক্ট ওয়েব অ্যাপ।
         </p>
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-app-demo="Niche Storage" class="btn-primary-emerald inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+          <a href="https://github.com/ismailvai548-dotcom/nc-storage-release/releases/download/v1.0.0/NC-Storage-v1.0.0-Official.apk" download="NC-Storage-v1.0.0-Official.apk" class="btn-primary-emerald btn-ns-download inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
             <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download Niche Storage APK</span>
-          </button>
+            <span>Download NC Storage APK</span>
+          </a>
+          <a href="nc-storage-web/index.html?mode=app&from=helpniche" class="btn-primary-blue inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>ওয়েবে ব্যবহার করুন</span>
+          </a>
           <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
             <span>Niche Store-এ ফিরুন</span>
           </a>
@@ -431,15 +475,16 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-2.5">
-          <img src="assets/images/apps/niche-storage.jpg" alt="Niche Storage Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white">
+          <img src="assets/images/apps/niche-storage.jpg" alt="NC Storage Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white">
           <div>
-            <span class="text-sm font-bold text-white font-outfit block leading-tight">Niche Storage</span>
+            <span class="text-sm font-bold text-white font-outfit block leading-tight">NC Storage</span>
             <span class="text-[11px] text-zinc-500">Niche Store ইকোসিস্টেম</span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
           <a href="index.html" class="hover:text-white transition-colors">স্টোর</a>
+          <a href="nc-storage-web/index.html?mode=app&from=helpniche" class="hover:text-white transition-colors">ওয়েব ইউজ</a>
           <a href="helpniche.html" class="hover:text-white transition-colors">Helpniche</a>
           <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
           <a href="niche-player.html" class="hover:text-white transition-colors">Niche Player</a>
@@ -470,12 +515,12 @@
   <!-- Toast Notification -->
   <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
     <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
-      <div class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-        <i data-lucide="info" class="w-4 h-4"></i>
+      <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check-circle" class="w-4 h-4"></i>
       </div>
       <div class="flex-1 min-w-0">
-        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">Niche Storage APK</h4>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড লিংক শীঘ্রই যুক্ত করা হবে।</p>
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">NC Storage APK</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড শুরু হয়েছে।</p>
       </div>
       <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -486,7 +531,7 @@
   <script>
     lucide.createIcons();
   </script>
-  <script src="assets/js/main.js?v=10"></script>
+  <script src="assets/js/main.js?v=11"></script>
 
 </body>
 </html>
