@@ -54,6 +54,7 @@
           <a href="helpniche.html" class="hover:text-zinc-100 transition-colors">Helpniche</a>
           <a href="nichemate.html" class="hover:text-zinc-100 transition-colors">NicheMate</a>
           <a href="niche-storage.html" class="hover:text-zinc-100 transition-colors">Niche Storage</a>
+          <a href="niche-notes.html" class="hover:text-zinc-100 transition-colors">Niche Notes</a>
           <a href="niche-player.html" class="hover:text-zinc-100 transition-colors">Niche Player</a>
           <a href="about-app.html" class="hover:text-zinc-100 transition-colors">পরিচিতি</a>
         </nav>
@@ -75,6 +76,7 @@
       <a href="helpniche.html" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Helpniche</a>
       <a href="nichemate.html" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">NicheMate</a>
       <a href="niche-storage.html" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Niche Storage</a>
+      <a href="niche-notes.html" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Niche Notes</a>
       <a href="niche-player.html" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Niche Player</a>
       <a href="about-app.html" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">অ্যাপ পরিচিতি</a>
     </div>
@@ -94,17 +96,17 @@
       </p>
 
       <!-- Niche Store Directory -->
-      <div id="niche-store" class="pt-4 max-w-3xl mx-auto space-y-4">
+      <div id="niche-store" class="pt-4 max-w-4xl mx-auto space-y-4">
         <div class="product-card p-5 sm:p-6 text-left">
           <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.07]">
             <div class="flex items-center gap-2.5">
               <i data-lucide="layout-grid" class="w-4 h-4 text-emerald-400"></i>
               <h2 class="text-base sm:text-lg font-bold tracking-tight font-outfit text-white">Niche Store</h2>
             </div>
-            <span class="text-xs text-zinc-400">৪টি অফিশিয়াল অ্যাপ</span>
+            <span class="text-xs text-zinc-400">৫টি অফিশিয়াল অ্যাপ</span>
           </div>
 
-          <div id="niche-store-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div id="niche-store-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
 
             <!-- 1. NicheMate -->
             <a href="nichemate.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
@@ -139,7 +141,18 @@
               </div>
             </a>
 
-            <!-- 4. Niche Player -->
+            <!-- 4. Niche Notes -->
+            <a href="niche-notes.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
+                <img src="assets/images/apps/niche-notes.jpg" alt="Niche Notes" class="w-full h-full object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-200">
+              </div>
+              <div class="space-y-0.5 w-full">
+                <span class="block text-sm font-semibold text-zinc-100 group-hover:text-white font-outfit">Niche Notes</span>
+                <span class="block text-[11px] text-zinc-400">নোটস, টাস্ক ও ওয়েব অ্যাপ</span>
+              </div>
+            </a>
+
+            <!-- 5. Niche Player -->
             <a href="niche-player.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
                 <img src="assets/images/apps/niche-player.jpg" alt="Niche Player" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
@@ -186,6 +199,9 @@
           </button>
           <button type="button" data-scan-target="4" class="scan-app-pill px-3 py-1 rounded-lg text-xs font-outfit font-medium border transition-colors bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
             Studify
+          </button>
+          <button type="button" data-scan-target="5" class="scan-app-pill px-3 py-1 rounded-lg text-xs font-outfit font-medium border transition-colors bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
+            Niche Notes
           </button>
         </div>
       </div>
@@ -252,6 +268,7 @@
           <a href="helpniche.html" class="hover:text-white transition-colors">Helpniche</a>
           <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
           <a href="niche-storage.html" class="hover:text-white transition-colors">Niche Storage</a>
+          <a href="niche-notes.html" class="hover:text-white transition-colors">Niche Notes</a>
           <a href="niche-player.html" class="hover:text-white transition-colors">Niche Player</a>
           <a href="about-app.html" class="hover:text-white transition-colors">পরিচিতি</a>
         </div>
@@ -297,7 +314,7 @@
   <script>
     lucide.createIcons();
   </script>
-  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/main.js?v=15"></script>
 
 </body>
 </html>

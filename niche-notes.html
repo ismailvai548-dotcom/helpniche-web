@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Niche Notes — রঙিন নোটস, স্মার্ট টাস্ক রিমাইন্ডার, ওয়েব অ্যাপ ও ডুয়াল ক্লাউড সিঙ্ক</title>
+  <meta name="description" content="Niche Notes — বিজ্ঞাপনমুক্ত রঙিন নোটস ও চেকলিস্ট, বাংলা ভয়েস রিমাইন্ডার, সরাসরি ওয়েব অ্যাপ, পিন লকড প্রাইভেট ভল্ট এবং Telegram ও Google Drive ডুয়াল ক্লাউড সিঙ্ক।">
+
+  <link rel="icon" type="image/jpeg" href="assets/images/apps/niche-notes.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bangla: ['Kalpurush', 'Hind Siliguri', 'sans-serif'],
+            kalpurush: ['Kalpurush', 'sans-serif'],
+            hind: ['Hind Siliguri', 'sans-serif'],
+            highlight: ['Hind Siliguri', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-zinc-100 antialiased selection:bg-blue-500 selection:text-white font-bangla relative">
+
+  <!-- Header -->
+  <header class="sticky top-0 left-0 right-0 z-40 nav-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
+            <img src="assets/images/apps/niche-notes.jpg" alt="Niche Notes Logo" class="w-full h-full object-cover scale-[1.06]">
+          </div>
+          <div class="leading-none">
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">Niche Notes</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">নোটস, টাস্ক ও ওয়েব অ্যাপ</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm text-zinc-400">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
+          <a href="#web-use" class="hover:text-zinc-100 transition-colors">ওয়েব ইউজ</a>
+          <a href="#notes" class="hover:text-zinc-100 transition-colors">নোটস ও ক্যালেন্ডার</a>
+          <a href="#reminders" class="hover:text-zinc-100 transition-colors">টাস্ক ও রিমাইন্ডার</a>
+          <a href="#sync" class="hover:text-zinc-100 transition-colors">ক্লাউড সিঙ্ক</a>
+          <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="niche-notes-web/index.html?mode=app&from=helpniche" class="hidden sm:inline-flex btn-secondary items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span>ওয়েব ইউজ</span>
+          </a>
+          <a href="https://raw.githubusercontent.com/ismailvai548-dotcom/nctone-release/main/Niche-Notes-v2.7.3-Official.apk" download="Niche-Notes-v2.7.3-Official.apk" class="btn-primary-emerald btn-nn-download inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>APK ডাউনলোড</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
+      <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
+      <a href="niche-notes-web/index.html?mode=app&from=helpniche" class="mobile-nav-link inline-flex items-center gap-2 text-blue-400 font-semibold py-1 text-sm"><i data-lucide="globe" class="w-4 h-4"></i><span>ওয়েবে ব্যবহার করুন (Web Use)</span></a>
+      <a href="https://raw.githubusercontent.com/ismailvai548-dotcom/nctone-release/main/Niche-Notes-v2.7.3-Official.apk" download="Niche-Notes-v2.7.3-Official.apk" class="mobile-nav-link btn-nn-download inline-flex items-center gap-2 text-emerald-400 font-semibold py-1 text-sm"><i data-lucide="download" class="w-4 h-4"></i><span>অফিশিয়াল APK ডাউনলোড (v2.7.3)</span></a>
+      <a href="#notes" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">নোটস ও ক্যালেন্ডার</a>
+      <a href="#reminders" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">টাস্ক ও ভয়েস রিমাইন্ডার</a>
+      <a href="#sync" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Telegram ও Google সিঙ্ক</a>
+      <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+
+      <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
+        <span class="block">রঙিন নোটস, স্মার্ট টাস্ক ও ভয়েস রিমাইন্ডার</span>
+        <span class="block text-zinc-300 mt-1">অ্যান্ড্রয়েড অ্যাপ ও সরাসরি ওয়েব ইন্টারফেস</span>
+      </h1>
+
+      <p class="hero-fluid-sub max-w-2xl mx-auto">
+        বিজ্ঞাপন ছাড়াই দৈনন্দিন নোটস, চেকলিস্ট, অডিও মেমো, মিনিমাল রিমাইন্ডার এবং পিন লক করা প্রাইভেট নোট গুছিয়ে রাখুন—ফোনে অফিশিয়াল অ্যাপ ইনস্টল করুন অথবা এক ক্লিকে সরাসরি ব্রাউজারেই ব্যবহার করুন।
+      </p>
+
+      <div class="pt-2 flex flex-col items-center gap-3.5">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://raw.githubusercontent.com/ismailvai548-dotcom/nctone-release/main/Niche-Notes-v2.7.3-Official.apk" download="Niche-Notes-v2.7.3-Official.apk" class="btn-primary-emerald btn-nn-download inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Niche Notes APK</span>
+          </a>
+          <a href="niche-notes-web/index.html?mode=app&from=helpniche" class="btn-primary-blue inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>ওয়েবে ব্যবহার করুন (Web Use)</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-1">
+          <span class="text-emerald-400 font-semibold">অফিশিয়াল v2.7.3 (~৩.১ MB)</span>
+          <span class="text-zinc-600">•</span>
+          <span>বিজ্ঞাপনমুক্ত ও অফলাইন-ফার্স্ট</span>
+          <span class="text-zinc-600">•</span>
+          <span>Android 8+ ও Web ব্রাউজার</span>
+        </div>
+      </div>
+
+      <!-- 3-Phone Upright Showcase: Tasks (Left) + Notes Home (Center Main) + Minimal Reminder (Right) -->
+      <div class="pt-6 sm:pt-8 relative mx-auto">
+        <div class="helpniche-trio-stage" aria-label="Niche Notes Main Phone Screens">
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nn-tasks.jpg?v=15" alt="Niche Notes কাজ ও রিমাইন্ডার তালিকা" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-main">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nn-home.jpg?v=15" alt="Niche Notes ডার্ক নোটস ড্যাশবোর্ড" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nn-reminder.jpg?v=15" alt="Niche Notes মিনিমাল রিমাইন্ডার পপআপ" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Highlights -->
+  <section class="py-10 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">রঙিন নোটস ও চেকলিস্ট</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">১০টি রঙিন কার্ড থিম, কাস্টম কালার, ছবি ও ফোল্ডার-লেবেলসহ পরিচ্ছন্ন নোটবুক।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">বাংলা ভয়েস রিমাইন্ডার</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">নির্ধারিত সময়ে অ্যাপ আইকন ও শিরোনামসহ সঠিক অ্যালার্ম ও কাস্টম ভয়েস টোন।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">সরাসরি Web Use সুবিধা</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">পিসি বা ফোনের ব্রাউজারে কোনো ইনস্টল ছাড়াই পূর্ণাঙ্গ ডার্ক ও লাইট ইন্টারফেস।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">ডুয়াল ক্লাউড সিঙ্ক</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">অফলাইন লোকাল সেভের পাশাপাশি Telegram ও Google Drive-এ একযোগে অটো-সিঙ্ক।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Web Use Section -->
+  <section id="web-use" class="pt-16 pb-4 sm:pt-20 sm:pb-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-6 sm:p-9 border border-blue-500/20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-8 space-y-3.5">
+            <span class="section-eyebrow text-blue-400">সরাসরি ব্রাউজারে ব্যবহার করুন · Web Use</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">কোনো ইনস্টল ছাড়াই ওয়েবে নোটস ও টাস্ক ব্যবহার করুন</h2>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed max-w-2xl">
+              পিসি, ল্যাপটপ বা ফোনের ব্রাউজার থেকে এখনই <strong>Niche Notes</strong>-এর পূর্ণাঙ্গ ওয়ার্কস্পেস ব্যবহার করতে পারবেন। রঙিন নোটস তৈরি, মিনিমাল রিমাইন্ডার সেট, আজ ও ক্যালেন্ডার এজেন্ডা দেখা, পিন লক করা প্রাইভেট নোটস এবং Telegram বা JSON ব্যাকআপ—সবকিছুই এই ওয়েবসাইটের ভেতরেই প্রস্তুত।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">১০+ রঙিন কার্ড ও কাস্টম কালার</span>
+              <span class="spec-chip">মিনিমাল রিমাইন্ডার পপআপ</span>
+              <span class="spec-chip">পিন লকড প্রাইভেট নোটস</span>
+              <span class="spec-chip">মোবাইল ও ডেস্কটপ রেসপনসিভ</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <a href="niche-notes-web/index.html?mode=app&from=helpniche" class="btn-primary-blue w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>ওয়েবে ব্যবহার শুরু করুন</span>
+            </a>
+            <a href="https://raw.githubusercontent.com/ismailvai548-dotcom/nctone-release/main/Niche-Notes-v2.7.3-Official.apk" download="Niche-Notes-v2.7.3-Official.apk" class="btn-secondary btn-nn-download w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm">
+              <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+              <span>অথবা Android APK নামান</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notes, Calendar & Settings -->
+  <section id="notes" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-emerald-400">নোটস, ক্যালেন্ডার ও নিরাপত্তা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">গুরুত্বপূর্ণ লেখা, ছবি ও গোপন নোটস এক জায়গায়</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          প্রতিটি চিন্তা দ্রুত লিখে রাখার পাশাপাশি ক্যালেন্ডার এজেন্ডায় তারিখ অনুযায়ী হিসাব ও পিন-সুরক্ষিত প্রাইভেট ভল্ট ব্যবহার করুন।
+        </p>
+      </div>
+
+      <!-- Dual Preview: Calendar + Profile & Cloud Sync -->
+      <div class="product-card p-6 sm:p-8 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-white">আজ ও ক্যালেন্ডার এজেন্ডা এবং ডুয়াল ক্লাউড সেটিংস</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              মাসিক বাংলা ক্যালেন্ডারে কোন তারিখে কয়টি কাজ ও নোট রয়েছে তা তাৎক্ষণিক ডট চিহ্নে দেখা যায়। এছাড়া একই সাথে Telegram ও Google Drive লিংক করে সব ডিভাইসে স্বয়ংক্রিয়ভাবে সিঙ্ক এবং ডার্ক ও লাইট থিম পরিবর্তন করা যায়।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">মাসিক ক্যালেন্ডার এজেন্ডা</span>
+              <span class="spec-chip">পিন লকড প্রাইভেট নোট</span>
+              <span class="spec-chip">ডার্ক ও লাইট মোড</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6 justify-items-center">
+            <div class="space-y-2.5 w-full max-w-[205px]">
+              <div class="phone-mockup-frame w-full">
+                <div class="phone-screen aspect-[460/1024]">
+                  <img src="assets/images/screens/nn-calendar.jpg?v=15" alt="Niche Notes আজ ও ক্যালেন্ডার ভিউ" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 text-center">আজ ও ক্যালেন্ডার এজেন্ডা</p>
+            </div>
+
+            <div class="space-y-2.5 w-full max-w-[205px]">
+              <div class="phone-mockup-frame w-full">
+                <div class="phone-screen aspect-[460/1024]">
+                  <img src="assets/images/screens/nn-settings.jpg?v=15" alt="Niche Notes প্রোফাইল ও ক্লাউড সিঙ্ক সেটিংস" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 text-center">ডুয়াল ক্লাউড সিঙ্ক ও সেটিংস</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="palette" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">রঙিন নোট কার্ড, চেকলিস্ট ও কাস্টম ব্যাকগ্রাউন্ড</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ১০টি প্রিসেট রঙের পাশাপাশি কাস্টম কালার হুইল বা প্রিয় ছবি কার্ডের ব্যাকগ্রাউন্ড হিসেবে সেট করে গুরুত্বপূর্ণ নোট পিন করে রাখুন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="folder" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">ফোল্ডার, রঙিন লেবেল, আর্কাইভ ও ট্র্যাশ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            কাজ, পড়াশোনা বা ব্যক্তিগত হিসাবের জন্য আলাদা ফোল্ডার ও লেবেল তৈরি করুন এবং নোট সরাসরি টাস্ক তালিকায় পাঠিয়ে দিন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="mic" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">ভয়েস-টু-টেক্সট, অডিও মেমো ও স্কেচ প্যাড</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            বাংলা ও ইংরেজিতে মুখে বলে নোট লিখুন, ভয়েস অডিও মেমো সংরক্ষণ করুন এবং বিল্ট-ইন স্কেচ প্যাডে হাতে এঁকে সেভ করুন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="lock" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">পিন ও বায়োমেট্রিক লক এবং এডিট হিস্ট্রি</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            সংবেদনশীল নোটস আলাদা পিন লকে ব্লার করে সুরক্ষিত রাখুন এবং আগের কোনো ভার্সনে ফিরতে এডিট হিস্ট্রি থেকে পুনরুদ্ধার করুন।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Tasks & Reminders -->
+  <section id="reminders" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-blue-400">মিনিমাল টাস্ক ও রিমাইন্ডার ইঞ্জিন</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সঠিক সময়ে মনে করিয়ে দেওয়ার স্মার্ট ব্যবস্থা</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          নিচের প্লাস বাটনে চাপলেই আজকের তারিখ স্বয়ংক্রিয়ভাবে সিলেক্ট হয়ে পরিচ্ছন্ন মিনিমাল পপআপ আসে—মাত্র দুই ট্যাপেই সময় ঠিক করে সম্পন্ন করুন।
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="spec-chip">আজ · আগামীকাল · ২ দিন পর</span>
+        <span class="spec-chip">বাংলা ভয়েস অ্যালার্ম</span>
+        <span class="spec-chip">প্রতিদিন, সাপ্তাহিক ও মাসিক রিপিট</span>
+        <span class="spec-chip">কাস্টম সাউন্ড স্টুডিও</span>
+        <span class="spec-chip">পোমোডোরো ফোকাস টাইমার</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">পরিচ্ছন্ন মিনিমাল রিমাইন্ডার শিট</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            উপরে শিরোনাম, নিচে ঐচ্ছিক বিবরণ, স্বয়ংক্রিয় তারিখ ও কাস্টম সময় নির্বাচন এবং মাত্র তিনটি প্রিসেট (আজ, আগামীকাল, ২ দিন পর)—কোনো অপ্রয়োজনীয় জটিলতা নেই।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">বাংলা ও ইংরেজি ভয়েস অ্যালার্ম এবং কাস্টম টোন</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            নোটিফিকেশনে পরিচ্ছন্নভাবে অ্যাপের আইকন, নাম ও কাজের শিরোনাম প্রদর্শিত হয় এবং নির্ধারিত ভয়েস অ্যালার্ম বা আপনার আপলোড করা কাস্টম অডিও শোনায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">স্মার্ট লিস্ট, সাব-টাস্ক ও ১-ট্যাপ রিসিডিউল</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            সব, আজ, গুরুত্বপূর্ণ ও কাস্টম লিস্ট অনুযায়ী কাজ ভাগ রাখুন। সময় পার হয়ে যাওয়া কাজ এক ট্যাপে আজকে বা আগামীকালের জন্য পুনর্নির্ধারণ করা যায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">বিল্ট-ইন ফোকাস টাইমার ও Undo সুবিধা</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            প্রতিটি কাজের পাশে থাকা ফোকাস টাইমারে পোমোডোরো সেশন চালান এবং ভুলবশত কাজ মুছে গেলে তাৎক্ষণিক ফিরিয়ে আনুন।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cloud Sync & Backup -->
+  <section id="sync" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-blue-400">ব্যাকআপ ও মাল্টি-ডিভাইস সিঙ্ক</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">আপনার নিজস্ব ক্লাউডে সম্পূর্ণ নিয়ন্ত্রণ</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="send" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">Telegram ক্লাউড সিঙ্ক</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ফোন নম্বর OTP, QR স্ক্যান ও 2FA দিয়ে নিজের টেলিগ্রামের Saved Messages বা প্রাইভেট চ্যানেলে অটো-সিঙ্ক চালু রাখুন।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="hard-drive" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">Google Drive AppData সিঙ্ক</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">অফিশিয়াল Google সাইন-ইন ব্যবহার করে প্রাইভেট AppData ফোল্ডারে এনক্রিপ্টেড JSON ভল্ট নিরাপদভাবে ব্যাকআপ রাখুন।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="file-json" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">অফলাইন-ফার্স্ট ও JSON ব্যাকআপ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">কোনো সাইন ইন ছাড়াই সম্পূর্ণ অফলাইনে ব্যবহার করুন এবং যেকোনো সময় এক ক্লিকে JSON ফাইল হিসেবে ব্যাকআপ এক্সপোর্ট ও ইমপোর্ট করুন।</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-20 section-alt">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-10 space-y-2">
+        <span class="section-eyebrow text-blue-400">জিজ্ঞাসা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সাধারণ প্রশ্ন ও উত্তর</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>আমার নোট ও টাস্কগুলো কোথায় সংরক্ষিত থাকে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            প্রাথমিকভাবে সব নোট ও টাস্ক আপনার ডিভাইসের IndexedDB-তে অফলাইনে সংরক্ষিত থাকে। চাইলে সেটিংস থেকে আপনার নিজের Telegram অ্যাকাউন্ট অথবা Google Drive AppData ফোল্ডারে সিঙ্ক চালু রাখতে পারবেন—কোনো তৃতীয় পক্ষের সার্ভারে ডেটা যায় না।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>ওয়েব ভার্সন (Web Use) এবং Android APK-এর মধ্যে পার্থক্য কী?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            <strong>Web Use</strong> দিয়ে যেকোনো পিসি বা ফোনের ব্রাউজার থেকে ইনস্টল ছাড়াই নোট লেখা, টাস্ক সাজানো, ক্যালেন্ডার দেখা ও ক্লাউড সিঙ্ক ব্যবহার করা যায়। আর অ্যাপ বন্ধ থাকলেও ফোনে নির্ধারিত সময়ে Exact Alarm ও ভয়েস অ্যালার্ম নোটিফিকেশন পেতে <strong>Android APK</strong> ব্যবহার করুন।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>Telegram এবং Google Drive কি একসাথে সিঙ্ক করা যায়?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            হ্যাঁ। প্রোফাইল ও সেটিংস থেকে একই সময়ে Telegram এবং Google উভয় অ্যাকাউন্ট যুক্ত রাখলে পরিবর্তনগুলো স্বয়ংক্রিয়ভাবে দুই ক্লাউডেই সুরক্ষিত থাকে।
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-8 sm:p-12 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-white/15 bg-white">
+          <img src="assets/images/apps/niche-notes.jpg" alt="Niche Notes" class="w-full h-full object-cover scale-[1.06]">
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">প্রতিদিনের নোটস ও রিমাইন্ডার থাকুক সম্পূর্ণ গোছানো</h2>
+        <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
+          Niche Notes v2.7.3 — রঙিন নোটবুক, মিনিমাল রিমাইন্ডার, ডুয়াল ক্লাউড সিঙ্ক ও ডিরেক্ট ওয়েব অ্যাপ।
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://raw.githubusercontent.com/ismailvai548-dotcom/nctone-release/main/Niche-Notes-v2.7.3-Official.apk" download="Niche-Notes-v2.7.3-Official.apk" class="btn-primary-emerald btn-nn-download inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download Niche Notes APK</span>
+          </a>
+          <a href="niche-notes-web/index.html?mode=app&from=helpniche" class="btn-primary-blue inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>ওয়েবে ব্যবহার করুন</span>
+          </a>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store-এ ফিরুন</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] bg-[#07080B] py-10 text-zinc-400 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/apps/niche-notes.jpg" alt="Niche Notes Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white">
+          <div>
+            <span class="text-sm font-bold text-white font-outfit block leading-tight">Niche Notes</span>
+            <span class="text-[11px] text-zinc-500">Niche Store ইকোসিস্টেম</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-white transition-colors">স্টোর</a>
+          <a href="niche-notes-web/index.html?mode=app&from=helpniche" class="hover:text-white transition-colors">ওয়েব ইউজ</a>
+          <a href="helpniche.html" class="hover:text-white transition-colors">Helpniche</a>
+          <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
+          <a href="niche-storage.html" class="hover:text-white transition-colors">Niche Storage</a>
+          <a href="niche-player.html" class="hover:text-white transition-colors">Niche Player</a>
+          <a href="about-app.html" class="hover:text-white transition-colors">পরিচিতি</a>
+        </div>
+
+        <div class="text-xs text-zinc-500 text-center md:text-right space-y-0.5">
+          <div>&copy; ২০২৬ Helpniche Software Technologies</div>
+          <div class="text-[11px] text-zinc-400">Developed by <span class="text-zinc-200 font-medium font-outfit">RM Rasel Hossain</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Community Links -->
+  <div class="floating-social-dock" title="অফিশিয়াল কমিউনিটি">
+    <a href="https://t.me/Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn tg-btn" title="Telegram">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-3.237 15.26c-.161.761-.598.946-1.233.585l-4.992-3.68-2.408 2.318c-.266.257-.49.472-.997.472l.358-5.083 9.25-8.358c.403-.359-.088-.559-.626-.201L6.34 11.758l-4.394-1.443z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn yt-btn" title="YouTube">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn fb-btn" title="Facebook">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+    <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
+      <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check-circle" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">Niche Notes APK</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড শুরু হয়েছে।</p>
+      </div>
+      <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="assets/js/main.js?v=15"></script>
+
+</body>
+</html>

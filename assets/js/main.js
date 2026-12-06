@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Clean Toast Notification
   const downloadBtns = document.querySelectorAll('.btn-download-action');
   const nsDownloadBtns = document.querySelectorAll('.btn-ns-download');
+  const nnDownloadBtns = document.querySelectorAll('.btn-nn-download');
   const nmApkBtns = document.querySelectorAll('.btn-nm-apk-download');
   const nmWinBtns = document.querySelectorAll('.btn-nm-win-download');
   const pendingAppBtns = document.querySelectorAll('[data-app-pending]');
@@ -29,6 +30,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const toastClose = document.getElementById('toast-close');
   let toastTimer = null;
 
+  function hideToast() {
+    if (!toast) return;
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    toast.classList.remove('translate-y-0', 'opacity-100');
+    toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+  }
+
   function showToast(titleText, bodyText) {
     if (!toast) return;
     if (toastTimer) clearTimeout(toastTimer);
@@ -38,9 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
     toast.classList.add('translate-y-0', 'opacity-100');
 
-    toastTimer = setTimeout(() => {
-      toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-    }, 4000);
+    toastTimer = setTimeout(hideToast, 4000);
   }
 
   downloadBtns.forEach(btn => {
@@ -59,6 +68,17 @@ document.addEventListener('DOMContentLoaded', () => {
         'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
       );
     });
+  });
+
+  nnDownloadBtns.forEach(btn => {
+    if (!btn.hasAttribute('data-app-pending')) {
+      btn.addEventListener('click', () => {
+        showToast(
+          'Niche Notes APK ডাউনলোড শুরু হয়েছে',
+          'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
+        );
+      });
+    }
   });
 
   nmApkBtns.forEach(btn => {
@@ -100,10 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (toastClose && toast) {
-    toastClose.addEventListener('click', () => {
-      if (toastTimer) clearTimeout(toastTimer);
-      toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-    });
+    toastClose.addEventListener('click', hideToast);
   }
 
   // 3. Interactive Focus Timer Preset Switcher (helpniche.html)
@@ -246,7 +263,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg?v=14' },
       { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg?v=11' },
       { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
-      { name: 'Studify', src: 'assets/images/screens/screen-studify.png' }
+      { name: 'Studify', src: 'assets/images/screens/screen-studify.png' },
+      { name: 'Niche Notes', src: 'assets/images/screens/nn-home.jpg?v=15' }
     ];
 
     appSlides.forEach((slide) => {
