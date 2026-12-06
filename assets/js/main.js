@@ -19,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // 2. Clean Toast Notification
   const downloadBtns = document.querySelectorAll('.btn-download-action');
   const nsDownloadBtns = document.querySelectorAll('.btn-ns-download');
+  const nmApkBtns = document.querySelectorAll('.btn-nm-apk-download');
+  const nmWinBtns = document.querySelectorAll('.btn-nm-win-download');
   const pendingAppBtns = document.querySelectorAll('[data-app-pending]');
   const demoAppBtns = document.querySelectorAll('[data-app-demo]');
   const toast = document.getElementById('download-toast');
@@ -55,6 +57,24 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast(
         'NC Storage APK ডাউনলোড শুরু হয়েছে',
         'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
+      );
+    });
+  });
+
+  nmApkBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast(
+        'NicheMate APK (v7.5.0) ডাউনলোড শুরু হয়েছে',
+        'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
+      );
+    });
+  });
+
+  nmWinBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast(
+        'NicheMate Windows EXE ডাউনলোড শুরু হয়েছে',
+        'প্রথমবার রান করার সময় SmartScreen দেখালে More info → Run anyway ক্লিক করুন।'
       );
     });
   });

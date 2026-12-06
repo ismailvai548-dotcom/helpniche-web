@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>NicheMate — 4K ভিডিও ও অডিও ডাউনলোডার এবং বিজ্ঞাপনমুক্ত প্লেয়ার</title>
-  <meta name="description" content="NicheMate — YouTube, Facebook, Instagram, TikTok ও যেকোনো ওয়েবসাইট থেকে ৪K ভিডিও, নির্দিষ্ট অংশের ক্লিপ, প্লেলিস্ট এবং অডিও ডাউনলোড ও বিজ্ঞাপনমুক্ত স্ট্রিমিং অ্যাপ।">
+  <title>NicheMate — 4K ভিডিও ও অডিও ডাউনলোডার এবং বিজ্ঞাপনমুক্ত প্লেয়ার (Android &amp; Windows)</title>
+  <meta name="description" content="NicheMate v7.5.0 — Android ও Windows পিসিতে YouTube, Facebook, Instagram, TikTok ও যেকোনো ওয়েবসাইট থেকে ৪K ভিডিও, নির্দিষ্ট অংশের ক্লিপ, প্লেলিস্ট এবং অডিও ডাউনলোড ও বিজ্ঞাপনমুক্ত স্ট্রিমিং অ্যাপ।">
 
   <link rel="icon" type="image/jpeg" href="assets/images/apps/nichemate.jpg">
 
@@ -14,7 +14,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 
   <script>
     tailwind.config = {
@@ -45,24 +45,28 @@
           </div>
           <div class="leading-none">
             <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">NicheMate</span>
-            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">ডাউনলোডার ও স্ট্রিমিং প্লেয়ার</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">Android ও Windows · v7.5.0</span>
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+        <nav class="hidden lg:flex items-center gap-5 text-sm text-zinc-400">
           <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
+          <a href="#desktop" class="hover:text-zinc-100 transition-colors">Windows পিসি</a>
           <a href="#platforms" class="hover:text-zinc-100 transition-colors">সাপোর্টেড সাইট</a>
           <a href="#downloader" class="hover:text-zinc-100 transition-colors">ডাউনলোড ও ক্লিপ কাট</a>
           <a href="#player" class="hover:text-zinc-100 transition-colors">বিজ্ঞাপনমুক্ত প্লেয়ার</a>
-          <a href="#feed" class="hover:text-zinc-100 transition-colors">হোম ফিড ও অ্যালার্ট</a>
           <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
         </nav>
 
-        <div class="flex items-center gap-2.5">
-          <button type="button" data-app-demo="NicheMate" class="btn-primary-red inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="hidden sm:inline-flex btn-secondary btn-nm-win-download items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="monitor" class="w-3.5 h-3.5 text-zinc-200"></i>
+            <span>Windows EXE</span>
+          </a>
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-v7.5.0.apk" download="NicheMate-v7.5.0.apk" class="btn-primary-red btn-nm-apk-download inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>APK ডাউনলোড</span>
-          </button>
+          </a>
           <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
             <i data-lucide="menu" class="w-4 h-4"></i>
           </button>
@@ -73,10 +77,12 @@
 
     <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
       <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
+      <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-v7.5.0.apk" download="NicheMate-v7.5.0.apk" class="mobile-nav-link btn-nm-apk-download inline-flex items-center gap-2 text-red-400 font-semibold py-1 text-sm"><i data-lucide="smartphone" class="w-4 h-4"></i><span>Android APK ডাউনলোড (v7.5.0)</span></a>
+      <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="mobile-nav-link btn-nm-win-download inline-flex items-center gap-2 text-zinc-200 font-semibold py-1 text-sm"><i data-lucide="monitor" class="w-4 h-4"></i><span>Windows পিসি Setup EXE (v7.5.0)</span></a>
+      <a href="#desktop" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Windows Desktop সংস্করণ</a>
       <a href="#platforms" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাপোর্টেড প্ল্যাটফর্ম</a>
       <a href="#downloader" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ডাউনলোড ও ক্লিপ কাট</a>
       <a href="#player" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">বিজ্ঞাপনমুক্ত প্লেয়ার</a>
-      <a href="#feed" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">স্মার্ট ফিড ও চ্যানেল অ্যালার্ট</a>
       <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
     </div>
   </header>
@@ -87,30 +93,33 @@
 
       <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
         <span class="block">যেকোনো প্ল্যাটফর্ম থেকে ৪K ভিডিও ডাউনলোড</span>
-        <span class="block text-zinc-300 mt-1">ও বিজ্ঞাপনমুক্ত স্ট্রিমিং</span>
+        <span class="block text-zinc-300 mt-1">ও বিজ্ঞাপনমুক্ত স্ট্রিমিং — ফোন ও পিসিতে</span>
       </h1>
 
       <p class="hero-fluid-sub max-w-2xl mx-auto">
-        YouTube, Facebook, Instagram, TikTok ও যেকোনো ওয়েবসাইট থেকে দ্রুতগতিতে ভিডিও ও মিউজিক ডাউনলোড, নির্দিষ্ট অংশ কেটে ক্লিপ সেভ এবং ব্যাকগ্রাউন্ড প্লে—কোনো লগইন ছাড়াই।
+        YouTube, Facebook, Instagram, TikTok ও যেকোনো ওয়েবসাইট থেকে দ্রুতগতিতে ভিডিও ও মিউজিক ডাউনলোড, নির্দিষ্ট অংশ কেটে ক্লিপ সেভ এবং ব্যাকগ্রাউন্ড প্লে—এখন <strong>Android ফোন</strong> এবং <strong>Windows ডেস্কটপ</strong> উভয় ডিভাইসেই, কোনো লগইন ছাড়াই।
       </p>
 
-      <div class="pt-2 flex flex-col items-center gap-3">
+      <div class="pt-2 flex flex-col items-center gap-3.5">
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-app-demo="NicheMate" class="btn-primary-red inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download NicheMate APK</span>
-          </button>
-          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
-            <span>Niche Store</span>
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-v7.5.0.apk" download="NicheMate-v7.5.0.apk" class="btn-primary-red btn-nm-apk-download inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>Download Android APK</span>
+            <span class="text-xs font-normal text-white/85">(16.5 MB)</span>
+          </a>
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="btn-secondary btn-nm-win-download inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit border-white/15">
+            <i data-lucide="monitor" class="w-4 h-4 text-red-400"></i>
+            <span>Download for Windows</span>
+            <span class="text-xs font-normal text-zinc-400">(Setup EXE)</span>
           </a>
         </div>
 
-        <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-1">
-          <span>সংস্করণ v7.3</span>
+        <div class="flex items-center justify-center flex-wrap gap-x-3 gap-y-1.5 text-xs text-zinc-400 pt-0.5">
+          <span class="text-red-400 font-semibold">অফিশিয়াল v7.5.0</span>
           <span class="text-zinc-600">•</span>
-          <span>৮-থ্রেড ডাউনলোডার</span>
+          <span>Android 7.0+ এবং Windows 10/11 (64-bit)</span>
           <span class="text-zinc-600">•</span>
-          <span>লগইন ছাড়াই সম্পূর্ণ ফ্রি</span>
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Portable.exe" download="NicheMate-Desktop-v7.5.0-Portable.exe" class="btn-nm-win-download underline decoration-white/25 hover:text-zinc-200 transition-colors">Windows Portable EXE (ইনস্টল ছাড়া)</a>
         </div>
       </div>
 
@@ -130,20 +139,88 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
         <div class="space-y-1">
-          <div class="text-sm font-semibold text-white">সব জনপ্রিয় প্ল্যাটফর্ম</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">YouTube, Facebook, Instagram, TikTok, X ও যেকোনো ওয়েব লিংক।</p>
+          <div class="text-sm font-semibold text-white">ফোন ও পিসি — দুই প্ল্যাটফর্ম</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">Android APK এবং পূর্ণাঙ্গ নেটিভ Windows 10/11 ডেস্কটপ অ্যাপ।</p>
         </div>
         <div class="space-y-1">
-          <div class="text-sm font-semibold text-white">মাল্টি-থ্রেড স্পিড</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">৮-থ্রেড ডাউনলোড ইঞ্জিন, পজ/রিজিউম ও অটো লিংক রিফ্রেশ।</p>
+          <div class="text-sm font-semibold text-white">৮-থ্রেড টার্বো স্পিড</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">মাল্টি-থ্রেড ডাউনলোড ইঞ্জিন, পজ/রিজিউম ও অটো লিংক রিফ্রেশ।</p>
         </div>
         <div class="space-y-1">
           <div class="text-sm font-semibold text-white">ক্লিপ ট্রিম ও প্লেলিস্ট</div>
           <p class="text-xs text-zinc-400 leading-relaxed">পুরো ভিডিও না নামিয়ে নির্দিষ্ট অংশ কাটুন বা পুরো প্লেলিস্ট নামান।</p>
         </div>
         <div class="space-y-1">
-          <div class="text-sm font-semibold text-white">ব্যাকগ্রাউন্ড ও PiP প্লে</div>
-          <p class="text-xs text-zinc-400 leading-relaxed">স্ক্রিন অফ রেখে অডিও শোনা এবং ফ্লোটিং মিনি উইন্ডো।</p>
+          <div class="text-sm font-semibold text-white">২০০% ভলিউম ও ইকুয়ালাইজার</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">৫-ব্যান্ড ইকুয়ালাইজার, ব্যাকগ্রাউন্ড অডিও ও মিনি প্লেয়ার।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Windows Desktop Edition Spotlight -->
+  <section id="desktop" class="pt-16 pb-4 sm:pt-20 sm:pb-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-6 sm:p-9 border border-white/[0.12]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="section-eyebrow text-red-400">নতুন · NicheMate Desktop for Windows (v7.5.0)</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">ল্যাপটপ ও ডেস্কটপের জন্য পূর্ণাঙ্গ স্ট্রিমিং ও ডাউনলোড স্টুডিও</h2>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              ব্রাউজারের ভারী ট্যাব ও বিজ্ঞাপন ছাড়াই পিসিতে সরাসরি ৪K ভিডিও দেখুন এবং সর্বোচ্চ স্পিডে ডাউনলোড করুন। ব্রাউজার থেকে যেকোনো লিংক টেনে অ্যাপে ছাড়লেই (Drag &amp; Drop) অথবা কপি করলেই তাৎক্ষণিক ফরম্যাট শিট চলে আসে।
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.07] space-y-1">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
+                  <i data-lucide="keyboard" class="w-4 h-4 text-red-400 flex-shrink-0"></i>
+                  <span>Quick Exit ও System Tray</span>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed">পছন্দের যেকোনো কিবোর্ড কি চাপলেই ভিডিও পজ হয়ে ফুলস্ক্রিন থেকে বেরিয়ে টাস্কবার বা সিস্টেম ট্রে-তে চলে যায়।</p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-white/[0.025] border border-white/[0.07] space-y-1">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-white">
+                  <i data-lucide="sliders-horizontal" class="w-4 h-4 text-red-400 flex-shrink-0"></i>
+                  <span>Shaka ৪K প্লেয়ার ও মিডিয়া কি</span>
+                </div>
+                <p class="text-xs text-zinc-400 leading-relaxed">থিয়েটার মোড, অলওয়েজ-অন-টপ মিনি উইন্ডো, ২০০% ভলিউম বুস্ট, স্ক্রিনশট এবং Windows 11 মিডিয়া কি সাপোর্ট।</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">Desktop\NicheMate অটো সেভ</span>
+              <span class="spec-chip">বিল্ট-ইন ব্রাউজার এক্সট্র্যাক্টর</span>
+              <span class="spec-chip">ক্লিপ কাটার ও FFmpeg অটো-মাক্স</span>
+              <span class="spec-chip">Bangla ও English কিবোর্ড ফ্রেন্ডলি</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-3">
+            <div class="p-5 rounded-2xl bg-[#0D0F14] border border-white/[0.08] space-y-3.5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-white font-outfit">Windows 10 / 11 (64-bit)</h3>
+                  <p class="text-xs text-zinc-400 mt-0.5">সংস্করণ v7.5.0 · সম্পূর্ণ ফ্রি ও বিজ্ঞাপনমুক্ত</p>
+                </div>
+                <i data-lucide="monitor" class="w-6 h-6 text-zinc-300"></i>
+              </div>
+
+              <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="btn-primary-red btn-nm-win-download w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-outfit">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                <span>Download Setup Installer (124.2 MB)</span>
+              </a>
+
+              <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Portable.exe" download="NicheMate-Desktop-v7.5.0-Portable.exe" class="btn-secondary btn-nm-win-download w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-outfit">
+                <i data-lucide="package" class="w-4 h-4 text-zinc-300"></i>
+                <span>Download Portable EXE (123.8 MB)</span>
+              </a>
+
+              <p class="text-[11px] text-zinc-400 leading-relaxed pt-1 border-t border-white/[0.06]">
+                <strong class="text-zinc-200">পিসিতে প্রথমবার চালানোর নোট:</strong> ইনস্টলের সময় Windows SmartScreen <em>"Windows protected your PC"</em> দেখালে <strong>More info</strong> ক্লিক করে <strong>Run anyway</strong> চাপুন।
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -155,9 +232,9 @@
 
       <div class="max-w-2xl mb-12 space-y-2">
         <span class="section-eyebrow text-red-400">মাল্টি-প্ল্যাটফর্ম সাপোর্ট</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">লিংক কপি বা শেয়ার করলেই ১-ট্যাপ ডাউনলোড</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">লিংক কপি, ড্র্যাগ বা শেয়ার করলেই ১-ট্যাপ ডাউনলোড</h2>
         <p class="text-zinc-400 text-sm sm:text-base">
-          আলাদা করে লিংক পেস্ট করার ঝামেলা নেই—যেকোনো অ্যাপ থেকে Share করলে অ্যাপ না খুলেই ফ্লোটিং শিটে ফরম্যাট বেছে নেওয়া যায়।
+          আলাদা করে লিংক পেস্ট করার ঝামেলা নেই—ফোনে Share মেনু থেকে বা পিসিতে লিংক কপি/ড্র্যাগ করলেই সাথে সাথে ফরম্যাট বেছে নেওয়া যায়।
         </p>
       </div>
 
@@ -168,7 +245,7 @@
             <span class="text-xs text-zinc-500 font-mono">240p – 4K</span>
           </div>
           <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
-            ৪K/১০৮০p ভিডিও, M4A/MP3 অডিও, পুরো প্লেলিস্ট, চ্যানেল ভিডিও, সাবটাইটেল (.SRT) এবং রিয়েল কমেন্টস।
+            ৪K/১০৮০p ভিডিও, অফিশিয়াল মিউজিক ভিডিও, Shorts, M4A অডিও, পুরো প্লেলিস্ট, সাবটাইটেল (.SRT) এবং রিয়েল কমেন্টস।
           </p>
         </div>
 
@@ -207,23 +284,23 @@
         <div class="product-card p-5 space-y-2">
           <div class="flex items-center gap-2 text-zinc-100 font-semibold text-sm">
             <i data-lucide="clipboard-check" class="w-4 h-4 text-red-400"></i>
-            <span>ক্লিপবোর্ড অটো-ডিটেক্টর</span>
+            <span>ক্লিপবোর্ড ও ড্র্যাগ-ড্রপ ডিটেক্টর</span>
           </div>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">অন্য অ্যাপ থেকে ভিডিও লিংক কপি করে NicheMate-এ ঢুকলেই নিচে Play বা Download বাটন ভেসে ওঠে।</p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ভিডিও লিংক কপি করে NicheMate-এ ঢুকলেই বা পিসিতে লিংক টেনে ছাড়লেই সরাসরি Play বা Download অপশন ভেসে ওঠে।</p>
         </div>
 
         <div class="product-card p-5 space-y-2">
           <div class="flex items-center gap-2 text-zinc-100 font-semibold text-sm">
             <i data-lucide="compass" class="w-4 h-4 text-red-400"></i>
-            <span>বিল্ট-ইন ভিডিও স্নিফার ব্রাউজার</span>
+            <span>বিল্ট-ইন ব্রাউজার মোড</span>
           </div>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">অ্যাপের ভেতরের ব্রাউজারে যেকোনো পেজ খুললে ভিডিও স্ট্রিম শনাক্ত করে সরাসরি ডাউনলোড অপশন দেয়।</p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">লগইন-প্রটেক্টেড বা প্রাইভেট পেজের ভিডিও অ্যাপের ভেতরের ব্রাউজারে প্লে করলেই সরাসরি ডাউনলোড ফরম্যাট চলে আসে।</p>
         </div>
 
         <div class="product-card p-5 space-y-2">
           <div class="flex items-center gap-2 text-zinc-100 font-semibold text-sm">
             <i data-lucide="share-2" class="w-4 h-4 text-red-400"></i>
-            <span>কুইক শেয়ার শিট</span>
+            <span>কুইক শেয়ার শিট (Android)</span>
           </div>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">অন্য অ্যাপের Share মেনু থেকে NicheMate বেছে নিলে মূল অ্যাপ না খুলেই সরাসরি ফরম্যাট সিলেক্ট করে ডাউনলোড করা যায়।</p>
         </div>
@@ -249,7 +326,7 @@
           <i data-lucide="zap" class="w-5 h-5 text-red-400"></i>
           <h3 class="text-lg font-bold text-white">৮-থ্রেড হাই-স্পিড ডাউনলোডার</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            ফাইলের আকার অনুযায়ী ৪ থেকে ৮টি থ্রেডে দ্রুত ডাউনলোড করে। ইন্টারনেট বিচ্ছিন্ন হলেও পজ/রিজিউম চেকপয়েন্ট থেকে পুনরায় শুরু হয় এবং ৪K ভিডিও ও অডিও স্বয়ংক্রিয়ভাবে একত্র হয়ে গ্যালারিতে সেভ হয়।
+            ফাইলের আকার অনুযায়ী মাল্টি-চ্যাঙ্ক রেঞ্জ ইঞ্জিনে দ্রুত ডাউনলোড করে। ইন্টারনেট বিচ্ছিন্ন হলেও পজ/রিজিউম চেকপয়েন্ট থেকে পুনরায় শুরু হয় এবং ৪K ভিডিও ও অডিও স্বয়ংক্রিয়ভাবে একত্র হয়ে সেভ হয়।
           </p>
         </div>
 
@@ -257,7 +334,7 @@
           <i data-lucide="scissors" class="w-5 h-5 text-red-400"></i>
           <h3 class="text-lg font-bold text-white">ভিডিওর নির্দিষ্ট অংশ কেটে ডাউনলোড</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            বড় ভিডিও পুরোটা ডাউনলোড না করে শুরুর ও শেষের সময় (Start / End) বেছে নিলে শুধুমাত্র সেই অংশটুকুই আনুমানিক ফাইল সাইজসহ কেটে ডাউনলোড হয়। সাথে ১-ট্যাপে থাম্বনেইল (.JPG) ও সাবটাইটেল (.SRT) সেভ করার সুবিধা।
+            বড় ভিডিও পুরোটা ডাউনলোড না করে শুরুর ও শেষের সময় (Start / End) বেছে নিলে শুধুমাত্র সেই অংশটুকুই আনুমানিক ফাইল সাইজসহ কেটে ডাউনলোড হয়। সাথে ১-ট্যাপে থাম্বনেইল ও সাবটাইটেল (.SRT) সেভ করার সুবিধা।
           </p>
         </div>
 
@@ -265,13 +342,13 @@
           <i data-lucide="list-checks" class="w-5 h-5 text-red-400"></i>
           <h3 class="text-lg font-bold text-white">প্লেলিস্ট ব্যাচ ডাউনলোড ও শিডিউল</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            পুরো প্লেলিস্ট বা চ্যানেলের একাধিক ভিডিও একসাথে (1080p, 720p, MP3, M4A) কিউতে দেওয়া যায়। চাইলে শুধু Wi-Fi সংযোগে অথবা রাতের নির্দিষ্ট সময়ে অটো-ডাউনলোড শিডিউল করে রাখা যায়।
+            পুরো প্লেলিস্টের একাধিক ভিডিও একসাথে (1080p, 720p, Audio M4A) কিউতে দেওয়া যায়। চাইলে নির্দিষ্ট সময় পরে অটো-ডাউনলোড শিডিউল করে রাখা যায়।
           </p>
         </div>
 
         <div class="product-card p-6 space-y-3">
           <i data-lucide="inbox" class="w-5 h-5 text-red-400"></i>
-          <h3 class="text-lg font-bold text-white">ইনবক্স ও অডিও কনভার্টার</h3>
+          <h3 class="text-lg font-bold text-white">ইনবক্স ও ১-ক্লিক অডিও কনভার্টার</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
             চলমান ও সম্পন্ন হওয়া ডাউনলোডের আলাদা তালিকা, ডুপ্লিকেট ফাইল সতর্কবার্তা এবং ডাউনলোড করা যেকোনো ভিডিও থেকে এক ক্লিকে লসলেস অডিও (M4A / WebM) আলাদা করার সুবিধা।
           </p>
@@ -292,23 +369,23 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="product-card p-6 space-y-3">
-          <h3 class="text-base sm:text-lg font-bold text-white">স্মার্ট টাচ জেসচার</h3>
+          <h3 class="text-base sm:text-lg font-bold text-white">স্মার্ট জেসচার ও শর্টকাট</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            বাম পাশে ব্রাইটনেস, ডান পাশে ২০০% পর্যন্ত ভলিউম বুস্ট, আঙুল চেপে ধরলে 2.0x স্পিড, ডবল-ট্যাপ স্কিপ, স্লাইড সিক এবং দুই আঙুলে পিঞ্চ জুম।
+            ২০০% পর্যন্ত ভলিউম বুস্ট, ব্রাইটনেস কন্ট্রোল, চেপে ধরলে 2.0x স্পিড, কম্প্যাক্ট ডবল-ট্যাপ স্কিপ ব্যাজ, পিঞ্চ জুম এবং পিসিতে পূর্ণ কিবোর্ড শর্টকাট।
           </p>
         </div>
 
         <div class="product-card p-6 space-y-3">
           <h3 class="text-base sm:text-lg font-bold text-white">ব্যাকগ্রাউন্ড প্লে ও PiP</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            এক ট্যাপে অডিও-অনলি মোড, স্ক্রিন অফ রেখে গান বা পডকাস্ট শোনা, অ্যাপের ভেতরে ভাসমান মিনি প্লেয়ার এবং ফোনের হোমস্ক্রিনে 16:9 Picture-in-Picture উইন্ডো।
+            এক ট্যাপে অডিও-অনলি মোড, ফোনের স্ক্রিন অফ রেখে গান বা ওয়াজ/পডকাস্ট শোনা, অ্যাপের ভেতরে ভাসমান মিনি প্লেয়ার এবং Picture-in-Picture উইন্ডো।
           </p>
         </div>
 
         <div class="product-card p-6 space-y-3">
           <h3 class="text-base sm:text-lg font-bold text-white">কন্ট্রোলযোগ্য Shorts ও কমেন্টস</h3>
           <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
-            ডিফল্টভাবে Shorts বন্ধ থাকে—চাইলে সাইডবার থেকে চালু বা বন্ধ রাখা যায়। এছাড়া ভিডিওর নিচে রিয়েল কমেন্টস, রিপ্লাই, A–B Repeat, স্লিপ টাইমার ও ইকুয়ালাইজার প্রিসেট রয়েছে।
+            চাইলে সাইডবার থেকে Shorts চালু বা বন্ধ রাখা যায়। এছাড়া ভিডিওর নিচে রিয়েল কমেন্টস, রিপ্লাই, A–B Repeat, স্লিপ টাইমার ও ৫-ব্যান্ড ইকুয়ালাইজার প্রিসেট রয়েছে।
           </p>
         </div>
       </div>
@@ -324,7 +401,7 @@
         <span class="section-eyebrow text-red-400">পার্সোনালাইজেশন ও লাইব্রেরি</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-white">লগইন ছাড়াই সাজানো ফিড ও চ্যানেল নোটিফিকেশন</h2>
         <p class="text-zinc-400 text-sm sm:text-base">
-          আপনার পছন্দ, সাবস্ক্রিপশন, ওয়াচ হিস্ট্রি ও প্লেলিস্ট সম্পূর্ণ আপনার ফোনেই সংরক্ষিত থাকে।
+          আপনার পছন্দ, সাবস্ক্রিপশন, ওয়াচ হিস্ট্রি ও প্লেলিস্ট সম্পূর্ণ আপনার ডিভাইসেই সংরক্ষিত থাকে।
         </p>
       </div>
 
@@ -347,12 +424,12 @@
 
         <div class="product-card p-6 space-y-2.5">
           <h3 class="text-base font-bold text-white">লাইভ সার্চ সাজেশন</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">টাইপ করার সাথে সাথে অটোকমপ্লিট সাজেশন, সরাসরি লিংক সার্চ এবং রিসেন্ট সার্চ হিস্ট্রি।</p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">টাইপ করার সাথে সাথে অটোকমপ্লিট সাজেশন, সরাসরি লিংক পেস্ট করে সার্চ এবং রিসেন্ট সার্চ হিস্ট্রি।</p>
         </div>
 
         <div class="product-card p-6 space-y-2.5">
           <h3 class="text-base font-bold text-white">নতুন ভিডিওর অটো অ্যালার্ট</h3>
-          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">সাবস্ক্রাইব করা চ্যানেলে নতুন ভিডিও আপলোড হলে ব্যাকগ্রাউন্ডে চেক করে ফোনে নোটিফিকেশন পাঠায়।</p>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">সাবস্ক্রাইব করা চ্যানেলে নতুন ভিডিও আপলোড হলে ব্যাকগ্রাউন্ডে চেক করে ফোন বা পিসিতে নোটিফিকেশন পাঠায়।</p>
         </div>
       </div>
 
@@ -375,7 +452,17 @@
             <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
-            না। Google বা অন্য কোনো অ্যাকাউন্টে সাইন-ইন ছাড়াই সাবস্ক্রিপশন, প্লেলিস্ট, ওয়াচ হিস্ট্রি এবং ডাউনলোড সম্পূর্ণ লোকালি আপনার ফোনে কাজ করে।
+            না। Google বা অন্য কোনো অ্যাকাউন্টে সাইন-ইন ছাড়াই সাবস্ক্রিপশন, প্লেলিস্ট, ওয়াচ হিস্ট্রি এবং ডাউনলোড সম্পূর্ণ লোকালি আপনার ফোন বা পিসিতে কাজ করে।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>Windows Setup EXE এবং Portable EXE-এর পার্থক্য কী?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            <strong>Setup EXE</strong> আপনার পিসিতে স্টার্ট মেনু ও ডেস্কটপ শর্টকাটসহ নিয়মিত সফটওয়্যারের মতো ইনস্টল হয়। আর <strong>Portable EXE</strong> কোনো ইনস্টল ছাড়াই ডাবল-ক্লিক করলে সরাসরি চালু হয়। প্রথমবার ওপেন করার সময় <em>Windows protected your PC</em> বার্তা দেখালে <strong>More info → Run anyway</strong> চাপুন।
           </div>
         </div>
 
@@ -385,17 +472,17 @@
             <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
-            হ্যাঁ, অ্যাপে ডিফল্টভাবে Shorts বন্ধই থাকে। প্রয়োজনে সাইডবার মেনু থেকে যেকোনো সময় চালু বা বন্ধ করতে পারবেন।
+            হ্যাঁ, সাইডবার সেটিংস থেকে যেকোনো সময় Shorts ফিড এক ক্লিকে চালু বা বন্ধ রাখতে পারবেন।
           </div>
         </div>
 
         <div class="product-card overflow-hidden">
           <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
-            <span>ডাউনলোড করা ভিডিও ও অডিও ফোনের কোথায় জমা হয়?</span>
+            <span>ডাউনলোড করা ভিডিও ও অডিও কোথায় জমা হয়?</span>
             <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
           </button>
           <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
-            সব ফাইল সরাসরি ফোনের <strong>Downloads/NicheMate</strong> ফোল্ডারে সেভ হয় এবং ফোনের গ্যালারি বা মিউজিক প্লেয়ার থেকেও দেখা যায়।
+            অ্যান্ড্রয়েড ফোনে সব ফাইল <strong>Downloads/NicheMate</strong> ফোল্ডারে এবং Windows পিসিতে ডিফল্টভাবে <strong>Desktop\NicheMate</strong> ফোল্ডারে সেভ হয় (চাইলে সেটিংস থেকে যেকোনো ফোল্ডার বেছে নেওয়া যায়)।
           </div>
         </div>
       </div>
@@ -410,15 +497,19 @@
         <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-white/10 bg-black">
           <img src="assets/images/apps/nichemate.jpg" alt="NicheMate" class="w-full h-full object-cover scale-[1.15]">
         </div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">বিজ্ঞাপনমুক্ত স্ট্রিমিং ও দ্রুত ডাউনলোড এক অ্যাপেই</h2>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">বিজ্ঞাপনমুক্ত স্ট্রিমিং ও দ্রুত ডাউনলোড — ফোন ও পিসিতে</h2>
         <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
-          NicheMate v7.3 — ৪K ভিডিও, অডিও ও প্লেলিস্ট ডাউনলোডের সহজ সমাধান।
+          NicheMate v7.5.0 — Android এবং Windows পিসিতে ৪K ভিডিও, অডিও ও প্লেলিস্ট ডাউনলোডের পূর্ণাঙ্গ সমাধান।
         </p>
         <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <button type="button" data-app-demo="NicheMate" class="btn-primary-red inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download NicheMate APK</span>
-          </button>
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-v7.5.0.apk" download="NicheMate-v7.5.0.apk" class="btn-primary-red btn-nm-apk-download inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+            <span>Download Android APK</span>
+          </a>
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="btn-secondary btn-nm-win-download inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit border-white/15">
+            <i data-lucide="monitor" class="w-4 h-4 text-red-400"></i>
+            <span>Download Windows EXE</span>
+          </a>
           <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
             <span>Niche Store-এ ফিরুন</span>
           </a>
@@ -471,12 +562,12 @@
   <!-- Toast Notification -->
   <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
     <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
-      <div class="w-7 h-7 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center flex-shrink-0 mt-0.5">
-        <i data-lucide="info" class="w-4 h-4"></i>
+      <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check-circle" class="w-4 h-4"></i>
       </div>
       <div class="flex-1 min-w-0">
-        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">NicheMate APK</h4>
-        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড লিংক শীঘ্রই যুক্ত করা হবে।</p>
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">NicheMate v7.5.0</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড শুরু হয়েছে।</p>
       </div>
       <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
         <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -487,7 +578,7 @@
   <script>
     lucide.createIcons();
   </script>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/main.js?v=12"></script>
 
 </body>
 </html>
