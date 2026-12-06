@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (scanBaseImg && scanNextImg && scanBeam) {
     const appSlides = [
       { name: 'Helpniche', src: 'assets/images/screen-home.png' },
-      { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg' },
+      { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg?v=13' },
       { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg?v=11' },
       { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
       { name: 'Studify', src: 'assets/images/screens/screen-studify.png' }
