@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>NC Khata — বাংলা ক্যাশবক্স, বাকি খাতা, ওয়েব অ্যাপ ও ডুয়াল ক্লাউড সিঙ্ক</title>
+  <meta name="description" content="NC Khata — বিজ্ঞাপনমুক্ত ব্যক্তিগত ও ব্যবসা ক্যাশবক্স, কাস্টমার ও সাপ্লায়ার বাকি খাতা, ডিজিটাল PNG রসিদ, সরাসরি ওয়েব অ্যাপ, ৪-ডিজিট পিন লক এবং Google Drive ও Telegram ডুয়াল ক্লাউড সিঙ্ক।">
+
+  <link rel="icon" type="image/jpeg" href="assets/images/apps/nc-khata.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bangla: ['Kalpurush', 'Hind Siliguri', 'sans-serif'],
+            kalpurush: ['Kalpurush', 'sans-serif'],
+            hind: ['Hind Siliguri', 'sans-serif'],
+            highlight: ['Hind Siliguri', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-zinc-100 antialiased selection:bg-blue-500 selection:text-white font-bangla relative">
+
+  <!-- Header -->
+  <header class="sticky top-0 left-0 right-0 z-40 nav-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 bg-[#0044ff] flex-shrink-0">
+            <img src="assets/images/apps/nc-khata.jpg" alt="NC Khata Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="leading-none">
+            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">NC Khata</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">হিসাব, বাকি খাতা ও ওয়েব অ্যাপ</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-5 text-sm text-zinc-400">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
+          <a href="#web-use" class="hover:text-zinc-100 transition-colors">ওয়েব ইউজ</a>
+          <a href="#cashbox" class="hover:text-zinc-100 transition-colors">ক্যাশবক্স ও বাকি</a>
+          <a href="#reports" class="hover:text-zinc-100 transition-colors">রিপোর্ট ও নিরাপত্তা</a>
+          <a href="#sync" class="hover:text-zinc-100 transition-colors">ক্লাউড সিঙ্ক</a>
+          <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <a href="https://nc-khata.netlify.app" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn-secondary items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-blue-400"></i>
+            <span>ওয়েব ইউজ</span>
+          </a>
+          <a href="downloads/NC-Khata-v1.1.0-release.apk" download="NC-Khata-v1.1.0-release.apk" class="btn-primary-emerald btn-nk-download inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>APK ডাউনলোড</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
+      <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
+      <a href="https://nc-khata.netlify.app" target="_blank" rel="noopener noreferrer" class="mobile-nav-link inline-flex items-center gap-2 text-blue-400 font-semibold py-1 text-sm"><i data-lucide="globe" class="w-4 h-4"></i><span>ওয়েবে ব্যবহার করুন (Web Use)</span></a>
+      <a href="downloads/NC-Khata-v1.1.0-release.apk" download="NC-Khata-v1.1.0-release.apk" class="mobile-nav-link btn-nk-download inline-flex items-center gap-2 text-emerald-400 font-semibold py-1 text-sm"><i data-lucide="download" class="w-4 h-4"></i><span>অফিশিয়াল APK ডাউনলোড (v1.1.0)</span></a>
+      <a href="#cashbox" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ক্যাশবক্স ও বাকি খাতা</a>
+      <a href="#reports" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">রিপোর্ট ও পিন নিরাপত্তা</a>
+      <a href="#sync" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">Google Drive ও Telegram সিঙ্ক</a>
+      <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+
+      <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
+        <span class="block">ব্যবসা ও ব্যক্তিগত হিসাব, ক্যাশবক্স ও বাকি খাতা</span>
+        <span class="block text-zinc-300 mt-1">অ্যান্ড্রয়েড অ্যাপ ও সরাসরি ওয়েব ইন্টারফেস</span>
+      </h1>
+
+      <p class="hero-fluid-sub max-w-2xl mx-auto">
+        বিজ্ঞাপন ছাড়াই দৈনন্দিন আয়-ব্যয়, ক্যাশ, বিকাশ, নগদ ও ব্যাংক ক্যাশবক্স, কাস্টমার ও মহাজনের বাকি খাতা এবং ডিজিটাল PNG রসিদ পরিচালনা করুন—ফোনে অফিশিয়াল অ্যাপ ইনস্টল করুন অথবা এক ক্লিকে সরাসরি ওয়েব ব্রাউজারে ব্যবহার করুন।
+      </p>
+
+      <div class="pt-2 flex flex-col items-center gap-3.5">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="downloads/NC-Khata-v1.1.0-release.apk" download="NC-Khata-v1.1.0-release.apk" class="btn-primary-emerald btn-nk-download inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download NC Khata APK</span>
+          </a>
+          <a href="https://nc-khata.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-primary-blue inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>ওয়েবে ব্যবহার করুন (Web Use)</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-1">
+          <span class="text-emerald-400 font-semibold">অফিশিয়াল v1.1.0 (~৫.৪ MB)</span>
+          <span class="text-zinc-600">•</span>
+          <span>বিজ্ঞাপনমুক্ত ও অফলাইন-ফার্স্ট</span>
+          <span class="text-zinc-600">•</span>
+          <span>Android 8+ ও Web ব্রাউজার</span>
+        </div>
+      </div>
+
+      <!-- 3-Phone Upright Showcase: Baki Khata (Left) + Cashbox (Center Main) + Reports (Right) -->
+      <div class="pt-6 sm:pt-8 relative mx-auto">
+        <div class="helpniche-trio-stage" aria-label="NC Khata Main Phone Screens">
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nk-baki.jpg?v=16" alt="NC Khata কাস্টমার ও সাপ্লায়ার বাকি খাতা" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-main">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nk-cashbox.jpg?v=16" alt="NC Khata বাংলা ক্যাশবক্স ড্যাশবোর্ড" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nk-reports.jpg?v=16" alt="NC Khata ৬ মাসের আয়-ব্যয় ও বাকি আদায় রিপোর্ট" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Highlights -->
+  <section class="py-10 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">ব্যক্তিগত ও বিজনেস মোড</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">ব্যক্তিগত আয়-খরচের পাশাপাশি দোকানের পূর্ণাঙ্গ ক্যাশবুক, বিক্রি ও মহাজনি হিসাব।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">বাকি খাতা ও ডিজিটাল রসিদ</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">কাস্টমার ও সাপ্লায়ারের পাবো-দিবো খতিয়ান, WhatsApp রিমাইন্ডার এবং PNG রসিদ শেয়ার।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">সরাসরি Web Use সুবিধা</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">পিসি বা ফোনের ব্রাউজার থেকে ইনস্টল ছাড়াই পূর্ণাঙ্গ বাংলা ও ইংরেজি PWA ওয়ার্কস্পেস।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">ডুয়াল ক্লাউড সিঙ্ক</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">অফলাইন লোকাল সেভের পাশাপাশি Google Drive ও Telegram-এ একযোগে অটো-সিঙ্ক।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Web Use Section -->
+  <section id="web-use" class="pt-16 pb-4 sm:pt-20 sm:pb-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-6 sm:p-9 border border-blue-500/20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          <div class="lg:col-span-8 space-y-3.5">
+            <span class="section-eyebrow text-blue-400">সরাসরি ব্রাউজারে ব্যবহার করুন · Web Use</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white">কোনো ইনস্টল ছাড়াই ওয়েবে ক্যাশবক্স ও বাকি খাতা ব্যবহার করুন</h2>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed max-w-2xl">
+              পিসি, ল্যাপটপ বা মোবাইলের ব্রাউজার থেকে এখনই <strong>NC Khata</strong>-এর পূর্ণাঙ্গ অফিশিয়াল ওয়েব অ্যাপ (<span class="font-outfit text-zinc-300">nc-khata.netlify.app</span>) ব্যবহার করতে পারবেন। দৈনন্দিন বিক্রি ও খরচ এন্ট্রি, বাকি খাতা পরিচালনা, প্রিন্ট ভাউচার, Google Drive ও Telegram ডুয়াল ক্লাউড সিঙ্ক এবং PWA হিসেবে হোম স্ক্রিনে ইনস্টল—সবই প্রস্তুত।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">বাংলা ও ইংরেজি ইন্টারফেস</span>
+              <span class="spec-chip">Google Drive + Telegram সিঙ্ক</span>
+              <span class="spec-chip">কাস্টম কালার স্টুডিও</span>
+              <span class="spec-chip">PWA অফলাইন সাপোর্ট</span>
+            </div>
+            <div class="pt-1">
+              <a href="https://nc-khata.netlify.app/privacy.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-blue-400 transition-colors">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400"></i>
+                <span>NC Khata প্রাইভেসি পলিসি পড়ুন</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <a href="https://nc-khata.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-primary-blue w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm sm:text-base">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>ওয়েবে ব্যবহার শুরু করুন</span>
+            </a>
+            <a href="downloads/NC-Khata-v1.1.0-release.apk" download="NC-Khata-v1.1.0-release.apk" class="btn-secondary btn-nk-download w-full sm:w-auto lg:w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm">
+              <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
+              <span>অথবা Android APK নামান</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cashbox, Baki & Settings -->
+  <section id="cashbox" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-emerald-400">ক্যাশবক্স, বাকি খাতা ও ক্লাউড সেটিংস</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">দোকান ও ব্যক্তিগত টাকার সম্পূর্ণ হিসাব হাতের মুঠোয়</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          প্রতিটি টাকা আসা-যাওয়ার সঠিক ভাউচার, মাধ্যমভিত্তিক ব্যালেন্স এবং কাস্টমারের পাবো-দিবো খতিয়ান রাখুন পরিচ্ছন্ন ও দ্রুতগতির ইন্টারফেসে।
+        </p>
+      </div>
+
+      <!-- Dual Preview: Activity Alerts + Dual Cloud Sync Settings -->
+      <div class="product-card p-6 sm:p-8 mb-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <h3 class="text-xl sm:text-2xl font-bold text-white">অ্যাক্টিভিটি লগ এবং ডুয়াল ক্লাউড সেটিংস</h3>
+            <p class="text-zinc-400 text-xs sm:text-sm leading-relaxed">
+              প্রতিটি বড় লেনদেন, বাকি জমা ও ক্লাউড ব্যাকআপের অ্যাক্টিভিটি অ্যালার্ট আলাদাভাবে সংরক্ষিত থাকে এবং এক ট্যাপে টেলিগ্রামে রসিদ বা মেসেজ পাঠানো যায়। সেটিংস থেকে একইসাথে Google Drive ও Telegram সিঙ্ক, কাস্টম ব্যাকগ্রাউন্ড রঙ এবং অ্যাপ পিন লক নিয়ন্ত্রণ করা যায়।
+            </p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="spec-chip">মাল্টি-পেমেন্ট ট্র্যাকিং</span>
+              <span class="spec-chip">৪-ডিজিট অ্যাপ পিন</span>
+              <span class="spec-chip">ডার্ক ও কাস্টম থিম</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6 justify-items-center">
+            <div class="space-y-2.5 w-full max-w-[205px]">
+              <div class="phone-mockup-frame w-full">
+                <div class="phone-screen aspect-[460/1024]">
+                  <img src="assets/images/screens/nk-alerts.jpg?v=16" alt="NC Khata অ্যাক্টিভিটি অ্যালার্ট ও হিসাব লগ" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 text-center">অ্যাক্টিভিটি অ্যালার্ট ও হিসাব লগ</p>
+            </div>
+
+            <div class="space-y-2.5 w-full max-w-[205px]">
+              <div class="phone-mockup-frame w-full">
+                <div class="phone-screen aspect-[460/1024]">
+                  <img src="assets/images/screens/nk-settings.jpg?v=16" alt="NC Khata ডুয়াল ক্লাউড সিঙ্ক ও সেটিংস" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <p class="text-xs text-zinc-400 text-center">ডুয়াল ক্লাউড সিঙ্ক ও সেটিংস</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="wallet" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">ক্যাশবক্স ও মাল্টি-পেমেন্ট হিসাব</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            নগদ (Cash), bKash, Nagad ও ব্যাংক—প্রতিটি মাধ্যমে আলাদা আলাদা ব্যালেন্স দেখুন এবং আজ, ৭ দিন, এই মাস বা সব সময়ের ফিল্টারে আয়-খরচ খুঁজুন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="book-open" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">কাস্টমার ও সাপ্লায়ার বাকি খাতা (পাবো / দিবো)</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            কাস্টমারের কাছে পাবো এবং মহাজনের দেনা (দিবো) হিসাব চলমান জেরসহ সংরক্ষণ করুন। এক ট্যাপে কল, SMS, WhatsApp বা টেলিগ্রামে বকেয়া তাগাদা পাঠান।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="receipt" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">প্রিন্টেবল ভাউচার ও শেয়ারযোগ্য PNG রসিদ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            প্রতিটি ক্যাশবুক লেনদেন বা কাস্টমারের খতিয়ান থেকে প্রতিষ্ঠানের নামসহ পরিচ্ছন্ন ভাউচার প্রিন্ট করুন অথবা সুন্দর ডিজিটাল PNG রসিদ তৈরি করে সরাসরি শেয়ার করুন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="palette" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-lg font-bold text-white">কাস্টম কালার স্টুডিও ও অটো-কনট্রাস্ট থিম</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ডার্ক ও লাইট মোডের পাশাপাশি ক্যানভাস কালার পিকার বা হেক্স কোড দিয়ে পছন্দের ব্যাকগ্রাউন্ড রঙ সেট করুন—টেক্সট ও সিগনাল রঙ স্বয়ংক্রিয়ভাবে মানানসই হয়ে যায়।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Reports & Security -->
+  <section id="reports" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-blue-400">বিশ্লেষণী রিপোর্ট ও ডেটা নিরাপত্তা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">হিসাবের স্পষ্ট চিত্র ও শক্তিশালী পিন সুরক্ষা</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          ব্যবসার লাভ-ক্ষতি, খাতভিত্তিক ব্যয় ও বকেয়া আদায়ের হার মুহূর্তেই দেখুন এবং PBKDF2 এনক্রিপ্টেড ৪-ডিজিট অ্যাপ পিনে নিজের খাতা নিরাপদ রাখুন।
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2 mb-8">
+        <span class="spec-chip">১৪ দিনের স্পার্কলাইন ও ৬ মাসের চার্ট</span>
+        <span class="spec-chip">৪-ডিজিট অ্যাপ পিন লক</span>
+        <span class="spec-chip">ব্যালেন্স হাইড প্রাইভেসি</span>
+        <span class="spec-chip">CSV ও JSON ব্যাকআপ</span>
+        <span class="spec-chip">বাংলা ও ইংরেজি ভাষা</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">৬ মাসের চার্ট ও বাকি আদায়ের বিশ্লেষণ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ৬ মাসের আয়-বনাম-খরচ বার চার্ট, ১৪ দিনের ট্রেন্ড স্পার্কলাইন, বকেয়া আদায়ের শতকরা হার এবং খাতভিত্তিক ব্যয়ের অনুপাত স্বয়ংক্রিয়ভাবে তৈরি হয়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">৪-ডিজিট অ্যাপ পিন লক ও ক্লাউড রিকভারি</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            অননুমোদিত প্রবেশ ঠেকাতে সেটিংস থেকে PBKDF2-SHA256 সুরক্ষিত ৪ সংখ্যার অ্যাপ পিন লক চালু করুন—প্রয়োজনে ক্লাউড অ্যাকাউন্ট যাচাই করে পিন রিসেট ও ডেটা রিস্টোর করা যায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">ব্যালেন্স হাইড ও তাৎক্ষণিক অ্যাক্টিভিটি লগ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            অন্যের সামনে ব্যবহারের সময় ক্যাশবক্সের এক ট্যাপ আই বাটনে মোট ব্যালেন্স ও টাকার অঙ্ক লুকিয়ে রাখুন এবং প্রতিটি পরিবর্তনের লগ অ্যাক্টিভিটি ট্যাবে দেখুন।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <h3 class="text-lg font-bold text-white">ওয়ান-ক্লিক CSV রিপোর্ট ও JSON ফুল ব্যাকআপ</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Excel বা Google Sheets-এ হিসাব নেওয়ার জন্য CSV এক্সপোর্ট করুন এবং সম্পূর্ণ খাতার ব্যাকআপ যেকোনো সময় JSON ফাইলে সংরক্ষণ ও ইমপোর্ট করুন।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cloud Sync & Backup -->
+  <section id="sync" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-blue-400">ডুয়াল ক্লাউড সিঙ্ক ও অফলাইন সুরক্ষা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">আপনার নিজস্ব ক্লাউডে সম্পূর্ণ নিয়ন্ত্রণ</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="hard-drive" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">Google Drive AppData সিঙ্ক</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">অফিশিয়াল Google সাইন-ইনের মাধ্যমে আপনার ড্রাইভের প্রাইভেট হিডেন AppData ফোল্ডারে (<span class="font-outfit text-zinc-300">nckhata-vault-v1.json</span>) হিসাব নিরাপদে সংরক্ষিত থাকে—অন্য কোনো ড্রাইভ ফাইল স্পর্শ করা হয় না।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="send" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">Telegram ক্লাউড ভল্ট</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ফোন নম্বর OTP, 2FA পাসওয়ার্ড বা QR কোড স্ক্যান করে নিজের তৈরি প্রাইভেট <strong>NC Khata Data</strong> টেলিগ্রাম চ্যানেলে সরাসরি অটো-সিঙ্ক চালু রাখুন।</p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="refresh-cw" class="w-5 h-5 text-blue-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">অফলাইন-ফার্স্ট ও একসাথে দুই ক্লাউড সিঙ্ক</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">ইন্টারনেট না থাকলেও ডিভাইসের IndexedDB-তে সব এন্ট্রি সেভ হয় এবং একসাথে Google Drive ও Telegram উভয় ক্লাউড যুক্ত রাখলে স্বয়ংক্রিয় মার্জ ইঞ্জিন দুই জায়গাই সমান রাখে।</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-20 section-alt">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-10 space-y-2">
+        <span class="section-eyebrow text-blue-400">জিজ্ঞাসা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সাধারণ প্রশ্ন ও উত্তর</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>আমার হিসাব ও বাকি খাতার তথ্য কোথায় সংরক্ষিত থাকে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            সব হিসাব প্রাথমিকভাবে আপনার ডিভাইসের IndexedDB-তে সম্পূর্ণ অফলাইনে সংরক্ষিত থাকে। চাইলে সেটিংস থেকে আপনার নিজের Google Drive AppData ফোল্ডার অথবা প্রাইভেট Telegram চ্যানেলে সিঙ্ক চালু রাখতে পারবেন—কোনো তৃতীয় পক্ষের সার্ভারে ডেটা যায় না। বিস্তারিত জানতে <a href="https://nc-khata.netlify.app/privacy.html" target="_blank" rel="noopener noreferrer" class="text-blue-400 hover:underline">NC Khata Privacy Policy</a> দেখুন।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>ওয়েব ভার্সন (Web Use) এবং Android APK-এর মধ্যে পার্থক্য কী?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            <strong>Web Use</strong> (<span class="font-outfit">nc-khata.netlify.app</span>) দিয়ে যেকোনো পিসি বা ফোনের ব্রাউজার থেকে কোনো ইনস্টল ছাড়াই পূর্ণাঙ্গ ক্যাশবক্স, বাকি খাতা, রিপোর্ট, রসিদ প্রিন্ট ও ক্লাউড সিঙ্ক ব্যবহার করা যায়। আর ফোনে নেটিভ অ্যান্ড্রয়েড অ্যাপ হিসেবে সরাসরি ব্যবহার ও নেটিভ গুগল অ্যাকাউন্ট পিকার সুবিধা পেতে <strong>Android APK</strong> ইনস্টল করুন—একই অ্যাকাউন্টে লগইন করলে ফোন ও পিসিতে সব হিসাব সিঙ্ক থাকবে।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>Google Drive এবং Telegram কি একসাথে সিঙ্ক করা যায়?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            হ্যাঁ। প্রোফাইল ও সেটিংস থেকে একই সময়ে Google Drive এবং Telegram উভয় অ্যাকাউন্ট যুক্ত রাখলে টু-ওয়ে আইটেম-লেভেল মার্জ ইঞ্জিন সব লেনদেন, কাস্টমার বাকি ও প্রোফাইল সেটিংস দুই ক্লাউডেই সমান ও সুরক্ষিত রাখে।
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-8 sm:p-12 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-white/15 bg-[#0044ff]">
+          <img src="assets/images/apps/nc-khata.jpg" alt="NC Khata" class="w-full h-full object-cover">
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">ব্যবসা ও ব্যক্তিগত হিসাব-নিকাশ থাকুক সম্পূর্ণ গোছানো</h2>
+        <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
+          NC Khata v1.1.0 — ক্যাশবক্স, বাকি খাতা, ডিজিটাল রসিদ, ডুয়াল ক্লাউড সিঙ্ক ও ডিরেক্ট ওয়েব অ্যাপ।
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a href="downloads/NC-Khata-v1.1.0-release.apk" download="NC-Khata-v1.1.0-release.apk" class="btn-primary-emerald btn-nk-download inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download NC Khata APK</span>
+          </a>
+          <a href="https://nc-khata.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-primary-blue inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+            <span>ওয়েবে ব্যবহার করুন</span>
+          </a>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store-এ ফিরুন</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] bg-[#07080B] py-10 text-zinc-400 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/apps/nc-khata.jpg" alt="NC Khata Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-[#0044ff]">
+          <div>
+            <span class="text-sm font-bold text-white font-outfit block leading-tight">NC Khata</span>
+            <span class="text-[11px] text-zinc-500">Niche Store ইকোসিস্টেম</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-white transition-colors">স্টোর</a>
+          <a href="https://nc-khata.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">ওয়েব ইউজ</a>
+          <a href="helpniche.html" class="hover:text-white transition-colors">Helpniche</a>
+          <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
+          <a href="niche-storage.html" class="hover:text-white transition-colors">Niche Storage</a>
+          <a href="niche-notes.html" class="hover:text-white transition-colors">Niche Notes</a>
+          <a href="niche-player.html" class="hover:text-white transition-colors">Niche Player</a>
+          <a href="about-app.html" class="hover:text-white transition-colors">পরিচিতি</a>
+        </div>
+
+        <div class="text-xs text-zinc-500 text-center md:text-right space-y-0.5">
+          <div>&copy; ২০২৬ Helpniche Software Technologies</div>
+          <div class="text-[11px] text-zinc-400">Developed by <span class="text-zinc-200 font-medium font-outfit">RM Rasel Hossain</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Community Links -->
+  <div class="floating-social-dock" title="অফিশিয়াল কমিউনিটি">
+    <a href="https://t.me/Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn tg-btn" title="Telegram">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-3.237 15.26c-.161.761-.598.946-1.233.585l-4.992-3.68-2.408 2.318c-.266.257-.49.472-.997.472l.358-5.083 9.25-8.358c.403-.359-.088-.559-.626-.201L6.34 11.758l-4.394-1.443z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn yt-btn" title="YouTube">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn fb-btn" title="Facebook">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+    <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
+      <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check-circle" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">NC Khata APK</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">ডাউনলোড শুরু হয়েছে।</p>
+      </div>
+      <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="assets/js/main.js?v=16"></script>
+
+</body>
+</html>

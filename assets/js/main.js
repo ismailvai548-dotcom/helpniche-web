@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const downloadBtns = document.querySelectorAll('.btn-download-action');
   const nsDownloadBtns = document.querySelectorAll('.btn-ns-download');
   const nnDownloadBtns = document.querySelectorAll('.btn-nn-download');
+  const nkDownloadBtns = document.querySelectorAll('.btn-nk-download');
   const nmApkBtns = document.querySelectorAll('.btn-nm-apk-download');
   const nmWinBtns = document.querySelectorAll('.btn-nm-win-download');
   const pendingAppBtns = document.querySelectorAll('[data-app-pending]');
@@ -79,6 +80,15 @@ document.addEventListener('DOMContentLoaded', () => {
         );
       });
     }
+  });
+
+  nkDownloadBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast(
+        'NC Khata APK (v1.1.0) ডাউনলোড শুরু হয়েছে',
+        'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
+      );
+    });
   });
 
   nmApkBtns.forEach(btn => {
@@ -264,7 +274,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg?v=11' },
       { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
       { name: 'Studify', src: 'assets/images/screens/screen-studify.png' },
-      { name: 'Niche Notes', src: 'assets/images/screens/nn-home.jpg?v=15' }
+      { name: 'Niche Notes', src: 'assets/images/screens/nn-home.jpg?v=15' },
+      { name: 'NC Khata', src: 'assets/images/screens/nk-cashbox.jpg?v=16' }
     ];
 
     appSlides.forEach((slide) => {
