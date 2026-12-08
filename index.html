@@ -14,7 +14,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=9">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 
   <script>
     tailwind.config = {
@@ -39,17 +39,17 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
 
-        <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
           <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/10 flex-shrink-0">
             <img src="assets/images/logo.jpg" alt="Helpniche Logo" class="w-full h-full object-cover">
           </div>
           <div class="leading-none">
-            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">Helpniche</span>
+            <span class="text-base sm:text-xl font-bold tracking-tight text-white font-outfit block">Helpniche</span>
             <span class="hidden sm:block text-[11px] text-zinc-400 mt-1 font-outfit">Niche Store</span>
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-sm text-zinc-400">
+        <nav class="hidden lg:flex items-center lg:gap-4 xl:gap-6 text-sm text-zinc-400 whitespace-nowrap">
           <a href="#niche-store" class="text-zinc-100 font-medium hover:text-white transition-colors">স্টোর</a>
           <a href="helpniche.html" class="hover:text-zinc-100 transition-colors">Helpniche</a>
           <a href="nichemate.html" class="hover:text-zinc-100 transition-colors">NicheMate</a>
@@ -61,7 +61,7 @@
         </nav>
 
         <div class="flex items-center gap-2.5">
-          <a href="#niche-store" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs sm:text-sm transition-colors">
+          <a href="#niche-store" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap">
             অ্যাপসমূহ
           </a>
           <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
@@ -111,18 +111,18 @@
           <div id="niche-store-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
 
             <!-- 1. NicheMate -->
-            <a href="nichemate.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+            <a href="nichemate.html" class="group p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/10 bg-black flex-shrink-0">
                 <img src="assets/images/apps/nichemate.jpg" alt="NicheMate" class="w-full h-full object-cover scale-[1.16] group-hover:scale-[1.2] transition-transform duration-200">
               </div>
               <div class="space-y-0.5 w-full">
                 <span class="block text-sm font-semibold text-zinc-100 group-hover:text-white font-outfit">NicheMate</span>
-                <span class="block text-[11px] text-zinc-400">Android ও PC ডাউনলোডার</span>
+                <span class="block text-[11px] text-zinc-400">ফোন ও পিসি ডাউনলোডার</span>
               </div>
             </a>
 
             <!-- 2. Niche Storage -->
-            <a href="niche-storage.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+            <a href="niche-storage.html" class="group p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
                 <img src="assets/images/apps/niche-storage.jpg" alt="Niche Storage" class="w-full h-full object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-200">
               </div>
@@ -133,7 +133,7 @@
             </a>
 
             <!-- 3. Helpniche -->
-            <a href="helpniche.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+            <a href="helpniche.html" class="group p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/10 bg-[#051226] flex-shrink-0">
                 <img src="assets/images/apps/helpniche.jpg" alt="Helpniche" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
               </div>
@@ -144,7 +144,7 @@
             </a>
 
             <!-- 4. Niche Notes -->
-            <a href="niche-notes.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+            <a href="niche-notes.html" class="group p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
                 <img src="assets/images/apps/niche-notes.jpg" alt="Niche Notes" class="w-full h-full object-cover scale-[1.06] group-hover:scale-[1.1] transition-transform duration-200">
               </div>
@@ -155,7 +155,7 @@
             </a>
 
             <!-- 5. NC Khata -->
-            <a href="nc-khata.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+            <a href="nc-khata.html" class="group p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-[#0044ff] flex-shrink-0">
                 <img src="assets/images/apps/nc-khata.jpg" alt="NC Khata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
               </div>
@@ -166,7 +166,7 @@
             </a>
 
             <!-- 6. Niche Player -->
-            <a href="niche-player.html" class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
+            <a href="niche-player.html" class="group p-2.5 sm:p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-white/[0.14] transition-all flex flex-col items-center text-center gap-3">
               <div class="w-16 h-16 rounded-2xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
                 <img src="assets/images/apps/niche-player.jpg" alt="Niche Player" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200">
               </div>
@@ -211,12 +211,9 @@
             Niche Player
           </button>
           <button type="button" data-scan-target="4" class="scan-app-pill px-3 py-1 rounded-lg text-xs font-outfit font-medium border transition-colors bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
-            Studify
-          </button>
-          <button type="button" data-scan-target="5" class="scan-app-pill px-3 py-1 rounded-lg text-xs font-outfit font-medium border transition-colors bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
             Niche Notes
           </button>
-          <button type="button" data-scan-target="6" class="scan-app-pill px-3 py-1 rounded-lg text-xs font-outfit font-medium border transition-colors bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
+          <button type="button" data-scan-target="5" class="scan-app-pill px-3 py-1 rounded-lg text-xs font-outfit font-medium border transition-colors bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-zinc-200 cursor-pointer">
             NC Khata
           </button>
         </div>
@@ -267,7 +264,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="bg-[#07080B] py-10 text-zinc-400 text-xs sm:text-sm">
+  <footer class="bg-[#07080B] pt-10 pb-20 text-zinc-400 text-xs sm:text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
 
@@ -313,7 +310,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+  <div id="download-toast" class="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
     <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
       <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
         <i data-lucide="info" class="w-4 h-4"></i>
@@ -331,7 +328,7 @@
   <script>
     lucide.createIcons();
   </script>
-  <script src="assets/js/main.js?v=16"></script>
+  <script src="assets/js/main.js?v=17"></script>
 
 </body>
 </html>

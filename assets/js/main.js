@@ -5,13 +5,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
     mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
     });
 
     mobileNavLinks.forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
     });
   }
@@ -85,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   nkDownloadBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       showToast(
-        'NC Khata APK (v1.1.0) ডাউনলোড শুরু হয়েছে',
+        'NC Khata APK (v1.1.1) ডাউনলোড শুরু হয়েছে',
         'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
       );
     });
@@ -180,6 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  let screenSwitchTimer = null;
   screenTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       const target = tab.getAttribute('data-screen');
@@ -191,12 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.classList.remove('bg-zinc-900', 'border-zinc-800', 'text-zinc-400');
         tab.classList.add('bg-zinc-100', 'text-zinc-950', 'border-zinc-100');
 
+        if (screenSwitchTimer) clearTimeout(screenSwitchTimer);
         screenImg.style.opacity = '0';
-        setTimeout(() => {
+        screenSwitchTimer = setTimeout(() => {
           screenImg.src = screenData[target].src;
           if (screenTitle) screenTitle.textContent = screenData[target].title;
           if (screenDesc) screenDesc.textContent = screenData[target].desc;
           screenImg.style.opacity = '1';
+          screenSwitchTimer = null;
         }, 150);
       }
     });
@@ -208,6 +214,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const panicCloseBtn = document.getElementById('btn-panic-close');
   const breathingCounter = document.getElementById('breathing-phase-text');
   let breathingTimeout = null;
+
+  function closePanicModal() {
+    if (!panicModal) return;
+    panicModal.classList.add('hidden');
+    if (breathingTimeout) {
+      clearTimeout(breathingTimeout);
+      breathingTimeout = null;
+    }
+  }
 
   function startBreathingCycle() {
     const phases = [
@@ -237,15 +252,24 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (panicCloseBtn && panicModal) {
-    panicCloseBtn.addEventListener('click', () => {
-      panicModal.classList.add('hidden');
-      if (breathingTimeout) clearTimeout(breathingTimeout);
+    panicCloseBtn.addEventListener('click', closePanicModal);
+  }
+
+  if (panicModal) {
+    panicModal.addEventListener('click', (e) => {
+      if (e.target === panicModal) closePanicModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panicModal.classList.contains('hidden')) {
+        closePanicModal();
+      }
     });
   }
 
   // 6. FAQ Accordion Toggle
   const faqToggles = document.querySelectorAll('.faq-toggle');
   faqToggles.forEach(toggle => {
+    toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', () => {
       const content = toggle.nextElementSibling;
       const icon = toggle.querySelector('.faq-icon');
@@ -253,10 +277,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
       document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotate-180'));
+      faqToggles.forEach(t => t.setAttribute('aria-expanded', 'false'));
 
       if (!isOpen) {
         content.classList.remove('hidden');
         if (icon) icon.classList.add('rotate-180');
+        toggle.setAttribute('aria-expanded', 'true');
       }
     });
   });
@@ -273,9 +299,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg?v=14' },
       { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg?v=11' },
       { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
-      { name: 'Studify', src: 'assets/images/screens/screen-studify.png' },
       { name: 'Niche Notes', src: 'assets/images/screens/nn-home.jpg?v=15' },
-      { name: 'NC Khata', src: 'assets/images/screens/nk-cashbox.jpg?v=16' }
+      { name: 'NC Khata', src: 'assets/images/screens/nk-cashbox.jpg?v=17' }
     ];
 
     appSlides.forEach((slide) => {
@@ -287,6 +312,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const SCAN_DURATION_MS = 1250;
 
     let currentIdx = 0;
+    let activeTargetIdx = null;
+    let lastProgress = 0;
     let holdTimer = null;
     let animFrameId = null;
 
@@ -305,6 +332,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    const resetScanLayers = (idx) => {
+      scanBaseImg.src = appSlides[idx].src;
+      scanBaseImg.alt = `${appSlides[idx].name} Interface`;
+      scanNextImg.style.clipPath = 'inset(0 0 100% 0)';
+      scanNextImg.style.webkitClipPath = 'inset(0 0 100% 0)';
+      scanBeam.style.top = '0%';
+      scanBeam.style.opacity = '0';
+      updatePills(idx);
+    };
+
     const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
     const scheduleNext = () => {
@@ -316,16 +353,28 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const runScanTransition = (targetIdx) => {
+      if (animFrameId !== null && targetIdx === activeTargetIdx) {
+        return;
+      }
       if (holdTimer) clearTimeout(holdTimer);
-      if (animFrameId) {
+      if (animFrameId !== null) {
         cancelAnimationFrame(animFrameId);
         animFrameId = null;
+        if (activeTargetIdx !== null && lastProgress >= 0.5) {
+          currentIdx = activeTargetIdx;
+        }
+        activeTargetIdx = null;
+        lastProgress = 0;
       }
 
       if (targetIdx === currentIdx) {
+        resetScanLayers(currentIdx);
         scheduleNext();
         return;
       }
+
+      activeTargetIdx = targetIdx;
+      lastProgress = 0;
 
       scanBaseImg.src = appSlides[currentIdx].src;
       scanBaseImg.alt = `${appSlides[currentIdx].name} Interface`;
@@ -343,6 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const step = (now) => {
         const rawT = Math.min((now - startTime) / SCAN_DURATION_MS, 1);
+        lastProgress = rawT;
         const eased = easeInOutCubic(rawT);
         const pct = eased * 100;
         const insetBottom = (100 - pct).toFixed(3);
@@ -360,12 +410,10 @@ document.addEventListener('DOMContentLoaded', () => {
           animFrameId = requestAnimationFrame(step);
         } else {
           currentIdx = targetIdx;
-          scanBaseImg.src = appSlides[currentIdx].src;
-          scanBaseImg.alt = `${appSlides[currentIdx].name} Interface`;
-          scanNextImg.style.clipPath = 'inset(0 0 100% 0)';
-          scanNextImg.style.webkitClipPath = 'inset(0 0 100% 0)';
-          scanBeam.style.opacity = '0';
+          activeTargetIdx = null;
+          lastProgress = 0;
           animFrameId = null;
+          resetScanLayers(currentIdx);
           scheduleNext();
         }
       };

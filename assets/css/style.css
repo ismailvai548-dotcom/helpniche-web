@@ -47,13 +47,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   font-family: 'Kalpurush', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   background-color: var(--bg-base);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -238,11 +239,13 @@ p, li, .font-kalpurush {
 
 /* Clean Hardware Phone Frame (No bobbing float, no neon outer glow) */
 .phone-mockup-frame {
+  --mockup-radius: clamp(18px, 4.5vw, 36px);
+  --mockup-pad: clamp(4px, 1vw, 7px);
   position: relative;
   width: 100%;
   max-width: 280px;
-  border-radius: 36px;
-  padding: 7px;
+  border-radius: var(--mockup-radius);
+  padding: var(--mockup-pad);
   background: #161922;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.85),
@@ -252,7 +255,7 @@ p, li, .font-kalpurush {
 
 .phone-screen {
   position: relative;
-  border-radius: 29px;
+  border-radius: calc(var(--mockup-radius) - var(--mockup-pad));
   overflow: hidden;
   background: #000;
 }

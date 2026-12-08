@@ -14,7 +14,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="assets/css/style.css?v=12">
+  <link rel="stylesheet" href="assets/css/style.css?v=17">
 
   <script>
     tailwind.config = {
@@ -39,17 +39,17 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
 
-        <a href="index.html" class="flex items-center gap-3 group flex-shrink-0">
+        <a href="index.html" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
           <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/10 bg-black flex-shrink-0">
             <img src="assets/images/apps/nichemate.jpg" alt="NicheMate Logo" class="w-full h-full object-cover scale-[1.15]">
           </div>
           <div class="leading-none">
-            <span class="text-lg sm:text-xl font-bold tracking-tight text-white font-outfit block">NicheMate</span>
+            <span class="text-base sm:text-xl font-bold tracking-tight text-white font-outfit block">NicheMate</span>
             <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">Android ও Windows · v7.5.0</span>
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-5 text-sm text-zinc-400">
+        <nav class="hidden lg:flex items-center lg:gap-3.5 xl:gap-5 text-sm text-zinc-400 whitespace-nowrap">
           <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
           <a href="#desktop" class="hover:text-zinc-100 transition-colors">Windows পিসি</a>
           <a href="#platforms" class="hover:text-zinc-100 transition-colors">সাপোর্টেড সাইট</a>
@@ -59,11 +59,11 @@
         </nav>
 
         <div class="flex items-center gap-2">
-          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="hidden sm:inline-flex btn-secondary btn-nm-win-download items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm flex-shrink-0">
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-Desktop-v7.5.0-Setup.exe" download="NicheMate-Desktop-v7.5.0-Setup.exe" class="hidden sm:inline-flex lg:hidden xl:inline-flex btn-secondary btn-nm-win-download items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm flex-shrink-0 whitespace-nowrap">
             <i data-lucide="monitor" class="w-3.5 h-3.5 text-zinc-200"></i>
             <span>Windows EXE</span>
           </a>
-          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-v7.5.0.apk" download="NicheMate-v7.5.0.apk" class="btn-primary-red btn-nm-apk-download inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm flex-shrink-0">
+          <a href="https://github.com/ismailvai548-dotcom/nichemate-release/releases/download/v7.5.0/NicheMate-v7.5.0.apk" download="NicheMate-v7.5.0.apk" class="btn-primary-red btn-nm-apk-download inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap text-xs sm:text-sm flex-shrink-0">
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
             <span>APK ডাউনলোড</span>
           </a>
@@ -587,7 +587,7 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-white/[0.07] bg-[#07080B] py-10 text-zinc-400 text-xs sm:text-sm">
+  <footer class="border-t border-white/[0.07] bg-[#07080B] pt-10 pb-20 text-zinc-400 text-xs sm:text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-2.5">
@@ -630,7 +630,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="download-toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+  <div id="download-toast" class="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
     <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
       <div class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center flex-shrink-0 mt-0.5">
         <i data-lucide="check-circle" class="w-4 h-4"></i>
@@ -648,7 +648,7 @@
   <script>
     lucide.createIcons();
   </script>
-  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/main.js?v=17"></script>
 
 </body>
 </html>
