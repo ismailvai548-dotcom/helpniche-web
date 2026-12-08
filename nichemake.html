@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>NicheMake — AI স্ক্রিপ্ট, ভয়েসওভার, সাবটাইটেল (SRT) ও ক্রিয়েটর স্টুডিও</title>
+  <meta name="description" content="NicheMake v1.7.6 — AI স্ক্রিপ্ট ও চ্যাট স্টুডিও, ন্যাচারাল বাংলা ও বহুভাষিক ভয়েস জেনারেটর, অনলাইন ও ১০০% অফলাইন অডিও/ভিডিও সাবটাইটেল (SRT/VTT), ফ্লোটিং ভয়েস টাইপিং বাবল এবং ফুল-HD ব্যাকগ্রাউন্ড রিমুভার।">
+
+  <link rel="icon" type="image/jpeg" href="assets/images/apps/nichemake.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=18">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            bangla: ['Kalpurush', 'Hind Siliguri', 'sans-serif'],
+            kalpurush: ['Kalpurush', 'sans-serif'],
+            hind: ['Hind Siliguri', 'sans-serif'],
+            highlight: ['Hind Siliguri', 'Outfit', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-zinc-100 antialiased selection:bg-blue-500 selection:text-white font-bangla relative">
+
+  <!-- Header -->
+  <header class="sticky top-0 left-0 right-0 z-40 nav-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <a href="index.html" class="flex items-center gap-2 sm:gap-3 group flex-shrink-0">
+          <div class="w-9 h-9 rounded-xl overflow-hidden border border-white/15 bg-white flex-shrink-0">
+            <img src="assets/images/apps/nichemake.jpg" alt="NicheMake Logo" class="w-full h-full object-cover">
+          </div>
+          <div class="leading-none">
+            <span class="text-base sm:text-xl font-bold tracking-tight text-white font-outfit block">NicheMake</span>
+            <span class="hidden sm:block text-[11px] text-zinc-400 mt-1">AI ক্রিয়েটর স্টুডিও · v1.7.6</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center lg:gap-4 xl:gap-6 text-sm text-zinc-400 whitespace-nowrap">
+          <a href="index.html" class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-white transition-colors"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>স্টোর</a>
+          <a href="#ai-studio" class="hover:text-zinc-100 transition-colors">AI স্ক্রিপ্ট ও ভয়েস</a>
+          <a href="#transcribe-studio" class="hover:text-zinc-100 transition-colors">সাবটাইটেল ও অফলাইন ASR</a>
+          <a href="#creator-tools" class="hover:text-zinc-100 transition-colors">ভয়েস বাবল ও BG রিমুভার</a>
+          <a href="#faq" class="hover:text-zinc-100 transition-colors">জিজ্ঞাসা</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <a href="https://github.com/ismailvai548-dotcom/nichemake-releases/releases/latest/download/NicheMake.apk" download="NicheMake.apk" class="btn-primary-blue btn-nmake-download inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 whitespace-nowrap text-xs sm:text-sm flex-shrink-0">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>APK ডাউনলোড</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800" aria-label="মেনু">
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0C0E13] border-b border-zinc-800/80 px-5 py-4 space-y-2.5">
+      <a href="index.html" class="mobile-nav-link inline-flex items-center gap-2 text-zinc-100 font-semibold py-1 text-sm"><i data-lucide="arrow-left" class="w-4 h-4"></i><span>Niche Store হোমে ফিরুন</span></a>
+      <a href="https://github.com/ismailvai548-dotcom/nichemake-releases/releases/latest/download/NicheMake.apk" download="NicheMake.apk" class="mobile-nav-link btn-nmake-download inline-flex items-center gap-2 text-sky-400 font-semibold py-1 text-sm"><i data-lucide="smartphone" class="w-4 h-4"></i><span>Download NicheMake.apk (v1.7.6)</span></a>
+      <a href="#ai-studio" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">AI স্ক্রিপ্ট ও ভয়েস স্টুডিও</a>
+      <a href="#transcribe-studio" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">অনলাইন ও অফলাইন সাবটাইটেল (SRT)</a>
+      <a href="#creator-tools" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">ভয়েস বাবল ও HD BG রিমুভার</a>
+      <a href="#faq" class="mobile-nav-link block text-zinc-300 hover:text-white py-1 text-sm">সাধারণ জিজ্ঞাসা</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+
+      <h1 class="hero-fluid-title font-bold text-white max-w-3xl mx-auto">
+        <span class="block">AI স্ক্রিপ্ট, ন্যাচারাল বাংলা ভয়েসওভার</span>
+        <span class="block text-zinc-300 mt-1">ও নির্ভুল সাবটাইটেল স্টুডিও — এক অ্যাপেই</span>
+      </h1>
+
+      <p class="hero-fluid-sub max-w-2xl mx-auto">
+        কনটেন্ট আইডিয়া থেকে রেডি স্ক্রিপ্ট, স্টুডিও-গ্রেড বাংলা ও বহুভাষিক ভয়েস জেনারেশন, অনলাইন ও ১০০% অফলাইন অডিও/ভিডিও ট্রান্সক্রিপশন (SRT/VTT), সব অ্যাপে মুখে বলে টাইপ করার ভয়েস বাবল এবং ফুল-HD ব্যাকগ্রাউন্ড রিমুভার।
+      </p>
+
+      <div class="pt-2 flex flex-col items-center gap-3.5">
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/ismailvai548-dotcom/nichemake-releases/releases/latest/download/NicheMake.apk" download="NicheMake.apk" class="btn-primary-blue btn-nmake-download inline-flex items-center gap-2.5 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download NicheMake APK</span>
+            <span class="text-xs font-normal text-white/85">(21.2 MB)</span>
+          </a>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store</span>
+          </a>
+        </div>
+
+        <div class="flex items-center justify-center flex-wrap gap-2.5 text-xs text-zinc-400 pt-0.5">
+          <span class="text-sky-400 font-semibold">অফিশিয়াল v1.7.6</span>
+          <span class="text-zinc-600">•</span>
+          <span>Android 8.0+ (64-bit)</span>
+          <span class="text-zinc-600">•</span>
+          <span>১০০% বিজ্ঞাপনমুক্ত</span>
+          <span class="text-zinc-600">•</span>
+          <span>অনলাইন ও অফলাইন AI ইঞ্জিন</span>
+        </div>
+      </div>
+
+      <!-- 3-Phone Upright Showcase: Voice Studio (Left) + AI Script Home (Center Main) + Studio Transcribe (Right) -->
+      <div class="pt-6 sm:pt-8 relative mx-auto">
+        <div class="helpniche-trio-stage" aria-label="NicheMake App Screens">
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nmake-voice.jpg?v=18" alt="NicheMake ভয়েস ও অ্যাকুস্টিক SRT স্টুডিও" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-main">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nmake-home.jpg?v=18" alt="NicheMake হোম স্ক্রিপ্ট ও চ্যাট স্টুডিও" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+
+          <div class="trio-phone trio-phone-side">
+            <div class="trio-frame">
+              <div class="trio-screen">
+                <img src="assets/images/screens/nmake-transcribe.jpg?v=18" alt="NicheMake অনলাইন ও অফলাইন ট্রান্সক্রিপশন স্টুডিও" class="w-full h-full object-cover object-top">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Key Highlights -->
+  <section class="py-10 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">AI চ্যাট ও স্ক্রিপ্ট বক্স</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">আলাদা AI চ্যাট ও ১-ক্লিক কপি বক্সসহ স্ক্রিপ্ট জেনারেটর এবং কাস্টম স্টাইল শেখানোর সুবিধা।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">Multi-Key Turbo ভয়েস</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">স্বাভাবিক বাংলা ও বহুভাষিক কণ্ঠ, Emotion/Pitch/Speed কন্ট্রোল ও দ্রুত প্যারালাল ভয়েস তৈরি।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">অনলাইন ও অফলাইন SRT</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">Groq/Gemini ফাস্ট মোড ছাড়াও নেট ছাড়াই Whisper.cpp ও Sherpa-ONNX দিয়ে সাবটাইটেল তৈরি।</p>
+        </div>
+        <div class="space-y-1">
+          <div class="text-sm font-semibold text-white">ভয়েস বাবল ও HD কাটআউট</div>
+          <p class="text-xs text-zinc-400 leading-relaxed">যেকোনো অ্যাপে বাংলা+ইংরেজি ভয়েস টাইপিং বাবল এবং 3072px ফুল-HD ব্যাকগ্রাউন্ড রিমুভার।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: AI Script, Chat & Voiceover Studio -->
+  <section id="ai-studio" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="section-eyebrow text-sky-400">AI স্ক্রিপ্ট ও ভয়েসওভার</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">আইডিয়া থেকে স্ক্রিপ্ট, ভয়েস এবং রেডি SRT সাবটাইটেল</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          ইউটিউব ভিডিও, শর্টস, রিলস কিংবা ডকুমেন্টারি—আগের চ্যাটের সাথে প্রসঙ্গ না গুলিয়ে একদম পরিষ্কার স্ক্রিপ্ট ও ন্যাচারাল ভয়েসওভার তৈরি করুন।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="sparkles" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-lg font-bold text-white">আলাদা AI চ্যাট ও Script Generate মোড</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            <strong>AI</strong> মোডে যেকোনো প্রশ্নের সরাসরি টু-দ্য-পয়েন্ট উত্তর পাওয়া যায়। আর <strong>Script Generate</strong> মোডে মূল স্ক্রিপ্টটি আলাদা কপি বক্সে থাকে—যাতে ভূমিকা বা বাড়তি কথা ছাড়াই ১ ট্যাপে কপি বা ভয়েস তৈরি করা যায়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="audio-lines" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-lg font-bold text-white">ন্যাচারাল ভয়েস ব্রাউজার ও কাস্টম এক্সপ্রেশন</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            পুরুষ ও নারী কণ্ঠের প্রিভিউ শুনে বেছে নেওয়ার সুবিধা, পছন্দমতো কাস্টম ভয়েস নাম যুক্ত করা, স্পিড (0.75x–1.50x), পিচ ও ইমোশন কন্ট্রোল এবং জেনারেট করা অডিওর সাথে অ্যাকুস্টিক-ম্যাপড <strong>.srt</strong> সাবটাইটেল তৈরি।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-lg font-bold text-white">‘শিখাও’ (Teach) কাস্টম রুলস ট্রেনিং</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            সেটিংসের <strong>শিখাও</strong> ট্যাবে আপনার নিজস্ব লেখার ভঙ্গি, হুক স্টাইল বা নির্দেশনা লিখে কিংবা `.txt` ফাইল ইমপোর্ট করে সেভ করে রাখলে AI সবসময় আপনার শেখানো নিয়ম মেনে স্ক্রিপ্ট তৈরি করবে।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-3">
+          <i data-lucide="key-round" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-lg font-bold text-white">মাল্টি-কী API ভল্ট ও অটো-ফেইলওভার</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Google AI Studio (Gemini), Groq, OpenRouter ও OpenAI—একাধিক API Key একসাথে সেভ রাখা যায়। একটি কী-র কোটা শেষ হলে স্বয়ংক্রিয়ভাবে পরের কী-তে কাজ চলে এবং ভয়েস জেনারেশনে <strong>Multi-Key Turbo</strong> প্যারালাল স্পিড পাওয়া যায়।
+          </p>
+        </div>
+      </div>
+
+      <div class="product-card p-6 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <h3 class="text-base font-bold text-white">সাপোর্টেড AI ও ভয়েস ইকোসিস্টেম</h3>
+          <span class="text-xs text-zinc-400">নিজস্ব ফ্রি বা পেইড API Key দিয়ে সম্পূর্ণ নিয়ন্ত্রণ</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <span class="spec-chip">Google Gemini 2.5 Flash &amp; Pro</span>
+          <span class="spec-chip">Gemini 2.5 TTS (24kHz WAV)</span>
+          <span class="spec-chip">Groq Whisper Large-v3 Turbo</span>
+          <span class="spec-chip">OpenRouter Multi-Model</span>
+          <span class="spec-chip">OpenAI / Compatible API</span>
+          <span class="spec-chip">Multi-Key Parallel Synthesis</span>
+          <span class="spec-chip">Acoustic Energy SRT Sync</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 2: Online & 100% Offline Transcription + Subtitle Studio Editor -->
+  <section id="transcribe-studio" class="py-16 sm:py-24 section-alt">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-sky-400">ট্রান্সক্রিপশন ও সাবটাইটেল স্টুডিও</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">অনলাইন আল্ট্রা-ফাস্ট ও ১০০% অফলাইন সাবটাইটেল এডিটর</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          বড় ভিডিও বা অডিও ফাইল, লাইভ মাইক্রোফোন রেকর্ডিং কিংবা লাইভ ভিডিও প্লেব্যাক—ইন্টারনেট থাকুক বা না থাকুক, যেকোনো অবস্থায় নির্ভুল সাবটাইটেল তৈরি ও এডিট করুন।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="zap" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">Online (Fast) ক্লাউড মোড</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            Groq Whisper Large-v3 Turbo ও Gemini Audio ইঞ্জিনের মাধ্যমে দীর্ঘ ভিডিও বা অডিও ফাইল মাত্র কয়েক সেকেন্ডে বাংলা, ইংরেজি, হিন্দি, উর্দু ও আরবি সাবটাইটেলে রূপান্তর হয়।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="cpu" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">১০০% অফলাইন অন-ডিভাইস ASR</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            অ্যাপের Model Manager থেকে <strong>Whisper.cpp</strong> বা <strong>Sherpa-ONNX</strong> (বাংলা Zipformer সহ) মডেল ডাউনলোড করে নিলে ইন্টারনেট ও API ছাড়াই ফোনের ভেতরে অফলাইনে ট্রান্সক্রিপশন চলে।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <i data-lucide="sliders-horizontal" class="w-5 h-5 text-sky-400"></i>
+          <h3 class="text-base sm:text-lg font-bold text-white">Subtitle Studio ও ওয়েভফর্ম এডিটর</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            ExoPlayer ভিডিও প্রিভিউ ও অডিও ওয়েভফর্মের সাথে প্রতিটি লাইন Split, Merge, গ্লোবাল টাইম সিঙ্ক, Undo/Redo, ফন্ট-কালার স্টাইলিং এবং <strong>SRT, VTT, TXT ও JSON</strong> এক্সপোর্ট।
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base font-bold text-white">Silero VAD, নয়েজ রিডাকশন ও স্পিকার লেবেল</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            অফলাইন প্রসেসিংয়ে নীরব অংশ বাদ দিতে Silero VAD v5, ব্যাকগ্রাউন্ড নয়েজ কমাতে GTCRN ডিনয়েজার এবং একাধিক বক্তার সংলাপ আলাদা করতে অফলাইন Speaker Diarization সুবিধা রয়েছে।
+          </p>
+        </div>
+
+        <div class="product-card p-6 space-y-2.5">
+          <h3 class="text-base font-bold text-white">Pause / Resume ব্যাকগ্রাউন্ড প্রসেসিং</h3>
+          <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+            বড় ভিডিও ফাইলের অফলাইন ট্রান্সক্রিপশন চলাকালীন যেকোনো সময় Pause করে পরে ঠিক সেই চাঙ্ক থেকেই আবার Resume করা যায়—কোনো ডাটা হারায় না।
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Floating Voice Bubble & HD Background Remover -->
+  <section id="creator-tools" class="py-16 sm:py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="section-eyebrow text-sky-400">ডেইলি ক্রিয়েটর টুলস</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">ফ্লোটিং ভয়েস টাইপিং বাবল ও 3072px HD ব্যাকগ্রাউন্ড রিমুভার</h2>
+        <p class="text-zinc-400 text-sm sm:text-base">
+          মেসেঞ্জার-হোয়াটসঅ্যাপে দ্রুত ভয়েস টাইপিং থেকে শুরু করে থাম্বনেইল ও প্রোডাক্ট ফটোর নিখুঁত ব্যাকগ্রাউন্ড রিমুভ—সবই হাতের মুঠোয়।
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Card 1: Floating Voice Bubble -->
+        <div class="product-card p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6">
+          <div class="phone-mockup-frame w-full max-w-[185px] flex-shrink-0">
+            <div class="phone-screen aspect-[460/1024]">
+              <img src="assets/images/screens/nmake-bubble.jpg?v=18" alt="NicheMake Floating Voice Bubble ও API Vault" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="section-eyebrow text-emerald-400">যেকোনো অ্যাপে অটো-টাইপ</span>
+            <h3 class="text-xl font-bold text-white">NicheMake Voice Bubble</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              স্ক্রিনের ওপর ভাসমান ছোট মাইক বাবলে ১ ট্যাপ করে কথা বললেই Messenger, WhatsApp, Telegram বা Chrome-এর যেকোনো টেক্সট বক্সে বাংলা ও ইংরেজি মিশ্র কথা সরাসরি টাইপ হয়ে যায়।
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="spec-chip">বাংলা + English Live Type</span>
+              <span class="spec-chip">BN ↔ EN অনুবাদ</span>
+              <span class="spec-chip">AI Fix গ্রামার</span>
+              <span class="spec-chip">Quick Settings টাইল</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: HD Background Remover -->
+        <div class="product-card p-6 sm:p-7 flex flex-col sm:flex-row items-center gap-6">
+          <div class="phone-mockup-frame w-full max-w-[185px] flex-shrink-0">
+            <div class="phone-screen aspect-[460/1024]">
+              <img src="assets/images/screens/nmake-bgremover.jpg?v=18" alt="NicheMake 3072px HD Background Remover" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="space-y-3">
+            <span class="section-eyebrow text-sky-400">অন-ডিভাইস ফুল-HD কাটআউট</span>
+            <h3 class="text-xl font-bold text-white">HD Background Remover</h3>
+            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              ছবির রেজোলিউশন নষ্ট না করে সর্বোচ্চ <strong>3072px</strong> ফুল-HD কোয়ালিটিতে ব্যাকগ্রাউন্ড রিমুভ করে। দুই আঙুলে ৬x জুম করে <strong>Restore</strong> ও <strong>Erase</strong> ব্রাশ দিয়ে চুল বা সূক্ষ্ম অংশ নিখুঁত করা যায়।
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="spec-chip">Transparent PNG</span>
+              <span class="spec-chip">DSLR Portrait Blur</span>
+              <span class="spec-chip">6x Zoom ও Undo</span>
+              <span class="spec-chip">Studio White / Blue</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-20 section-alt">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="mb-10 space-y-2">
+        <span class="section-eyebrow text-sky-400">জিজ্ঞাসা</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">সাধারণ প্রশ্ন ও উত্তর</h2>
+      </div>
+
+      <div class="space-y-3">
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>NicheMake-এ কি কোনো বিজ্ঞাপন বা মাসিক সাবস্ক্রিপশন আছে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            না। অ্যাপটি সম্পূর্ণ বিজ্ঞাপনমুক্ত ও ফ্রি। অফলাইন ট্রান্সক্রিপশন ও HD ব্যাকগ্রাউন্ড রিমুভার কোনো API ছাড়াই চলে, আর AI স্ক্রিপ্ট ও ভয়েসের জন্য Google AI Studio বা Groq-এর ফ্রি API Key যুক্ত করেই ব্যবহার করতে পারবেন।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>ইন্টারনেট ছাড়া অফলাইনে সাবটাইটেল তৈরি করা যাবে কীভাবে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            অ্যাপের <strong>Settings → Models</strong> থেকে আপনার ফোনের র‍্যাম অনুযায়ী Whisper বা Bangla Live Zipformer মডেল একবার ডাউনলোড করে নিলে এরপর সম্পূর্ণ অফলাইনে অডিও/ভিডিও থেকে SRT সাবটাইটেল ও লাইভ ভয়েস টেক্সট তৈরি করতে পারবেন।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>একাধিক API Key যুক্ত করলে কী সুবিধা পাওয়া যায়?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            একাধিক Gemini API Key সেভ রাখলে বড় স্ক্রিপ্টের ভয়েসওভার তৈরির সময় <strong>Multi-Key Turbo</strong> ইঞ্জিন সব কী একসাথে ব্যবহার করে কয়েক গুণ দ্রুত ভয়েস তৈরি করে এবং কোনো একটি কী-র ফ্রি লিমিট শেষ হলে স্বয়ংক্রিয়ভাবে পরের কী-তে কাজ চালিয়ে যায়।
+          </div>
+        </div>
+
+        <div class="product-card overflow-hidden">
+          <button class="faq-toggle w-full p-5 text-left flex items-center justify-between text-sm sm:text-base font-semibold text-white hover:text-zinc-200 transition-colors cursor-pointer">
+            <span>ফ্লোটিং ভয়েস বাবল কীভাবে অন্য অ্যাপের বক্সে অটো-টাইপ করে?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-4 h-4 text-zinc-400 transition-transform duration-200 flex-shrink-0 ml-3"></i>
+          </button>
+          <div class="faq-content hidden px-5 pb-5 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-white/[0.06] pt-3.5">
+            <strong>Settings → General</strong> থেকে Microphone, Display Over Other Apps এবং <strong>NicheMake Voice Typing</strong> Accessibility পারমিশন অন করলেই যেকোনো অ্যাপের লেখার বক্সে কার্সর রেখে বাবলে ট্যাপ করে মুখে বলার সাথে সাথে লেখা টাইপ হবে। লং-প্রেস করলে সরাসরি বাংলা থেকে ইংরেজি অনুবাদ ও AI Fix মেনুও পাওয়া যাবে।
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-16 sm:py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="product-card p-8 sm:p-12 text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl overflow-hidden border border-white/15 bg-white">
+          <img src="assets/images/apps/nichemake.jpg" alt="NicheMake" class="w-full h-full object-cover">
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">আপনার কনটেন্ট তৈরির পূর্ণাঙ্গ AI স্টুডিও</h2>
+        <p class="text-zinc-400 text-xs sm:text-base max-w-lg mx-auto">
+          NicheMake — স্ক্রিপ্ট রাইটিং, ন্যাচারাল ভয়েসওভার, অনলাইন/অফলাইন সাবটাইটেল, ভয়েস বাবল ও HD ব্যাকগ্রাউন্ড রিমুভার এক অ্যাপেই।
+        </p>
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/ismailvai548-dotcom/nichemake-releases/releases/latest/download/NicheMake.apk" download="NicheMake.apk" class="btn-primary-blue btn-nmake-download inline-flex items-center gap-2 px-6 py-3.5 text-sm sm:text-base font-outfit">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download NicheMake APK (21.2 MB)</span>
+          </a>
+          <a href="index.html" class="btn-secondary inline-flex items-center gap-2 px-5 py-3.5 text-xs sm:text-sm">
+            <span>Niche Store-এ ফিরুন</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/[0.07] bg-[#07080B] pt-10 pb-20 text-zinc-400 text-xs sm:text-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/apps/nichemake.jpg" alt="NicheMake Logo" class="w-7 h-7 rounded-lg object-cover border border-white/15 bg-white">
+          <div>
+            <span class="text-sm font-bold text-white font-outfit block leading-tight">NicheMake</span>
+            <span class="text-[11px] text-zinc-500">Niche Store ইকোসিস্টেম</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-zinc-400">
+          <a href="index.html" class="hover:text-white transition-colors">স্টোর</a>
+          <a href="helpniche.html" class="hover:text-white transition-colors">Helpniche</a>
+          <a href="nichemate.html" class="hover:text-white transition-colors">NicheMate</a>
+          <a href="nichemake.html" class="text-zinc-200 hover:text-white transition-colors">NicheMake</a>
+          <a href="niche-storage.html" class="hover:text-white transition-colors">Niche Storage</a>
+          <a href="niche-notes.html" class="hover:text-white transition-colors">Niche Notes</a>
+          <a href="nc-khata.html" class="hover:text-white transition-colors">NC Khata</a>
+          <a href="niche-player.html" class="hover:text-white transition-colors">Niche Player</a>
+          <a href="about-app.html" class="hover:text-white transition-colors">পরিচিতি</a>
+        </div>
+
+        <div class="text-xs text-zinc-500 text-center md:text-right space-y-0.5">
+          <div>&copy; ২০২৬ Helpniche Software Technologies</div>
+          <div class="text-[11px] text-zinc-400">Developed by <span class="text-zinc-200 font-medium font-outfit">RM Rasel Hossain</span></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal Community Links -->
+  <div class="floating-social-dock" title="অফিশিয়াল কমিউনিটি">
+    <a href="https://t.me/Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn tg-btn" title="Telegram">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-3.237 15.26c-.161.761-.598.946-1.233.585l-4.992-3.68-2.408 2.318c-.266.257-.49.472-.997.472l.358-5.083 9.25-8.358c.403-.359-.088-.559-.626-.201L6.34 11.758l-4.394-1.443z"/></svg>
+    </a>
+    <a href="https://www.youtube.com/@Helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn yt-btn" title="YouTube">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="https://www.facebook.com/helpniche" target="_blank" rel="noopener noreferrer" class="social-dock-btn fb-btn" title="Facebook">
+      <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="download-toast" class="fixed bottom-20 left-4 right-4 sm:right-auto sm:left-6 sm:bottom-6 z-[100] transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm sm:w-full mx-auto sm:mx-0">
+    <div class="p-4 rounded-xl bg-[#14171F] border border-white/15 shadow-2xl flex items-start gap-3">
+      <div class="w-7 h-7 rounded-lg bg-blue-500/15 text-sky-400 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="download" class="w-4 h-4"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <h4 class="text-xs sm:text-sm font-bold text-white leading-tight">NicheMake APK</h4>
+        <p class="text-[11px] sm:text-xs text-zinc-400 mt-0.5 leading-relaxed">অফিশিয়াল APK ডাউনলোড শুরু হয়েছে।</p>
+      </div>
+      <button id="toast-close" type="button" class="text-zinc-500 hover:text-white p-1" aria-label="বন্ধ করুন">
+        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+  <script src="assets/js/main.js?v=18"></script>
+
+</body>
+</html>

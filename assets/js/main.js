@@ -26,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const nkDownloadBtns = document.querySelectorAll('.btn-nk-download');
   const nmApkBtns = document.querySelectorAll('.btn-nm-apk-download');
   const nmWinBtns = document.querySelectorAll('.btn-nm-win-download');
+  const nmakeDownloadBtns = document.querySelectorAll('.btn-nmake-download');
   const pendingAppBtns = document.querySelectorAll('[data-app-pending]');
   const demoAppBtns = document.querySelectorAll('[data-app-demo]');
   const toast = document.getElementById('download-toast');
@@ -108,6 +109,15 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast(
         'NicheMate Windows EXE ডাউনলোড শুরু হয়েছে',
         'প্রথমবার রান করার সময় SmartScreen দেখালে More info → Run anyway ক্লিক করুন।'
+      );
+    });
+  });
+
+  nmakeDownloadBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast(
+        'NicheMake APK (v1.7.6) ডাউনলোড শুরু হয়েছে',
+        'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
       );
     });
   });
@@ -297,6 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const appSlides = [
       { name: 'Helpniche', src: 'assets/images/screen-home.png' },
       { name: 'NicheMate', src: 'assets/images/screens/screen-nichemate.jpg?v=14' },
+      { name: 'NicheMake', src: 'assets/images/screens/nmake-home.jpg?v=18' },
       { name: 'Niche Storage', src: 'assets/images/screens/ns-home.jpg?v=11' },
       { name: 'Niche Player', src: 'assets/images/screens/np-home.jpg' },
       { name: 'Niche Notes', src: 'assets/images/screens/nn-home.jpg?v=15' },
