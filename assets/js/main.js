@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
   nmApkBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       showToast(
-        'NicheMate APK (v7.5.0) ডাউনলোড শুরু হয়েছে',
+        'NicheMate APK (v7.5.1) ডাউনলোড শুরু হয়েছে',
         'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
       );
     });
