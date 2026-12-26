@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
   nmApkBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       showToast(
-        'NicheMate APK (v7.5.3) ডাউনলোড শুরু হয়েছে',
+        'NicheMate APK (v7.5.4) ডাউনলোড শুরু হয়েছে',
         'ডাউনলোড শেষ হলে ফাইলটি ওপেন করে ফোনে ইনস্টল করে নিন।'
       );
     });
@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
   nmWinBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       showToast(
-        'NicheMate Windows EXE (v7.5.3) ডাউনলোড শুরু হয়েছে',
+        'NicheMate Windows EXE (v7.5.4) ডাউনলোড শুরু হয়েছে',
         'প্রথমবার রান করার সময় SmartScreen দেখালে More info → Run anyway ক্লিক করুন।'
       );
     });
